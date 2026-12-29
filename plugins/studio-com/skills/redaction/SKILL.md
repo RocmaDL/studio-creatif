@@ -9,7 +9,7 @@ Résultat attendu : un texte qu’elle peut publier sans le retoucher, qui sonn
 
 ## 1. Avant d’écrire
 
-1. **La voix** : lis la partie « voix » de `~/Studio-Claude/profil.md`, ou de la fiche du client. Si elle est vide, demande deux textes qu’elle aime avoir écrits, et relève longueur des phrases, vocabulaire, humour, tutoiement.
+1. **La voix** : lis la partie « voix » de `~/Studio-Claude/profil.md`, ou de la fiche du client. Si elle est vide, demande trois à cinq textes qu’elle aime avoir écrits. Relève la longueur des phrases, les mots qui reviennent, la façon d’ouvrir et de finir, l’humour, et ce qui n’apparaît jamais. Note ce portrait dans cette partie « Voix », sans recopier les textes.
 2. **La matière** : quel fait, quelle scène, quel chiffre rendent ce texte impossible à écrire par un concurrent ? Cherche dans le dossier et en ligne. Si rien n’existe, pose **une** question : « Qu’est-ce qui a été difficile dans ce projet ? »
 3. **Le but** : que doit faire ou penser la personne après la dernière ligne ?
 4. **Le terrain** : ouvre deux ou trois publications récentes et comparables pour connaître les usages du moment. N’en copie aucune.

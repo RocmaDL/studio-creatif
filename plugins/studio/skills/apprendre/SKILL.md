@@ -29,7 +29,7 @@ Forme d’une leçon :
 - 29/12/2026 · Titres jamais tout en capitales, sauf logo. *Parce que* : illisible en petit sur les stories.
 ```
 
-Avant d’ajouter une ligne, relis le fichier. Si la leçon existe déjà, précise-la au lieu de la doubler. Si elle contredit une ancienne, remplace l’ancienne et signale-le.
+Avant d’ajouter une ligne, relis le fichier. Si la leçon existe déjà, précise-la au lieu de la doubler et compte : « confirmée 2 fois, la dernière le 29/12/2026 ». Plus elle est confirmée, plus elle pèse. Si elle contredit une ancienne, remplace l’ancienne et signale-le.
 
 ## Les méthodes trouvées
 
@@ -53,7 +53,7 @@ Mots de passe, coordonnées de clients, tarifs négociés, avis sur une personne
 Quand elle demande un bilan, ou quand `lecons.md` dépasse 40 lignes :
 
 1. Relis `profil.md`, `lecons.md` et `methodes.md`.
-2. Fusionne les doublons, retire ce qui n’a plus cours. Montre la nouvelle version **avant** de l’enregistrer.
+2. Fusionne les doublons, retire ce qui n’a plus cours, et propose de retirer les leçons de plus de six mois jamais confirmées. Montre la nouvelle version **avant** de l’enregistrer.
 3. Trois leçons sur le même sujet forment une méthode : propose d’en faire un skill.
 4. Si un skill du studio s’est trompé, propose de préparer un signalement pour le dépôt, sans donnée de client.
 5. Résume en trois lignes : ce que j’ai appris, ce que je vais faire autrement, ce qui me manque encore.

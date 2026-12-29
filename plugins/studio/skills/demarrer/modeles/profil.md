@@ -18,6 +18,10 @@ Mis à jour : [jj/mm/aaaa]
 - J’aime : [trois références précises]
 - J’évite : [ ]
 
+## Voix
+- Mes textes : [longueur des phrases, mots qui reviennent, humour, façon d’ouvrir et de finir]
+- Jamais : [mots et tournures que je n’emploie pas]
+
 ## Façon de travailler
 - Se parler : [« vous » ou « tu »]
 - Autonomie de Claude : [propose et attends / décide et montre]

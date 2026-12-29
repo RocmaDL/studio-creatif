@@ -11,9 +11,9 @@ Un regard neuf, des corrections faites, une réponse courte. Le but est qu’ell
 
 | Contrôle | Comment |
 |---|---|
-| **La demande** | Compare avec `brief.md` : objectif, public, livrables, contraintes, puis chaque point de « Réussi si » |
+| **La demande** | Compare avec `brief.md` : objectif, public, livrables, contraintes. Chaque point de « Réussi si » reçoit un oui ou un non, avec ce que tu as vu |
 | **L’idée** | Pour un visuel, relis les épreuves de `direction.md`. S’il n’y en a pas, fais-les (skill `direction-artistique`, étape 7) |
-| **Les faits** | Chaque chiffre, date, prix, nom propre a une source. Un jour de semaine correspond à sa date |
+| **Les faits** | Chaque chiffre, date, prix, nom propre a une source. Un jour de semaine correspond à sa date. Pour une pièce qui s’imprime ou se publie, donne les faits publics à `studio:veilleur`, sans lui dire d’où tu les tiens |
 | **Le texte** | Confie-le à l’agent `studio:correctrice` |
 | **L’image** | Confie-la à l’agent `studio:critique-visuelle`, sans lui dire ce que tu en penses. Après une refonte, montre-lui les deux versions sous les noms A et B, sans dire laquelle est la nouvelle |
 | **La lisibilité** | Mesure tailles, contrastes et marges avec le skill `lisible`, puis relis ses parties « Voir » et « Comprendre » |
@@ -26,6 +26,8 @@ Lance les agents en même temps. Ouvre toi-même le fichier final : ne juge jam
 ## Corriger avant de rendre
 
 Corrige toi-même, **sur une copie**, tout ce qui peut l’être, du plus grave au plus léger. Puis une seconde passe, sur les points corrigés. Une troisième ne trouve plus que des broutilles.
+
+Pose l’ancienne et la nouvelle côte à côte. Si la correction a rendu l’image plus sage, remets l’ancienne et règle le défaut autrement : la taille d’une date, un aplat sous un texte, trois mots de moins.
 
 Deux cas où tu proposes sans toucher : le texte est déjà validé par son client, ou la correction changerait l’idée qu’elle a choisie.
 

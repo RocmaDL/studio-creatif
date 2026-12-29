@@ -46,6 +46,12 @@ Aucun texte n’est repris : les idées ci-dessous ont été réécrites, méla
 
 Les textes de `unslop` et de `creative-director-skill` ont été résumés, traduits et modifiés. Leurs auteurs n’ont pas relu ce dépôt.
 
+## Idées reprises d’ECC
+
+Le suivi de projet, le portrait d’une voix, les leçons confirmées, le tri avant de créer un skill, la relance d’un client trop vague et la vérification des faits à part s’inspirent d’[ECC](https://github.com/affaan-m/ecc), Affaan Mustafa, licence MIT. Tout est réécrit avec nos mots, aucun fichier n’est copié.
+
+`plugins/studio/hooks/make-colors.js` et son `.d.ts` viennent de l’outil `plugin-authoring` de Claude Code (Anthropic), qui demande de les copier dans l’extension.
+
 ## Polices des icônes et des exemples
 
 Toutes viennent de [Google Fonts](https://fonts.google.com), sous [licence SIL Open Font](https://openfontlicense.org/). Aucun fichier de police n’est copié dans ce dépôt : seules les images les montrent.

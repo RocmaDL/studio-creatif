@@ -37,6 +37,8 @@ Une demande encore large (« il me faut une identité ») passe d’abord par 
 - Ouvre le fichier final et compare-le à tes points de réussite.
 - Une pièce qui partira en public ou chez un client passe par un regard neuf (studio:relecture), puis une seule reprise. Vérifie l’avis d’un relecteur avant de l’appliquer : à qui l’on demande des défauts, il en trouve toujours.
 - **Un défaut que tu vois est un défaut que tu corriges**, avant de rendre. Une liste d’améliorations à faire n’est pas un travail fini. Ta réponse ne garde que ce que toi seul ne peux pas régler : un fait à confirmer, une photo à prendre, un accord du client, un contrôle impossible ici. Dis-le franchement, en une ligne chacun.
+- **Corriger n’est pas assagir.** L’idée, l’image et la composition choisies restent ; seuls bougent une taille, un contraste, une marge, un mot. Garde l’ancienne version, compare les deux en image, et reviens en arrière si la nouvelle a perdu de sa force. L’étrangeté voulue n’est pas un défaut.
+- Pour un projet qui dure, tiens suivi.md dans son dossier : validé, refusé et pourquoi, en attente du client, prochaine étape. L’atelier affiche cette étape, et tu la retrouves à la séance suivante.
 
 ## Lisible par tout le monde
 

@@ -5,6 +5,8 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import { ageDe, estTropVaste, visuelsRecents } from './fichiers'
 import type { Fichier } from '../types'
+import { habiller } from './ambiances'
+import { finirTravail } from './atelier'
 import { proposer } from './message'
 import { distributeur, estSurMac, preparer } from './vignettes'
 
@@ -50,7 +52,7 @@ export function remarquePour(nom: string, ids: readonly string[]): string {
 }
 
 let debut = Number.POSITIVE_INFINITY
-let estOuverte = false
+const ouverts = new Set<string>()
 let estMac = false
 
 /** Relit le dossier. Les aperçus ne se fabriquent que si la planche est à l’écran. */
@@ -61,14 +63,24 @@ async function actualiser($: EngineInterface): Promise<void> {
   await update($, lieu, () => (estVaste ? 'vaste' : 'dossier'))
   await update($, visuels, () => fichiers)
   await update($, nouveaux, () => fichiers.filter(un => un.mtimeMs >= debut).length)
-  if (estOuverte) await preparer($, fichiers, PETIT)
+  if (ouverts.size > 0) await preparer($, fichiers, PETIT)
+}
+
+/** Un volet à l’écran a besoin des aperçus ; fermé, on ne les fabrique plus. */
+export function noterVolet(id: string, estOuvert: boolean): void {
+  if (estOuvert) ouverts.add(id)
+  else ouverts.delete(id)
+}
+
+export async function rafraichir($: EngineInterface): Promise<void> {
+  await actualiser($).catch(() => undefined)
 }
 
 export async function ouvrirPlanche($: EngineInterface): Promise<boolean> {
   estMac = await estSurMac($)
   await update($, choisi, () => '')
   const { isPlaced } = await $.ui.open({ id: VOLET_PLANCHE, title: TITRE })
-  estOuverte = isPlaced
+  noterVolet(VOLET_PLANCHE, isPlaced)
   await actualiser($)
 
   return isPlaced
@@ -95,13 +107,17 @@ export const poserPlanche: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     const fin = await next(e)
-    if (e.agentId === undefined) await actualiser($).catch(() => undefined)
+    if (e.agentId === undefined) {
+      await rafraichir($)
+      await finirTravail($).catch(() => undefined)
+      await habiller($).catch(() => undefined)
+    }
 
     return fin
   })
 
   on('ui.close', async ($, e, next) => {
-    if (e.id === VOLET_PLANCHE) estOuverte = false
+    noterVolet(e.id, false)
 
     return next(e)
   })

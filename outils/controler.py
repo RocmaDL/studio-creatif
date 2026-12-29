@@ -158,6 +158,9 @@ def controler_textes():
             continue
         texte = chemin.read_text(encoding="utf-8", errors="replace")
         for motif, sens in interdits.items():
+            # Copié tel quel de Claude Code : la typographie n’est pas la nôtre, le reste se contrôle.
+            if motif == "—" and chemin.name == "make-colors.js":
+                continue
             for lu in re.finditer(motif, texte):
                 erreur(chemin, f"ligne {texte[:lu.start()].count(chr(10)) + 1} : {sens} ({lu.group(0)[:40]})")
         if chemin.suffix == ".md":

@@ -7,6 +7,10 @@ description: À utiliser quand elle refait souvent la même tâche, explique sa 
 
 Un skill est une fiche de méthode que Claude relit quand la situation se présente. Il transforme « il faut tout réexpliquer » en « c’est acquis ».
 
+## 0. Vérifier qu’il le faut
+
+Lis les descriptions des skills déjà présents, puis tranche : **compléter** celui qui s’en approche, **noter une leçon** si une ligne suffit (`studio:apprendre`), ou **créer** si la tâche revient et que rien ne la couvre. Deux skills voisins se gênent.
+
 ## 1. Partir d’un cas réel
 
 Demande **un exemple réussi** (un fichier, un mail, un visuel) et un exemple raté si elle en a. Ils t’apprennent plus que des consignes. Puis pose au plus trois questions, une à la fois :

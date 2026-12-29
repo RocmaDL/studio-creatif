@@ -7,7 +7,7 @@ description: À utiliser pour tout visuel, texte, page ou imprimé avant de le r
 
 Résultat attendu : un travail que l’on voit, que l’on lit et que l’on comprend du premier coup, sans rien perdre de son caractère.
 
-Ces repères **s’inspirent** du RGAA (l’accessibilité des sites publics), du FALC (facile à lire et à comprendre) et des usages de l’imprimerie. Ils servent partout : une affiche, un post, un mail, une page. L’audace porte sur l’idée, la forme et le titre. Les informations restent faciles à lire.
+Ces repères **s’inspirent** du RGAA (l’accessibilité des sites publics), du FALC (facile à lire et à comprendre) et des usages de l’imprimerie. Ils servent partout : une affiche, un post, un mail, une page. L’audace porte sur l’idée, la forme et le titre. Les informations restent faciles à lire. Une correction garde l’idée, l’image et la composition : elle grossit la date, elle ne remplace pas le dessin par un titre.
 
 ## 1. Mesurer
 

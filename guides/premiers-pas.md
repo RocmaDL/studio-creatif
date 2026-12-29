@@ -2,6 +2,12 @@
 
 Dites la chose comme elle vient, même en désordre, même dictée. Claude la reformule, cherche ce qui manque, propose trois pistes et vous pose une seule question. Vous n’avez pas à apprendre l’art du prompt : c’est lui qui les écrit.
 
+## Ou sans rien écrire
+
+Ouvrez le dossier d’un projet : l’atelier s’affiche à côté de la conversation. Cliquez sur **Une affiche**, puis sur **Drôle**, écrivez « la boulangerie ferme du 2 au 15 août », et **Lancer trois directions**. Quand les images arrivent, un clic suffit : **Je la garde**, **Plus fou** ou **Trois variantes**.
+
+En bas de l’atelier, **L’ambiance** change l’air de toute l’application.
+
 ## À dire tel quel
 
 | Vous avez besoin de | Dites |

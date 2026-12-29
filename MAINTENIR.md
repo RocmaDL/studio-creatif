@@ -90,10 +90,15 @@ Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ic
 - `detourer.swift`, avec les vraies photos d’un client. Il tourne sur le Mac de GitHub (macOS 26.7.3, images d’exemple), mais personne n’a encore jugé la finesse des contours.
 - `lancer-adobe.sh`, avec Photoshop, Illustrator et InDesign ouverts.
 - Les listes d’outils (`Brewfile`), sur un Mac neuf.
+- L’atelier et les ambiances (`hooks/atelier.tsx`, `ambiances.tsx`, `scenes.ts`), les images sous une action et les sons. Les essais ne peignent rien : regarde les quatre ambiances, en clair et en sombre, avec un long message, puis écoute.
 - Les boutons, les volets (planche, versions, fiche), la ligne d’attente et le clic droit du plugin `studio`, dans l’application pour Mac. Leurs essais simulent l’application.
 - Le tirage, le contrôle de fadeur et l’exigence (`hooks/tirage.ts`, `fadeur.ts`, `exigence.ts`), avec Claude lui-même : à surveiller surtout, le temps et le quota pris par les recherches obligatoires.
 - La mesure demandée par l’audit de fin (`hooks/audit.ts`). Avec Claude lui-même, le renvoi et la correction ont été vus une fois ; la commande de mesure, elle, attendait une autorisation que l’essai ne pouvait pas donner.
 - L’atelier de lettres (`lettres.js`) et les mesures (`mesurer.js`), dans Chrome sur un Mac. Les essais passent par un navigateur sans fenêtre.
 - La méthode de `hooks/methode.ts`, avec Claude lui-même. Ses phrases ont été comparées avec et sans, sur six demandes types, avec un autre modèle.
+
+**Pièges de l’atelier.** `make-colors.js` est copié tel quel de l’outil `plugin-authoring` de Claude Code : recopie-le après une mise à jour, sans le modifier. Un message envoyé par un de nos boutons ne repasse pas par nos accroches : `message.ts` prépare donc les rappels lui-même, avec `depart.ts`.
+
+**Garde-fou d’audace, essayé le 29/12/2026.** Une affiche peu lisible à corriger, trois fois avec chaque consigne, sur un autre modèle : avec l’ancienne, l’image était réduite trois fois sur trois ; avec la nouvelle, elle restait entière trois fois sur trois.
 
 Quand un point est vérifié, retire-le de cette liste et note la version de macOS ou d’Adobe.

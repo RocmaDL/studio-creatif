@@ -6,6 +6,7 @@ import type { Register } from 'claude-code'
 import { aveuRestant, manquesDAudit } from './audit'
 import { manquesDExigence } from './exigence'
 import { manqueDeRegard } from './regard'
+import { manqueDeSuivi } from './reprise'
 
 export const poserFin: Register = (on, options) => {
   on('classic.Stop', async ($, e, next) => {
@@ -20,6 +21,9 @@ export const poserFin: Register = (on, options) => {
     ]
     const dits = manques.filter(un => un !== undefined)
     if (dits.length === 0) return fin
+    // Jamais un renvoi pour le seul suivi : il profite d’un retour déjà décidé.
+    const suivi = e.stop_hook_active ? undefined : manqueDeSuivi()
+    if (suivi !== undefined) dits.push(suivi)
 
     return {
       ...fin,

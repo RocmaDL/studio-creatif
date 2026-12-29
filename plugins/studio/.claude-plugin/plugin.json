@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -11,6 +11,25 @@
   "keywords": ["graphisme", "communication", "marketing", "brief", "français"],
   "types": "./types/index.d.ts",
   "userConfig": {
+    "ambiance": {
+      "type": "string",
+      "title": "Ambiance de l’application",
+      "description": "projet : les couleurs du client, lues dans sa charte ou son brief. table : gris neutres. labo : chambre noire. riso : deux encres. aucune : l’application d’origine. Le choix fait dans l’atelier l’emporte.",
+      "options": ["projet", "table", "labo", "riso", "aucune"],
+      "default": "projet"
+    },
+    "atelier": {
+      "type": "boolean",
+      "title": "Ouvrir l’atelier au démarrage",
+      "description": "Affiche à côté de la conversation le projet, ses images et de quoi lancer une création en quelques clics.",
+      "default": true
+    },
+    "images": {
+      "type": "boolean",
+      "title": "Montrer les images dans la conversation",
+      "description": "Chaque image que Claude fait ou regarde apparaît sous l’action.",
+      "default": true
+    },
     "recherche": {
       "type": "string",
       "title": "Recherche sur internet",

@@ -50,7 +50,7 @@ export function manquesDAudit(reponse: string): string[] {
   if (suivi.estAudite || suivi.produits.size === 0) return []
   suivi.estAudite = true
   const manques = [
-    `Fais l’audit de ${[...suivi.produits].map(nomDe).slice(0, 4).join(', ')}, comme si une autre personne te l’avait remis : la demande et ses points de réussite, les faits, l’orthographe, la lisibilité et la compréhension (skill studio:lisible), puis les règles de l’imprimeur si cela s’imprime. Corrige tout de suite chaque vrai défaut et recontrôle ce que tu as changé. Si tout est bon, ne change rien.`,
+    `Fais l’audit de ${[...suivi.produits].map(nomDe).slice(0, 4).join(', ')}, comme si une autre personne te l’avait remis : la demande et ses points de réussite, les faits, l’orthographe, la lisibilité et la compréhension (skill studio:lisible), puis les règles de l’imprimeur si cela s’imprime. Corrige tout de suite chaque vrai défaut et recontrôle ce que tu as changé. Corriger ne touche ni à l’idée, ni à l’image, ni à la composition : agrandis, contraste, décale, raccourcis un texte. Compare ensuite l’ancienne version et la nouvelle en image : si la nouvelle est plus sage, reviens à l’ancienne et trouve une autre correction. Si tout est bon, ne change rien.`,
   ]
   if (suivi.aMesurer.size > 0) {
     manques.push(

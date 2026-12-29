@@ -15,6 +15,8 @@ Résultat attendu : une page que le client signe, et qui permet de trancher tou
 
 Pose ensuite au client, par l’intermédiaire de la personne, les questions restées sans réponse. Une à la fois. La plus utile : « Qu’est-ce que vos clients perdraient si vous fermiez demain ? »
 
+Une réponse vague (« la qualité », « l’humain ») en appelle une autre : « Racontez-moi la dernière fois où cela s’est vu. » Note ses mots exacts entre guillemets, à part de ce que tu en déduis.
+
 ## 2. Prendre position
 
 Écris trois positionnements vraiment différents, avec ce modèle :

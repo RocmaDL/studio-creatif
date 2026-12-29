@@ -4,23 +4,26 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import { noterAudit, ouvrirAudit } from './audit'
+import { demarrerAmbiance, poserAmbiance } from './ambiances'
+import { accueillirFenetre, commencerTravail, demarrerAtelier, noterPas, ouvrirAtelier, poserAtelier } from './atelier'
+import { noterAudit } from './audit'
 import { ecrasementDans, envoiDans, suppressionDans } from './commandes'
-import { rappelPour, usageCreatif } from './demandes'
-import type { Recherche } from './demandes'
+import { preparerDemande, reglerDemande } from './depart'
 import { dire, poserClair } from './clair'
 import { poserClicDroit } from './clic-droit'
-import { noterExigence, ouvrirExigence, refusAvantRecherche } from './exigence'
+import { estVisuel } from './fichiers'
+import { noterExigence, refusAvantRecherche } from './exigence'
 import { noteDeFadeur, oublierFadeur } from './fadeur'
 import { poserFin } from './fin'
 import { FAMILLES, GARDER, REUSSI, champsDe, ideesEnTexte, remplir } from './idees'
 import type { Idee } from './idees'
+import { montrerImage, poserImages } from './images'
 import { proposer } from './message'
 import { ID_METHODE, METHODE } from './methode'
-import { demarrerPlanche, ouvrirPlanche, poserPlanche } from './planche'
+import { demarrerPlanche, ouvrirPlanche, poserPlanche, rafraichir } from './planche'
 import { noterRegard, oublierRegard } from './regard'
-import { texteDuTirage, tirer } from './tirage'
-import { demarrerVersions, garderRecents, ouvrirVersions, poserVersions, rappelDeReprise } from './versions'
+import { noterSuivi, redonnerSuivi } from './reprise'
+import { demarrerVersions, garderRecents, ouvrirVersions, poserVersions } from './versions'
 
 const VOLET = 'studio-idees'
 const TITRE = 'Que puis-je demander ?'
@@ -67,18 +70,6 @@ async function choisirIdee($: EngineInterface, idee: Idee, aUneFiche: boolean): 
   await update($, ideeOuverte, () => idee.titre)
 }
 
-/** Tire les cartes d’une création, en gardant la trace des dernières d’une séance à l’autre. */
-async function tirageDe($: EngineInterface, texte: string): Promise<string | undefined> {
-  const usage = usageCreatif(texte)
-  if (usage === undefined) return undefined
-  const garde = await $.store.get('dernieresCartes').catch(() => undefined)
-  const recents = Array.isArray(garde) ? garde.filter(une => typeof une === 'string') : []
-  const mains = tirer(usage, recents, Math.random)
-  await $.store.set('dernieresCartes', [...recents, ...mains.flatMap(main => Object.values(main))].slice(-80)).catch(() => undefined)
-
-  return texteDuTirage(usage, mains)
-}
-
 /** Regarde si le profil existe et si la dernière veille est ancienne. */
 async function accueillir($: EngineInterface): Promise<void> {
   const maison = await $.env.get('HOME')
@@ -106,19 +97,24 @@ async function accueillir($: EngineInterface): Promise<void> {
 }
 
 export const register: Register = (on, options) => {
-  const recherche = (options.recherche ?? 'auto') as Recherche
+  reglerDemande(options)
   const estGarde = options.garde !== false
   const aBandeau = options.bandeau !== false
   const aVersions = options.versions !== false
   const estClair = options.clair !== false
   const estAudacieux = options.audace !== false
   const estExigeant = options.exigence !== false
+  const aAtelier = options.atelier !== false
+  const aImages = options.images !== false
 
   poserPlanche(on, options)
   poserVersions(on, options)
   poserClair(on, options)
   poserFin(on, options)
   poserClicDroit(on, options)
+  poserAmbiance(on, options)
+  poserAtelier(on, options)
+  poserImages(on, options)
 
   // La personne n’a pas à connaître l’art de la demande : Claude reçoit la méthode.
   on('prompt.compose', async ($, e, next) => {
@@ -134,7 +130,22 @@ export const register: Register = (on, options) => {
     await demarrerPlanche($)
     // Un journal illisible n’empêche pas la séance de commencer.
     if (aVersions) await demarrerVersions($).catch(() => undefined)
+    redonnerSuivi()
+    // Un décor refusé ou un volet sans place ne doit rien retarder.
+    await demarrerAmbiance($, options.ambiance).catch(() => undefined)
+    await demarrerAtelier($, aAtelier).catch(() => undefined)
 
+    return next(e)
+  })
+
+  on('session.attach', async ($, e, next) => {
+    const attachee = await next(e)
+    await accueillirFenetre($).catch(() => undefined)
+    return attachee
+  })
+
+  on('session.compact', async ($, e, next) => {
+    if (e.agentId === undefined) redonnerSuivi()
     return next(e)
   })
 
@@ -142,6 +153,7 @@ export const register: Register = (on, options) => {
     if (e.agentId === undefined) {
       oublierRegard()
       oublierFadeur()
+      await commencerTravail($).catch(() => undefined)
       if (aVersions) await garderRecents($).catch(() => undefined)
     }
     return next(e)
@@ -157,6 +169,7 @@ export const register: Register = (on, options) => {
     const refus = estExigeant ? refusAvantRecherche(e.tool, entree) : undefined
     if (refus !== undefined) return { deny: refus }
 
+    await noterPas($, e.tool, entree).catch(() => undefined)
     const resultat = estClair ? await dire($, e.tool, entree, () => next(e)) : await next(e)
     if (resultat.deny !== undefined) return resultat
     const estRatee = resultat.isError === true
@@ -164,6 +177,9 @@ export const register: Register = (on, options) => {
     if (!estRatee) {
       noterRegard(e.tool, entree)
       noterAudit(e.tool, entree)
+      noterSuivi(e.tool, entree)
+      if (aImages) await montrerImage($, e.tool, e.tool_use_id, entree).catch(() => undefined)
+      if (estVisuel(String(entree.file_path ?? ''))) await rafraichir($)
     }
     const fadeur = estAudacieux && !estRatee ? noteDeFadeur(e.tool, entree) : undefined
     const notes = [estExigeant ? aide : undefined, fadeur].filter(une => une !== undefined)
@@ -180,13 +196,9 @@ export const register: Register = (on, options) => {
 
   on('prompt.submit', async ($, e, next) => {
     if (e.isMeta || ORIGINES_AUTOMATIQUES.has(e.origin.kind)) return next(e)
-    ouvrirExigence(e.command ? '' : e.text, recherche)
-    ouvrirAudit()
-    if (e.command) return next(e)
-    const doitPreciser = await read($, aPreciser)
+    const doitPreciser = !e.command && (await read($, aPreciser))
     if (doitPreciser) await update($, aPreciser, () => false)
-    const tirage = estAudacieux ? await tirageDe($, e.text) : undefined
-    const rappels = [rappelPour(e.text, recherche, doitPreciser), tirage, rappelDeReprise()].filter(un => un !== undefined)
+    const rappels = await preparerDemande($, e.command ? '' : e.text, doitPreciser)
 
     return next(rappels.length === 0 ? e : { ...e, context: [...(e.context ?? []), ...rappels] })
   })
@@ -297,6 +309,7 @@ export const register: Register = (on, options) => {
         {!estConnue && (
           <Button key="commencer" label="Commencer" variant="primary" onPress={() => proposer($, '/studio:demarrer')} />
         )}
+        <Button key="atelier" label="Atelier" onPress={() => ouvrirAtelier($)} />
         <Button key="idees" label="Idées" onPress={() => $.ui.open({ id: VOLET, title: TITRE })} />
         {images > 0 && <Button key="planche" label={`Planche · ${images}`} onPress={() => ouvrirPlanche($)} />}
         {aVersions && gardees.length > 0 && (

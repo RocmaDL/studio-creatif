@@ -32,6 +32,16 @@ declare module 'claude-code' {
       lieu: Shaped<'dossier' | 'vaste'>
       /** Nombre d’images apparues depuis le début de la séance. */
       nouveaux: Shaped<number>
+      /** Ambiance choisie : `projet`, `table`, `labo`, `riso` ou `aucune`. */
+      ambiance: Shaped<string>
+      /** Le dossier ouvert : nom, étapes faites, prochaine étape notée dans suivi.md. */
+      projet: Shaped<{ nom: string; etapes: string[]; suite: string }>
+      /** Les dernières actions de Claude, dites en français. */
+      pas: Shaped<string[]>
+      /** Vrai pendant que Claude travaille. */
+      auTravail: Shaped<boolean>
+      /** Support et ton cochés dans l’atelier. */
+      commande: Shaped<{ support: string; ton: string }>
       /** Copies gardées, de la plus récente à la plus ancienne. */
       copies: Shaped<Copie[]>
     }
