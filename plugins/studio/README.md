@@ -4,13 +4,14 @@
 
 Le noyau du Studio Créatif. Il change la façon dont Claude travaille avec une personne qui crée : il reformule une idée floue, cherche avant de répondre, relit avant de livrer et retient ce qu’on lui apprend.
 
-## Dix skills
+## Onze skills
 
 | Skill | Pour quoi faire |
 |---|---|
 | `demarrer` | Première séance : profil, mémoire, outils à brancher, état du Mac |
 | `brief` | Reformuler une demande floue, chercher, proposer trois pistes, poser une seule question |
 | `direction-artistique` | Trouver une idée, une composition et une matière propres au client, en trois directions montrées en images |
+| `inspiration` | Chercher des références sur Dribbble, Behance, Are.na ou Pinterest, en imaginer avec Gemini, les réunir sur une planche |
 | `ameliorer-prompt` | Écrire ou corriger un prompt pour une image, une vidéo ou un texte |
 | `recherche` | Chercher sur le web, ouvrir les sources, donner les liens |
 | `relecture` | Contrôler un travail avant de l’envoyer, l’imprimer ou le publier |

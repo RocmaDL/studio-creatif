@@ -13,7 +13,8 @@ Ta mémoire a une date. Les outils, les formats et les prix changent chaque mois
 |---|---|
 | Un fait précis (format, prix, date) | Une recherche, la page officielle ouverte |
 | « Comment on fait ? », choix d’un outil | Trois recherches dans le même tour, en français et en anglais, deux ou trois pages ouvertes |
-| Étude de marché, tendances, inspiration | Confie-la à l’agent `studio:veilleur`, avec une question précise et le format attendu |
+| Des images, des références, une ambiance | Skill `inspiration` : il ouvre les sites et regarde |
+| Étude de marché, tendances | Confie-la à l’agent `studio:veilleur`, avec une question précise et le format attendu |
 
 Lance les recherches indépendantes en même temps, pas l’une après l’autre.
 

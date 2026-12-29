@@ -19,6 +19,7 @@ export const FAMILLES: Famille[] = [
     id: 'visuel',
     nom: 'Visuel et print',
     idees: [
+      { titre: 'Chercher des inspirations', demande: 'Cherche des inspirations pour [projet] et montre-les-moi sur une planche.' },
       { titre: 'Trouver une direction artistique', demande: 'Cherche trois directions artistiques pour [projet] et montre-les-moi en images.' },
       { titre: 'Sortir du déjà-vu', demande: 'Ce visuel fait trop IA : [nom du fichier]. Trouve une autre idée.' },
       { titre: 'Vérifier un PDF avant l’imprimeur', demande: 'Vérifie le PDF [nom du fichier] avant de l’envoyer à l’imprimeur.' },

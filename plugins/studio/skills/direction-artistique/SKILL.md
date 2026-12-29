@@ -25,7 +25,7 @@ Lis d’abord `brief.md`, la charte du client, `~/Studio-Claude/lecons.md` et le
 
 ## 2. Le déjà-vu
 
-Ton premier réflexe est la moyenne de tout ce qui existe : c’est la meilleure définition du cliché. Remplis ce tableau avec les deux visuels que tout le monde ferait :
+Ton premier réflexe est la moyenne de tout ce qui existe : c’est la meilleure définition du cliché. Va le constater en images sur Dribbble et Behance (skill `inspiration`, étapes 1 et 2), puis remplis ce tableau avec les deux visuels que tout le monde ferait :
 
 | | Objet et cadrage | Fond | Encres | Police, par son nom | Phrase |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Réponds ensuite par oui ou non, pour chacune :
 
 ## 5. Trois directions
 
-Garde trois idées **de natures différentes** : une portée par un objet ou une photo, une par les mots, une par une forme ou un procédé. Remplis cette fiche pour chacune, sans sauter de ligne :
+Garde trois idées **de natures différentes** : une portée par un objet ou une photo, une par les mots, une par une forme ou un procédé. Avant de composer, cherche des références **d’un autre domaine** et essaie les idées en images avec Gemini (skill `inspiration`, étapes 2 à 4) ; pour un petit format, deux ou trois références suffisent. Remplis cette fiche pour chacune, sans sauter de ligne :
 
 ```markdown
 ### A. [nom en deux ou trois mots]

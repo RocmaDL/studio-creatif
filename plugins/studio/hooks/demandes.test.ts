@@ -170,3 +170,19 @@ test('quand elle désigne ses documents, ce sont eux la source', () => {
 test('le bouton « Préciser ma demande » passe avant tout le reste', () => {
   expect(rappelPour('oui', 'jamais', true)).toContain('studio:brief')
 })
+
+test('des inspirations demandées passent par le skill inspiration, pas par un visuel fini', () => {
+  for (const texte of [
+    'Trouve-moi des inspirations pour une affiche de fleuriste',
+    'inspire-moi pour le logo du café',
+    'Montre-moi des inspirations sur Pinterest et Dribbble',
+    'Fais une planche d’ambiance pour la marque de savons',
+    'Il me faut un moodboard',
+  ]) {
+    expect(rappelPour(texte, 'auto')).toContain('studio:inspiration')
+    expect(rappelPour(texte, 'auto')).not.toContain('studio:brief')
+  }
+  for (const texte of ['Range mes inspirations dans le dossier Papeterie', 'Le client dit que ses inspirations sont japonaises']) {
+    expect(rappelPour(texte, 'auto') ?? '').not.toContain('studio:inspiration')
+  }
+})

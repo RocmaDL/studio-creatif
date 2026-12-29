@@ -18,6 +18,8 @@ export type Genre = {
   estRetouche: boolean
   /** Une remarque sans détail sur un résultat : « bof », « il manque un truc ». */
   estVague: boolean
+  /** Des inspirations ou une planche d’ambiance demandées. */
+  estInspiration: boolean
   /** Elle désigne ses propres documents comme source. */
   aSesSources: boolean
   /** Une préférence ou une correction à retenir. */
@@ -83,6 +85,10 @@ const VAGUE = new RegExp(
 const SES_SOURCES =
   /(^|[ ,(])(avec|d'après|selon|à partir (de|du|des|d'))( |(?<='))?(ce qu'il y a|ce qui est|ce que j'ai|(mes|mon|ces|les|la|le|l')? ?(notes?|documents?|fichiers?|dossier|brief|mails?|infos?|informations|logo))(?=[ ,.!?:)]|$)/
 
+/** Elle veut des images à regarder, pas encore un visuel. */
+const INSPIRATION =
+  /(^|[ ,.!?(])((cherche|trouve|montre|donne|propose)(r|z)?(-(moi|nous))? [^.!?]{0,30}(inspirations?|références? visuelles?|moodboards?)|inspire-moi|(une? |des )?(moodboards?|planches? (d'inspirations?|d'ambiance|de tendances?)))(?=[ ,.!?:;)]|$)/
+
 const ADJECTIF_DUR = 'banal|fade|plat|générique|lisse|cliché|déjà vu|bateau|convenu|froid|moche|mal composé|chargé'
 
 const REFUS = new RegExp(
@@ -117,6 +123,7 @@ export function genreDe(texte: string): Genre {
   const estBanale = mots.length === 0 || (mots.length <= 6 && mots.every(mot => PETITS_MOTS.has(mot)))
   const estMecanique = !estBanale && GESTE.test(sansPolitesse(propre))
   const demande = sansPolitesse(propre)
+  const estInspiration = !estBanale && INSPIRATION.test(demande)
   const estRefus = !estBanale && !estMecanique && REFUS.test(propre)
   const estRetouche = !estBanale && !estMecanique && !estRefus && RETOUCHE.test(demande)
   const estVisuelle = !estBanale && !estMecanique && !estRetouche && VISUEL.test(demande) && !TEXTE_A_ECRIRE.test(demande)
@@ -141,6 +148,7 @@ export function genreDe(texte: string): Genre {
     estRefus,
     estRetouche,
     estVague,
+    estInspiration,
     aSesSources: SES_SOURCES.test(propre),
     estPreference: !estBanale && PREFERENCE.test(propre),
   }
@@ -153,6 +161,8 @@ const LIGNES = {
     'Un visuel est demandé : avant de dessiner, passe par le skill studio:direction-artistique (idée, composition, matière, trois directions montrées en images).',
   refus:
     'Si cette remarque vise un visuel que tu viens de montrer, ne le retouche pas : reprends le skill studio:direction-artistique, section « Quand elle dit », et repars de ce qui lâche.',
+  inspiration:
+    'Des inspirations sont demandées : passe par le skill studio:inspiration (sites ouverts et regardés, essais avec Gemini, planche en image).',
   recherche:
     'Avant de répondre, fais au moins une recherche web utile à cette demande, ouvre les pages qui comptent et donne leurs liens.',
   preference:
@@ -170,7 +180,9 @@ export function rappelPour(texte: string, recherche: Recherche, doitPreciser = f
   if (genre.estBanale && !doitPreciser) return undefined
 
   const lignes: string[] = []
-  if (doitPreciser || genre.estFloue) {
+  if (genre.estInspiration && !doitPreciser) {
+    lignes.push(LIGNES.inspiration)
+  } else if (doitPreciser || genre.estFloue) {
     lignes.push(LIGNES.brief)
   } else if (genre.estRefus) {
     lignes.push(LIGNES.refus)
