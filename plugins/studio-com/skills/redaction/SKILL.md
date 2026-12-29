@@ -19,6 +19,7 @@ Résultat attendu : un texte qu’elle peut publier sans le retoucher, qui sonn
 - Commence par le plus intéressant : le fait, la scène ou le résultat. Pas par le contexte, ni par « Ravie de vous annoncer ».
 - Une idée par phrase. Des verbes concrets, des noms propres, des détails vérifiables.
 - Le lecteur se voit dans le texte : dis ce que cela change pour lui.
+- Compris du premier coup : phrases courtes et actives, mots connus, sigles en entier, dates complètes (partie « Comprendre » du skill `studio:lisible`).
 - Une seule demande à la fin, facile à faire.
 - **Ce que ni elle ni la fiche ne disent s’écrit entre crochets** : « à partir du [date] », « [prix] ». Une date de début, un jour, un prix ou une durée ne se devinent pas, même quand ils semblent aller de soi.
 

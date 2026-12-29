@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -28,6 +28,12 @@
       "type": "boolean",
       "title": "Exiger la recherche et l’apprentissage",
       "description": "Claude doit chercher la meilleure méthode sur internet avant de produire, puis noter ce qu’il a appris. Le réglage de recherche « jamais » retire la partie recherche.",
+      "default": true
+    },
+    "audit": {
+      "type": "boolean",
+      "title": "Auditer avant de rendre",
+      "description": "Avant de finir, Claude relit ce qu’il a produit, mesure la lisibilité et corrige lui-même les défauts au lieu de vous les énumérer.",
       "default": true
     },
     "garde": {

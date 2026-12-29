@@ -9,4 +9,5 @@ brew "pngquant"      # alléger les PNG
 brew "jpegoptim"     # alléger les JPEG
 brew "webp"          # créer des images légères pour le web
 brew "svgo"          # nettoyer les SVG
-brew "node"          # nécessaire à Playwright, qui pilote un navigateur
+brew "node"          # lancer de petits outils JavaScript, et Playwright, qui pilote un navigateur
+brew "uv"            # lancer de petits scripts Python sans rien mélanger sur le Mac

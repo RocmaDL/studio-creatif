@@ -185,6 +185,62 @@ class Rendu(unittest.TestCase):
         self.assertTrue((self.dossier / "affiche.pdf").read_bytes().startswith(b"%PDF"))
 
 
+AFFICHE = """<!doctype html><html lang="fr"><meta charset="utf-8"><title>A</title><style>
+body{margin:0;background:#fff;font-family:sans-serif;height:840px;position:relative} p{position:absolute;margin:0;white-space:nowrap}</style>
+<p style="left:60px;top:100px;font-size:60px">Grand titre</p>
+<p style="left:60px;top:300px;font-size:5px">Mention minuscule</p>
+<p style="left:60px;top:400px;font-size:30px;color:#ddd">Texte pâle</p>
+<p style="left:2px;top:500px;font-size:30px">Près du bord</p></html>"""
+
+
+class Mesures(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.dossier = Path(self.temp.name)
+        self.addCleanup(self.temp.cleanup)
+
+    def mesurer(self, page, *arguments):
+        (self.dossier / "page.html").write_text(page, encoding="utf-8")
+        retour = lancer("page.html", "m.txt", *arguments, dossier=self.dossier)
+        self.assertEqual(retour.returncode, 0, retour.stderr)
+        texte = (self.dossier / "m.txt").read_text(encoding="utf-8").replace("\u00a0", " ")
+        return texte.split("À REGARDER")[0], texte
+
+    def test_affiche(self):
+        corriger, _ = self.mesurer(AFFICHE, 594, 840, 297)
+        self.assertRegex(corriger, "Texte de .* pt, 10 pt au moins.*Mention minuscule")
+        self.assertRegex(corriger, "Contraste .*Texte pâle")
+        self.assertRegex(corriger, "mm de la coupe.*Près du bord")
+        self.assertNotIn("Grand titre", corriger)
+
+    def test_page(self):
+        corriger, _ = self.mesurer("<!doctype html><meta charset=utf-8><p>Bonjour</p><img src='x.png'>", 800, 600, "ecran")
+        for manque in ("langue", "titre", "texte de remplacement"):
+            self.assertIn(manque, corriger)
+
+
+class Lettres(unittest.TestCase):
+    def test_chaque_effet_dessine_et_garde_le_texte(self):
+        effets = ["decoupe", "coulure", "vapeur", "degrade", "fluide", "fonte", "echo", "etirement", "pochoir", "usure", "trame",
+                  "pixels", "ondes", "variable", "variable coulure"]
+        with tempfile.TemporaryDirectory() as temp:
+            dossier = Path(temp)
+            shutil.copy(SKILL / "assets/lettres.js", dossier)
+            (dossier / "page.html").write_text(
+                '<!doctype html><html lang="fr"><meta charset="utf-8"><title>E</title><style>body{margin:0}h2{height:200px;margin:0;'
+                'padding-left:200px;font:bold 80px sans-serif}</style>'
+                + "".join(f'<h2 class="lettres" data-effet="{un}">Pain</h2>' for un in effets)
+                + '<script src="lettres.js"></script></html>', encoding="utf-8")
+            retour = lancer("page.html", "s.png", 600, 200 * len(effets), dossier=dossier)
+            self.assertEqual(retour.returncode, 0, retour.stderr)
+            _, _, lire = pixels(dossier / "s.png")
+            for i, un in enumerate(effets):
+                encres = sum(lire(x, y)[0] < 200 for y in range(200 * i, 200 * i + 110, 3) for x in range(190, 420, 3))
+                self.assertGreater(encres, 60, un)
+            retour = lancer("page.html", "m.txt", 600, 200 * len(effets), "ecran", dossier=dossier)
+            self.assertIn("Pain", retour.stdout)
+
+
 class Erreurs(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -206,7 +262,9 @@ class Erreurs(unittest.TestCase):
         self.refuse(1, "150 pixels", "page.html", "s.png", 728, 90)
         self.refuse(1, "nombres entiers", "page.html", "s.png", 375, 812, 1, "ecran")
         self.refuse(1, "est une image", "page.html", "s.pdf", 375, 812, 1, "ecrans")
-        self.refuse(1, ".png ou .pdf", "page.html", "s.jpg", 10, 10)
+        self.refuse(1, ".png, .pdf ou .txt", "page.html", "s.jpg", 10, 10)
+        self.refuse(1, "Dis l’usage", "page.html", "m.txt", 594, 840)
+        self.refuse(1, "largeur et la hauteur", "page.html", "m.txt", 594, "auto", 297)
         for echelle in ("1,5", "x2", ".", "1.2.3"):
             self.refuse(1, "un nombre, avec un point", "page.html", "s.png", 594, 840, echelle)
         self.refuse(1, "« auto » mesure", "page.html", "s.png", 594, "auto", 1, 0, 5)

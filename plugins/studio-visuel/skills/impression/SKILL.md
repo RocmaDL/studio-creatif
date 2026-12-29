@@ -5,7 +5,7 @@ description: À utiliser avant tout envoi à l’imprimeur, ou dès qu’on parl
 
 # Prêt pour l’imprimeur
 
-Résultat attendu : un verdict clair, les corrections exactes à faire, et un message prêt à envoyer à l’imprimeur.
+Résultat attendu : un fichier corrigé, un verdict clair et un message prêt à envoyer à l’imprimeur. Pour un imprimé à créer, applique d’abord la partie « À l’impression » du skill `studio:lisible`.
 
 ## 1. Contrôler le PDF
 

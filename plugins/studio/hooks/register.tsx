@@ -4,6 +4,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { noterAudit, ouvrirAudit } from './audit'
 import { ecrasementDans, envoiDans, suppressionDans } from './commandes'
 import { rappelPour, usageCreatif } from './demandes'
 import type { Recherche } from './demandes'
@@ -160,7 +161,10 @@ export const register: Register = (on, options) => {
     if (resultat.deny !== undefined) return resultat
     const estRatee = resultat.isError === true
     const aide = noterExigence(e.tool, entree, estRatee)
-    if (!estRatee) noterRegard(e.tool, entree)
+    if (!estRatee) {
+      noterRegard(e.tool, entree)
+      noterAudit(e.tool, entree)
+    }
     const fadeur = estAudacieux && !estRatee ? noteDeFadeur(e.tool, entree) : undefined
     const notes = [estExigeant ? aide : undefined, fadeur].filter(une => une !== undefined)
     if (notes.length === 0) return resultat
@@ -177,6 +181,7 @@ export const register: Register = (on, options) => {
   on('prompt.submit', async ($, e, next) => {
     if (e.isMeta || ORIGINES_AUTOMATIQUES.has(e.origin.kind)) return next(e)
     ouvrirExigence(e.command ? '' : e.text, recherche)
+    ouvrirAudit()
     if (e.command) return next(e)
     const doitPreciser = await read($, aPreciser)
     if (doitPreciser) await update($, aPreciser, () => false)

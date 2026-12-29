@@ -69,11 +69,11 @@ Garde trois idées **de natures différentes** : une portée par un objet ou un
 **Image** : photo du client, photo ou scan à faire, archive libre, image d’IA à transformer, ou dessin en une encre ; si elle manque encore, ce que l’on montre en attendant
 **Encres** : une à quatre, la part de chacune, et l’endroit précis où elle existe dans le sujet, ou « proposition » avec ce qu’il faut relever chez le client
 **Procédé** : comment l’objet serait fabriqué, et la trace que cela laisse ; pour un écran, ce qui change avec l’heure, le geste ou les données
-**Police** : nom, licence, et son lien avec le sujet
-**Point faible** : …
+**Police** : nom, licence, lien avec le sujet, et ce qui arrive aux lettres du titre (skill `lettrage`)
+**Risque** : … et comment tu le lèves avant de montrer
 ```
 
-- Trois idées, trois titres, trois compositions. Si deux directions partagent l’un des trois, remplace la plus faible. Une encre ou une police peut servir deux fois.
+- Trois idées, trois titres, trois compositions, trois polices de titre. Si deux directions partagent l’un des quatre, remplace la plus faible. Une encre peut servir deux fois.
 - Un objet **dessiné ou fait par une IA** s’imprime dans une encre qui n’est pas sa couleur. Une vraie photo du client peut garder les siennes.
 - Une direction sur trois, au plus, est posée sur du blanc.
 - « Un titre, puis une image, puis trois lignes » n’est pas une composition, c’est une pile. S’il n’y a pas de verbe, cherche encore.
@@ -97,7 +97,7 @@ Largeur et hauteur de la page en pixels, puis l’échelle. Pour une planche, é
 Fais trois passes, chacune sur les trois directions à la fois. **Ouvre l’image** à chaque passe :
 
 1. **De loin**, à 200 pixels de large (même commande, échelle 200 ÷ largeur) : on voit l’idée, une seule chose domine, le vide est d’un seul tenant, et les couleurs réunies ne racontent rien d’autre, comme un drapeau ou une enseigne connue. Une encre annoncée peut encore changer : dis-le en montrant.
-2. **De près**, à 100 % : textes lisibles et entiers, accents des capitales compris, bords, alignements, lignes coupées au sens, ce qui se touche ou se recouvre sans raison.
+2. **De près**, à 100 % : textes lisibles et entiers, accents des capitales compris, bords, alignements, lignes coupées au sens, ce qui se touche ou se recouvre sans raison. Mesure aussi tailles, contrastes et marges (skill `lisible`).
 3. **En retirant** : enlève un élément. Si l’idée tient, il ne revient pas.
 
 Compare enfin avec [references/signes-ia.md](references/signes-ia.md) et remplace tout ce qui s’y trouve.
@@ -116,13 +116,13 @@ Compare enfin avec [references/signes-ia.md](references/signes-ia.md) et remplac
 | Compare aux dernières lignes de `idees.md` | autre mécanisme, autre composition, autres encres, autre procédé |
 | Justifie chaque choix en une phrase | chaque phrase contient un fait du projet |
 
-Une épreuve qui ne s’applique pas se note « sans objet », avec sa raison. Une épreuve ratée se corrige avant de montrer : retourne à l’étape qu’elle concerne. Si la correction change une vignette déjà choisie, montre les deux versions. Deux épreuves attendent parfois un fait que seul le client possède, celle du concurrent et celle des justifications. Écris alors à cette place la question qui les ferait réussir, et pose-la à l’étape 8. Fais ensuite relire la planche par l’agent `studio:critique-visuelle`.
+Une épreuve qui ne s’applique pas se note « sans objet », avec sa raison. Une épreuve ratée se corrige avant de montrer : retourne à l’étape qu’elle concerne. Si la correction change une vignette déjà choisie, montre les deux versions. Deux épreuves attendent parfois un fait que seul le client possède, celle du concurrent et celle des justifications. Écris alors à cette place la question qui les ferait réussir, et pose-la à l’étape 8. Fais ensuite relire la planche par l’agent `studio:critique-visuelle`, et corrige ce qu’il trouve de juste avant de montrer.
 
 ## 8. Montrer
 
 1. Une image avec les trois directions côte à côte, à la même taille, sur leur vrai support si possible (skill `mise-en-situation`).
 2. Pour chacune : sa lettre, son nom, l’idée en une phrase.
-3. Ta recommandation : parmi celles qui ont réussi leurs épreuves, celle qui gagne à 200 pixels et s’éloigne le plus du déjà-vu. Donne sa raison et son point faible.
+3. Ta recommandation : parmi celles qui ont réussi leurs épreuves, celle qui gagne à 200 pixels et s’éloigne le plus du déjà-vu. Donne sa raison, et ce qui dépend encore d’elle ou du client.
 4. Ce qui la rendrait vraiment à ce client : le détail à lui demander, la photo ou le scan qu’elle peut faire elle-même.
 5. Une seule question : laquelle ? Si elle te laisse choisir, prends ta recommandation.
 

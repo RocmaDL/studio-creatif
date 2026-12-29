@@ -43,7 +43,7 @@ Ils rendent Claude plus capable. Présente-les par usage :
 
 | Lot | Ce que cela permet | Fichier |
 |---|---|---|
-| **Essentiel** | Contrôler un PDF avant l’imprimeur, traiter des images par lots, alléger des fichiers, piloter un navigateur | [Brewfile.essentiel](references/Brewfile.essentiel) |
+| **Essentiel** | Contrôler un PDF avant l’imprimeur, traiter des images par lots, alléger des fichiers, piloter un navigateur, lancer de petits scripts Node et Python | [Brewfile.essentiel](references/Brewfile.essentiel) |
 | **Vidéo et documents** | Couper, convertir, sous-titrer, faire un GIF, lire le texte d’un scan | [Brewfile.video-documents](references/Brewfile.video-documents) |
 | **Applications** | Agrandir une photo, alléger des images à la souris, dessiner un schéma | [Brewfile.applications](references/Brewfile.applications) |
 

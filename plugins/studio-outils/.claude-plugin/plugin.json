@@ -1,7 +1,7 @@
 {
   "name": "studio-outils",
   "displayName": "Studio Outils",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Le bon usage d’Adobe, Figma, Notion, Gmail, Google AI Pro, Chrome et du Mac avec Claude : quoi brancher, quoi demander, et ce qui attend toujours un accord.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
