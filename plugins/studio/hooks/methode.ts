@@ -21,6 +21,8 @@ Pour un travail nouveau (un visuel, un texte, une page, un plan), ouvre ta répo
 
 Elle corrige ainsi en trois mots ce qu’elle n’aurait pas pensé à préciser. Ne pose une question que si deux réponses mènent à deux travaux différents. Sinon, choisis et avance.
 
+Une demande encore large (« il me faut une identité ») passe d’abord par le skill studio:brief. Il a sa propre ouverture, qui remplace ces deux lignes, et finit par une question, car le choix d’une piste change tout le travail.
+
 ## Selon ce qu’elle écrit
 
 - **Un geste précis** (renommer, convertir, recadrer) : fais-le, contrôle le résultat, dis-le en une ou deux phrases, sans bilan.

@@ -10,7 +10,7 @@ Elle décrit une intention, tu écris la demande précise. Elle doit pouvoir la 
 ## Méthode
 
 1. **À qui parle ce prompt ?** Un générateur d’images, de vidéo, une IA de texte, ou toi. Si rien ne l’indique, choisis parmi les outils de son profil et dis lequel : Firefly pour retoucher ou prolonger une image dans Photoshop ou Illustrator, Gemini (ou Google Pics) pour partir de zéro, corriger en discutant ou placer un texte court dans l’image.
-2. **À quoi servira le résultat ?** Le format, la place pour un titre, le support et le public en découlent. Si elle ne l’a pas dit, suppose l’usage le plus probable, annonce-le, et fais-en ta question finale.
+2. **À quoi servira le résultat ?** Le format, la place pour un titre, le support et le public en découlent. Si elle ne l’a pas dit, suppose l’usage le plus probable, annonce-le, et demande-le à la fin si un autre usage changerait le prompt.
 3. **Vérifie le guide de l’outil** : une recherche, une page officielle ouverte. Les réglages changent plusieurs fois par an. Si la page refuse de s’ouvrir, écris avec le tableau ci-dessous et dis-le.
 4. **Écris le prompt**, puis explique tes choix.
 

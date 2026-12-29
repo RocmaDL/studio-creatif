@@ -57,7 +57,7 @@ brew bundle --file="${CLAUDE_SKILL_DIR}/references/Brewfile.essentiel"
 
 Compte quelques minutes et vérifie la place libre avant. Contrôle le résultat avec `brew bundle check`, puis fais une démonstration sur un de ses fichiers.
 
-**Profils d’impression** : PSO Coated v3 et PSO Uncoated v3 se téléchargent gratuitement sur [eci.org](https://www.eci.org/). Elle double-clique, ColorSync les installe.
+**Profils d’impression** : PSO Coated v3 et PSO Uncoated v3 se téléchargent gratuitement sur [eci.org](https://www.eci.org/). Ils se rangent dans `~/Library/ColorSync/Profiles` : dans le Finder, **Aller > Aller au dossier**. Redémarre ensuite le logiciel Adobe.
 
 ## 5. Automatiser un geste
 

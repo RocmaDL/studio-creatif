@@ -45,7 +45,7 @@ Lance les recherches indépendantes en même temps, pas l’une après l’autre
 | Intérêt du public | trends.google.fr |
 | Chiffres | insee.fr, data.gouv.fr, librairie.ademe.fr, ministères |
 | Marques déjà déposées | data.inpi.fr, tmdn.org/tmview, euipo.europa.eu/eSearch |
-| Images libres de droits | openverse.org, gallica.bnf.fr, unsplash.com, pexels.com (lire la licence de chaque image) |
+| Images libres de droits | openverse.org, pdimagearchive.org, unsplash.com, pexels.com (lire la licence de chaque image). Gallica sert à chercher : pour un travail facturé, la BnF demande son accord et une redevance |
 | Impression | eci.org pour les profils ICC, le guide technique de l’imprimeur choisi |
 
 Certains sites refusent la lecture automatique. Ouvre-les alors dans le navigateur de l’application, ou demande une capture.
