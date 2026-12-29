@@ -1,0 +1,13 @@
+{
+  "name": "studio-com",
+  "displayName": "Studio Com",
+  "version": "0.1.0",
+  "description": "Communication, marketing et relation client : stratégie, calendrier, textes, campagnes, études de marché, devis, retours clients et référencement.",
+  "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "homepage": "https://github.com/RocmaDL/studio-creatif",
+  "repository": "https://github.com/RocmaDL/studio-creatif",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["communication", "marketing", "rédaction", "réseaux sociaux", "devis", "SEO", "français"],
+  "dependencies": ["studio"]
+}

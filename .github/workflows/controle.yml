@@ -1,0 +1,87 @@
+name: Contrôle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# « shell: bash » écrit en toutes lettres : sans lui, une panne au milieu d’un « | » passerait inaperçue.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  textes:
+    name: Skills, liens internes, catalogue
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 outils/controler.py
+      - run: python3 outils/catalogue.py --verifier
+
+  plugins:
+    name: Plugins valides et installables
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code
+      - name: Valider la marketplace et chaque plugin
+        run: |
+          claude plugin validate --strict .
+          for plugin in plugins/*/; do claude plugin validate --strict "$plugin"; done
+      - run: claude plugin test plugins/studio
+      - name: Installer dans un dossier neuf
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/neuf"
+          claude plugin marketplace add "$PWD"
+          claude plugin install studio-complet@studio-creatif
+          claude plugin install antialgorithm@studio-creatif
+          claude plugin list | tee "$RUNNER_TEMP/liste.txt"
+          for plugin in plugins/*/; do grep -q "$(basename "$plugin")@studio-creatif" "$RUNNER_TEMP/liste.txt"; done
+
+  scripts:
+    name: Scripts (${{ matrix.systeme }})
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Outils (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --yes poppler-utils ghostscript imagemagick
+      - name: Outils (Mac)
+        if: runner.os == 'macOS'
+        run: brew install poppler ghostscript imagemagick
+      - name: Essais
+        # Sur Mac, /bin/bash est la version 3.2 d’Apple : celle que les scripts rencontreront.
+        env:
+          STUDIO_BASH: /bin/bash
+        run: python3 -m unittest discover --start-directory tests --verbose
+      - name: Détourage avec Vision (Mac, à titre indicatif)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          swift plugins/studio-visuel/skills/photo-lot/scripts/detourer.swift "$RUNNER_TEMP/detoure" exemples/images/*.jpg
+          ls -l "$RUNNER_TEMP/detoure"

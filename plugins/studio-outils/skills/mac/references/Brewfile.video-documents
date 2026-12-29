@@ -1,0 +1,7 @@
+# Lot « Vidéo et documents » : gratuit, sans compte.
+# Installation : brew bundle --file=Brewfile.video-documents
+brew "ffmpeg"          # couper, convertir, recadrer une vidéo, extraire le son
+brew "gifsicle"        # créer et alléger des GIF
+brew "tesseract"       # lire le texte d'une image ou d'un scan
+brew "tesseract-lang"  # le français et les autres langues
+brew "pandoc"          # passer d'un format de document à un autre

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "studio-creatif",
+  "description": "Un studio de graphisme, de communication et de marketing pour Claude, en français, pensé pour une personne qui ne code pas.",
+  "owner": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "plugins": [
+    {
+      "name": "studio-complet",
+      "displayName": "Studio Créatif (complet)",
+      "source": "./plugins/studio-complet",
+      "description": "Tout le studio en une fois. À installer en premier.",
+      "category": "design"
+    },
+    {
+      "name": "studio",
+      "displayName": "Studio",
+      "source": "./plugins/studio",
+      "description": "Le noyau : reformule une idée floue, cherche sur le web, relit, retient les préférences, crée les skills qui manquent.",
+      "category": "design"
+    },
+    {
+      "name": "studio-visuel",
+      "displayName": "Studio Visuel",
+      "source": "./plugins/studio-visuel",
+      "description": "Infographies, réseaux sociaux, contrôle avant impression, images par IA, photos par lots, mises en situation.",
+      "category": "design"
+    },
+    {
+      "name": "studio-marque",
+      "displayName": "Studio Marque",
+      "source": "./plugins/studio-marque",
+      "description": "Positionnement, nom, identité visuelle, logo, couleurs, charte graphique.",
+      "category": "design"
+    },
+    {
+      "name": "studio-web",
+      "displayName": "Studio Web",
+      "source": "./plugins/studio-web",
+      "description": "Maquettes, audits UX et accessibilité, parcours, systèmes de design.",
+      "category": "design"
+    },
+    {
+      "name": "studio-com",
+      "displayName": "Studio Com",
+      "source": "./plugins/studio-com",
+      "description": "Stratégie, calendrier, rédaction, campagnes, études, devis et retours clients, référencement.",
+      "category": "marketing"
+    },
+    {
+      "name": "studio-outils",
+      "displayName": "Studio Outils",
+      "source": "./plugins/studio-outils",
+      "description": "Adobe, Figma, Notion, Gmail, Google AI Pro, Mac et Chrome : quoi brancher et quoi demander.",
+      "category": "productivity"
+    },
+    {
+      "name": "logo-design",
+      "displayName": "Logo Design (kaankiziltug)",
+      "source": {
+        "source": "github",
+        "repo": "kaankiziltug/logo-design-skill",
+        "sha": "9e92d677c1c4b971c13f492d62d81a3de7d27442"
+      },
+      "description": "Méthode de logo du brief aux fichiers finaux, avec essais à petite taille et bibliothèque d’étude. Facultatif, en anglais.",
+      "homepage": "https://github.com/kaankiziltug/logo-design-skill",
+      "license": "MIT",
+      "category": "design"
+    },
+    {
+      "name": "icon-design",
+      "displayName": "Icon Design (Jaksenc)",
+      "source": {
+        "source": "github",
+        "repo": "Jaksenc/icon-design",
+        "sha": "da41f91f2d72e467571eb4332a8c0d113279b795"
+      },
+      "description": "Compléter, dessiner et contrôler un jeu d’icônes. Facultatif, en anglais.",
+      "homepage": "https://github.com/Jaksenc/icon-design",
+      "license": "MIT",
+      "category": "design"
+    },
+    {
+      "name": "motion-design",
+      "displayName": "Motion Design (LottieFiles)",
+      "source": {
+        "source": "github",
+        "repo": "LottieFiles/motion-design-skill",
+        "sha": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb"
+      },
+      "description": "Règles du mouvement pour un logo animé, une interface ou un prototype. Facultatif, en anglais.",
+      "homepage": "https://github.com/LottieFiles/motion-design-skill",
+      "license": "MIT",
+      "category": "design"
+    },
+    {
+      "name": "antialgorithm",
+      "displayName": "antialgorithm (mankidev)",
+      "source": {
+        "source": "github",
+        "repo": "mankidev/antialgorithm",
+        "sha": "71e13cd50228f9191d941e969ed5cb4b3f952224"
+      },
+      "description": "Écarte la première idée, celle que tout le monde aurait, et part du projet réel. Facultatif mais conseillé, en anglais.",
+      "homepage": "https://github.com/mankidev/antialgorithm",
+      "license": "MIT",
+      "category": "design"
+    }
+  ]
+}

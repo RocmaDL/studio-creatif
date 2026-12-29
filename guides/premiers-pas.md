@@ -1,0 +1,59 @@
+# Vos premières demandes
+
+Dites la chose comme elle vient, même en désordre, même dictée. Claude la reformule, cherche ce qui manque, propose trois pistes et vous pose une seule question. Vous n’avez pas à apprendre l’art du prompt : c’est lui qui les écrit.
+
+## À dire tel quel
+
+| Vous avez besoin de | Dites |
+|---|---|
+| Une affiche | « Une affiche pour les portes ouvertes de l’école, à mettre dans les vitrines du quartier. » |
+| Un post, une story | « Une story : le boulanger ajoute une fournée à 17 h. » |
+| Une identité | « Je vois lundi une fromagerie qui ouvre. Prépare-moi trois territoires. » |
+| Un site | « Il me faut une page d’accueil pour un kiné. Montre-moi trois directions sur téléphone. » |
+| Des chiffres en image | « Fais une infographie avec ce rapport, pour le hall de la mairie. » |
+| Un contrôle | « Vérifie ce PDF avant que je l’envoie à l’imprimeur. » |
+| Un travail en série | « Détoure ces trente photos et mets-les en carré sur fond blanc. » |
+| Un texte | « Réécris cette page, elle sonne creux. » |
+| Une réponse délicate | « Le client a répondu ça. Qu’est-ce que je lui dis ? » |
+| Un devis | « Aide-moi à chiffrer cette demande, et dis-moi ce qu’il faut lui faire préciser. » |
+| Un planning | « Prépare les publications de janvier pour la librairie. » |
+| Un prompt | « Écris-moi le prompt pour faire cette image dans Gemini. » |
+
+Glissez dans la conversation ce que vous avez : une photo, un PDF, une capture d’écran (⌘ ⇧ 4), un lien Figma. Une image évite souvent dix phrases.
+
+## Quand le résultat ne vous plaît pas
+
+Dites-le avec vos mots. Chacun renvoie Claude à un endroit précis de son travail.
+
+| Vous dites | Il reprend |
+|---|---|
+| « C’est hors sujet. » | la situation : qui regarde, où, pour quoi faire |
+| « C’est banal, je l’ai vu cent fois. » | l’idée |
+| « Le zoning ne va pas. » | la composition, avec six nouvelles vignettes |
+| « Ça fait IA. » | la matière : le procédé, l’image, la couleur |
+
+## Il retient ce que vous lui dites
+
+« Retiens que je ne centre jamais un titre. » La phrase est notée et resservira au prochain projet. Tout est rangé dans le dossier `Studio-Claude`, à votre nom, sur votre Mac :
+
+| Fichier | Ce qu’il contient |
+|---|---|
+| `profil.md` | vos métiers, vos outils, vos goûts |
+| `lecons.md` | vos corrections et vos préférences |
+| `idees.md` | les pistes déjà montrées, pour ne pas les resservir |
+| `outils.md` | vos abonnements et leurs limites |
+| `veille.md` | les nouveautés déjà signalées |
+
+Ce sont des fichiers texte. Ouvrez-les avec TextEdit, corrigez, effacez : ils sont à vous.
+
+## Quand il ne sait pas faire
+
+- « Est-ce qu’il existe un skill pour ça ? » Il cherche, lit ce qu’il trouve, vous dit s’il s’y fierait.
+- « On refera ce travail chaque mois, fais-en un skill. » Il écrit la méthode, l’essaie, puis la garde.
+- « Quoi de neuf pour mes outils ? » Cinq nouvelles au plus, avec un essai à faire tout de suite.
+
+## Des raccourcis
+
+Tapez `/studio` pour voir d’autres exemples, rangés par métier. Au-dessus de la zone de message, trois boutons font de même : **Idées**, **Préciser ma demande** et **Relire**.
+
+Suite : [brancher Adobe, Figma, Notion et Gmail](adobe-figma-notion-gmail.md).

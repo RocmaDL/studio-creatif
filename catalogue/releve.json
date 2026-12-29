@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-29",
+  "depots": {
+    "AgriciDaniel/banana-claude": {
+      "etoiles": 1352,
+      "licence": "MIT",
+      "maj": "2026-12-25"
+    },
+    "AgriciDaniel/claude-seo": {
+      "etoiles": 37220,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "BayramAnnakov/claude-reflect": {
+      "etoiles": 2052,
+      "licence": "MIT",
+      "maj": "2026-10-03"
+    },
+    "ChromeDevTools/chrome-devtools-mcp": {
+      "etoiles": 64946,
+      "licence": "BSD-3-Clause",
+      "maj": "2026-12-29"
+    },
+    "ConardLi/garden-skills": {
+      "etoiles": 17267,
+      "licence": "MIT",
+      "maj": "2026-12-13"
+    },
+    "CosmoBlk/email-marketing-bible": {
+      "etoiles": 404,
+      "licence": "MIT",
+      "maj": "2026-11-12"
+    },
+    "DaxPerera/after-effects-mcp": {
+      "etoiles": 1463,
+      "licence": "MIT",
+      "maj": "2026-04-01"
+    },
+    "Devesh-Shirsath/spotkit": {
+      "etoiles": 186,
+      "licence": "MIT",
+      "maj": "2026-10-08"
+    },
+    "Digital-Process-Tools/claude-remember": {
+      "etoiles": 232,
+      "licence": null,
+      "maj": "2026-12-29"
+    },
+    "HeyCubit/effortless": {
+      "etoiles": 423,
+      "licence": "MIT",
+      "maj": "2026-10-23"
+    },
+    "Jaksenc/icon-design": {
+      "etoiles": 1188,
+      "licence": "MIT",
+      "maj": "2026-12-09"
+    },
+    "Kulaxyz/self-learning-skills": {
+      "etoiles": 929,
+      "licence": "MIT",
+      "maj": "2026-09-14"
+    },
+    "Leonxlnx/taste-skill": {
+      "etoiles": 134882,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "LottieFiles/motion-design-skill": {
+      "etoiles": 5281,
+      "licence": "MIT",
+      "maj": "2026-11-23"
+    },
+    "MengTo/Skills": {
+      "etoiles": 14577,
+      "licence": "MIT",
+      "maj": "2026-12-21"
+    },
+    "MitchStares/drawio-design": {
+      "etoiles": 295,
+      "licence": "MIT",
+      "maj": "2026-11-29"
+    },
+    "Nutlope/hallmark": {
+      "etoiles": 73572,
+      "licence": "MIT",
+      "maj": "2026-11-11"
+    },
+    "UditAkhourii/adhd": {
+      "etoiles": 4741,
+      "licence": "MIT",
+      "maj": "2026-12-05"
+    },
+    "adeline-ai/moodboard-first": {
+      "etoiles": 15,
+      "licence": "MIT",
+      "maj": "2026-12-07"
+    },
+    "adobe/skills": {
+      "etoiles": 353,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-29"
+    },
+    "agshinrajabov/no-slop-design": {
+      "etoiles": 173,
+      "licence": "MIT",
+      "maj": "2026-09-25"
+    },
+    "alchaincyf/huashu-design": {
+      "etoiles": 33005,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "alisaitteke/photoshop-mcp": {
+      "etoiles": 1271,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "anthropics/claude-plugins-official": {
+      "etoiles": 50893,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-25"
+    },
+    "anthropics/knowledge-work-plugins": {
+      "etoiles": 38766,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-18"
+    },
+    "anthropics/skills": {
+      "etoiles": 213401,
+      "licence": null,
+      "maj": "2026-12-22"
+    },
+    "arnabbagxd/Brand-building-skills": {
+      "etoiles": 1058,
+      "licence": "MIT",
+      "maj": "2026-11-06"
+    },
+    "avectats7/copy-that-sells": {
+      "etoiles": 31,
+      "licence": "MIT",
+      "maj": "2026-12-08"
+    },
+    "blader/humanizer": {
+      "etoiles": 85630,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "caiopizzol/brand.md": {
+      "etoiles": 43,
+      "licence": "MIT",
+      "maj": "2026-11-10"
+    },
+    "camilleroux/genart-skill": {
+      "etoiles": 207,
+      "licence": "MIT",
+      "maj": "2026-11-11"
+    },
+    "canva-sdks/canva-skills": {
+      "etoiles": 219,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-21"
+    },
+    "ckelsoe/prompt-architect": {
+      "etoiles": 346,
+      "licence": "MIT",
+      "maj": "2026-07-24"
+    },
+    "coreyhaines31/marketingskills": {
+      "etoiles": 69310,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "cuellarfr/design-skills": {
+      "etoiles": 239,
+      "licence": "MIT",
+      "maj": "2026-09-30"
+    },
+    "dembrandt/dembrandt": {
+      "etoiles": 4382,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "dembrandt/dembrandt-skills": {
+      "etoiles": 271,
+      "licence": "MIT",
+      "maj": "2026-12-27"
+    },
+    "dickwu/apple-design-skill": {
+      "etoiles": 10203,
+      "licence": "MIT",
+      "maj": "2026-12-23"
+    },
+    "dominikmartn/hue": {
+      "etoiles": 998,
+      "licence": "MIT",
+      "maj": "2026-11-10"
+    },
+    "fatihaydost/brand-identity-skill": {
+      "etoiles": 645,
+      "licence": "MIT",
+      "maj": "2026-12-09"
+    },
+    "ferdinandobons/brand-docs": {
+      "etoiles": 317,
+      "licence": "MIT",
+      "maj": "2026-07-10"
+    },
+    "figma/mcp-server-guide": {
+      "etoiles": 2679,
+      "licence": null,
+      "maj": "2026-12-17"
+    },
+    "funboy322/avoid-ai-design": {
+      "etoiles": 201,
+      "licence": "MIT",
+      "maj": "2026-12-22"
+    },
+    "ghaida/intent": {
+      "etoiles": 328,
+      "licence": "CC0-1.0",
+      "maj": "2026-12-11"
+    },
+    "google-labs-code/stitch-skills": {
+      "etoiles": 19153,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-22"
+    },
+    "heydamir/unslop": {
+      "etoiles": 35089,
+      "licence": "CC-BY-4.0",
+      "maj": "2026-12-26"
+    },
+    "howardz27/poster-generator-skill": {
+      "etoiles": 65,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "iart-ai/motion-skills": {
+      "etoiles": 3887,
+      "licence": "MIT",
+      "maj": "2026-12-09"
+    },
+    "ie3jp/illustrator-mcp-server": {
+      "etoiles": 299,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "imgly/codesign": {
+      "etoiles": 51,
+      "licence": "MIT",
+      "maj": "2026-12-26"
+    },
+    "kaankiziltug/logo-design-skill": {
+      "etoiles": 10275,
+      "licence": "MIT",
+      "maj": "2026-12-07"
+    },
+    "karanb192/awesome-claude-code-mods": {
+      "etoiles": 1180,
+      "licence": "CC0-1.0",
+      "maj": "2026-12-29"
+    },
+    "lucdesign/indesign-mcp-server": {
+      "etoiles": 78,
+      "licence": "MIT",
+      "maj": "2026-12-04"
+    },
+    "makenotion/claude-code-notion-plugin": {
+      "etoiles": 537,
+      "licence": "MIT",
+      "maj": "2026-12-17"
+    },
+    "mankidev/antialgorithm": {
+      "etoiles": 2629,
+      "licence": "MIT",
+      "maj": "2026-12-23"
+    },
+    "meodai/skill.color-expert": {
+      "etoiles": 723,
+      "licence": "CC-BY-4.0",
+      "maj": "2026-10-21"
+    },
+    "microsoft/playwright-mcp": {
+      "etoiles": 41644,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-28"
+    },
+    "miroapp/miro-ai": {
+      "etoiles": 179,
+      "licence": "MIT",
+      "maj": "2026-12-15"
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "etoiles": 175502,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "obra/superpowers": {
+      "etoiles": 345411,
+      "licence": "MIT",
+      "maj": "2026-12-25"
+    },
+    "oh-da/dataink": {
+      "etoiles": 6,
+      "licence": "MIT",
+      "maj": "2026-11-30"
+    },
+    "oil-oil/oil-ui": {
+      "etoiles": 4949,
+      "licence": "MIT",
+      "maj": "2026-12-22"
+    },
+    "pbakaus/impeccable": {
+      "etoiles": 132608,
+      "licence": "Apache-2.0",
+      "maj": "2026-12-29"
+    },
+    "ray-amjad/claude-code-mods": {
+      "etoiles": 148,
+      "licence": "MIT",
+      "maj": "2026-12-28"
+    },
+    "rebelytics/one-skill-to-rule-them-all": {
+      "etoiles": 4293,
+      "licence": "CC-BY-4.0",
+      "maj": "2026-12-23"
+    },
+    "sergebulaev/instagram-skills": {
+      "etoiles": 1112,
+      "licence": "MIT",
+      "maj": "2026-12-23"
+    },
+    "sergebulaev/linkedin-skills": {
+      "etoiles": 9316,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "smixs/creative-director-skill": {
+      "etoiles": 376,
+      "licence": "CC-BY-4.0",
+      "maj": "2026-12-12"
+    },
+    "tensorlabtech/image-pro-max": {
+      "etoiles": 42,
+      "licence": null,
+      "maj": "2026-12-22"
+    },
+    "uxkin/agent": {
+      "etoiles": 40,
+      "licence": "MIT",
+      "maj": "2026-12-29"
+    },
+    "zanwei/design-dna": {
+      "etoiles": 2385,
+      "licence": "MIT",
+      "maj": "2026-08-28"
+    },
+    "zapier/mcp": {
+      "etoiles": 478,
+      "licence": "MIT",
+      "maj": "2026-12-18"
+    },
+    "zarazhangrui/frontend-slides": {
+      "etoiles": 35272,
+      "licence": "MIT",
+      "maj": "2026-06-23"
+    }
+  }
+}

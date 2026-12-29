@@ -1,0 +1,18 @@
+[
+  [
+    "plugins/studio-marque/skills/identite-visuelle/scripts/couleurs.js",
+    "plugins/studio-web/skills/audit-ux/scripts/couleurs.js"
+  ],
+  [
+    "plugins/studio/skills/demarrer/modeles/CLAUDE.md",
+    "memoire/CLAUDE.md"
+  ],
+  [
+    "plugins/studio/skills/demarrer/modeles/claude-ai.md",
+    "memoire/claude-ai.md"
+  ],
+  [
+    "plugins/studio/skills/demarrer/modeles/GEMINI.md",
+    "memoire/GEMINI.md"
+  ]
+]

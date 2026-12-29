@@ -1,0 +1,90 @@
+# Maintenir le studio
+
+Pour la personne qui s’occupe du dépôt. L’utilisatrice n’a pas besoin de lire cette page.
+
+## Avant chaque envoi
+
+```bash
+python3 outils/controler.py
+```
+
+```bash
+python3 outils/catalogue.py --verifier
+```
+
+```bash
+python3 -m unittest discover --start-directory tests
+```
+
+```bash
+claude plugin validate --strict . && for p in plugins/*/; do claude plugin validate --strict "$p"; done && claude plugin test plugins/studio
+```
+
+S’il manque des espaces insécables, cette commande les pose dans tous les textes, sans toucher au code :
+
+```bash
+python3 outils/typographie.py --corriger
+```
+
+GitHub refait les mêmes contrôles à chaque envoi, sous Linux et sur un Mac. Les scripts du studio visent le Mac : bash 3.2 et outils BSD, sans Python ni Node obligatoires.
+
+## Publier une version
+
+1. Augmente `version` dans le `plugin.json` de **chaque plugin modifié**. Sans cela, les personnes déjà installées ne reçoivent rien.
+2. Envoie sur `main` : la marketplace se lit directement dans le dépôt.
+3. De leur côté, la mise à jour automatique est éteinte par défaut. Le skill `veille` met le studio à jour et sait allumer l’automatique.
+
+## Modifier ou ajouter un skill
+
+- Un dossier `plugins/<plugin>/skills/<nom>/`, avec un `SKILL.md` de 150 lignes au plus. Le long va dans `references/`.
+- `description` commence par « À utiliser », dit **quand** s’en servir et tient en 200 caractères. Elle ne résume pas la méthode : Claude suivrait le résumé sans ouvrir le skill.
+- Claude est tutoyé, l’utilisatrice est « la personne » ou « elle ». Dans les guides, elle est vouvoyée.
+- `${CLAUDE_SKILL_DIR}` marche dans `SKILL.md`, pas dans les fichiers de `references/`.
+- **Essaie avant et après.** Confie la même demande à un sous-agent sans le skill, puis à un autre avec. Regarde les images toi-même. Un skill qui ne change rien au résultat se supprime.
+- Une règle négative seule se contourne. Écris ce qu’il faut faire, avec un exemple.
+- Un script ou le module qui relit un texte du studio accepte les deux sortes d’espaces : `\s` plutôt qu’une espace tapée.
+
+Les fichiers livrés à deux endroits sont déclarés dans [outils/copies.json](outils/copies.json). Le contrôle échoue si l’un change sans l’autre.
+
+## Surveiller les extensions des autres
+
+Chaque lundi, GitHub relève les étoiles, les licences, les dépôts disparus et les liens morts. L’exécution échoue quand il y a une décision à prendre, et GitHub t’écrit. Pour le faire à la main, avec `gh` connecté :
+
+```bash
+python3 outils/catalogue.py --actualiser
+```
+
+```bash
+python3 outils/liens.py --tout
+```
+
+Quatre plugins tiers sont **figés** par un `sha` dans [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json). Pour en avancer un :
+
+1. ouvre le lien de comparaison donné par le relevé, et lis tout ce qui a changé, scripts compris ;
+2. vérifie que la licence n’a pas bougé ;
+3. remplace le `sha`, installe dans un dossier neuf (`CLAUDE_CONFIG_DIR="$(mktemp -d)"`), fais un essai ;
+4. note la date dans la fiche de [catalogue/catalogue.json](catalogue/catalogue.json), puis lance `python3 outils/catalogue.py`.
+
+Une fiche du catalogue porte toujours la licence relevée sur GitHub. Sans licence, l’extension n’y entre pas.
+
+## Ce qui vieillit vite
+
+| Sujet | Où | Source |
+|---|---|---|
+| Outils et quotas Google | `google-pro/references/outils.md`, [guide Google](guides/google-ai-pro.md) | pages d’aide de Google |
+| Limites du connecteur Figma | `figma`, [guide des connecteurs](guides/adobe-figma-notion-gmail.md) | developers.figma.com |
+| Connecteur et serveurs MCP d’Adobe | `adobe` | github.com/adobe/skills |
+| Boutons et menus de l’application | [Installer](guides/installer.md), `demarrer` | code.claude.com/docs |
+| Formats des réseaux | `visuel-social/references/formats.md` | centres d’aide |
+| Repères juridiques français | `client`, `campagne`, `image-ia` | service-public.gouv.fr, cnil.fr, inpi.fr |
+
+Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ici.
+
+## Pas encore essayé en conditions réelles
+
+- `detourer.swift`, sur un Mac avec une vraie photo.
+- `lancer-adobe.sh`, avec Photoshop, Illustrator et InDesign ouverts.
+- Les listes d’outils (`Brewfile`), sur un Mac neuf.
+- Les boutons et le volet du plugin `studio`, dans l’application pour Mac.
+
+Quand un point est vérifié, retire-le de cette liste et note la version de macOS ou d’Adobe.

@@ -1,0 +1,13 @@
+{
+  "name": "studio-complet",
+  "displayName": "Studio Créatif (complet)",
+  "version": "0.1.0",
+  "description": "Installe tout le studio en une fois : noyau, visuel, marque, web, communication et outils.",
+  "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "homepage": "https://github.com/RocmaDL/studio-creatif",
+  "repository": "https://github.com/RocmaDL/studio-creatif",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["graphisme", "communication", "marketing", "design", "français"],
+  "dependencies": ["studio", "studio-visuel", "studio-marque", "studio-web", "studio-com", "studio-outils"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "studio-web",
+  "displayName": "Studio Web",
+  "version": "0.1.0",
+  "description": "Maquettes de sites, parcours, audits UX et accessibilité, systèmes de design : le travail d’une designer web, sans écrire de code.",
+  "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "homepage": "https://github.com/RocmaDL/studio-creatif",
+  "repository": "https://github.com/RocmaDL/studio-creatif",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["webdesign", "UX", "UI", "accessibilité", "maquette", "Figma", "français"],
+  "dependencies": ["studio"]
+}

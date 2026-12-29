@@ -1,0 +1,6 @@
+# Lot « Applications » : gratuites, sans compte. Retirer les lignes inutiles.
+# Installation : brew bundle --file=Brewfile.applications
+cask "imageoptim"  # alléger des images en les glissant dans la fenêtre
+cask "upscayl"     # agrandir une photo sur le Mac, sans l'envoyer en ligne
+cask "drawio"      # schémas, arborescences, parcours
+cask "keka"        # ouvrir et créer toutes les archives

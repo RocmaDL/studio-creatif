@@ -1,0 +1,56 @@
+# Installer le studio
+
+Il vous faut un Mac sous macOS 13 ou plus récent, et une formule Claude payante. La formule gratuite n’ouvre pas l’onglet Code, où vit le studio.
+
+## Dans l’application
+
+1. Téléchargez [l’application Claude](https://claude.com/download), ouvrez-la et connectez-vous.
+2. En haut de la barre latérale, cliquez sur l’onglet **Code**.
+3. Sous la zone de message, choisissez **Local**, puis un dossier de travail. Créez-en un pour vos essais, par exemple `Projets` dans Documents.
+4. À côté de la zone de message, cliquez sur **+**, puis sur **Plugins** ou **Add plugins**. Choisissez **Add marketplace** et collez :
+
+   ```text
+   RocmaDL/studio-creatif
+   ```
+
+5. Dans la liste, prenez **studio-complet** et cliquez sur **Add plugin**. Si l’application demande pour qui l’installer, choisissez votre compte : le studio vous suivra dans tous vos dossiers.
+6. Ouvrez une nouvelle conversation et écrivez : « Démarre avec le studio. »
+
+Claude regarde alors votre Mac, vous pose quelques questions, puis propose de brancher vos outils un par un. « Plus tard » est une bonne réponse à chaque étape.
+
+Selon la langue de votre application, ces boutons peuvent être traduits.
+
+### Si une fenêtre d’Apple s’ouvre à l’étape 4
+
+Le studio se télécharge avec `git`, un petit programme qu’Apple fournit à part. Si macOS propose d’installer des outils de ligne de commande, acceptez : c’est gratuit et sans compte. Attendez la fin, puis recommencez l’étape 4.
+
+Si l’ajout échoue sans ouvrir de fenêtre, lancez vous-même cette installation. Ouvrez l’application **Terminal** et collez :
+
+```bash
+xcode-select --install
+```
+
+## Dans le Terminal
+
+Vous utilisez déjà `claude` dans le Terminal ? Une ligne suffit, à taper dans une conversation :
+
+```text
+/plugin install studio-complet --marketplace RocmaDL/studio-creatif
+```
+
+## Ajouter l’anti-cliché
+
+Dans la même liste se trouve **antialgorithm**, de mankidev. Il apprend à Claude à écarter l’idée que tout le monde aurait. Ajoutez-le après `studio-complet` : le studio s’en sert dès qu’il est là.
+
+## Vérifier, mettre à jour, retirer
+
+- **Vérifier.** Tapez `/studio` : des idées de demandes s’affichent. Rien ne vient ? Fermez l’application, rouvrez-la, commencez une nouvelle conversation.
+- **Mettre à jour.** Écrivez « Mets à jour le studio » : Claude s’en charge et vous dit ce qui a changé. La nouvelle version sert dans la conversation suivante. Pour ne plus y penser, demandez « Allume la mise à jour automatique du studio ».
+- **Alléger.** Retirez `studio-complet` et gardez les plugins qui vous servent. `studio` est le socle de plusieurs autres : gardez-le.
+- **Retirer.** Même fenêtre. Vos notes restent dans le dossier `Studio-Claude`, à votre nom, en fichiers que vous pouvez lire et supprimer.
+
+## Et sur claude.ai ?
+
+Le studio est fait pour l’onglet Code, où Claude voit vos fichiers. Vous pouvez aussi l’ajouter à votre compte depuis [claude.ai/customize/plugins](https://claude.ai/customize/plugins). Il y rédige, cherche et conseille, sans accès à votre Mac ni à vos logiciels.
+
+Suite : [vos premières demandes](premiers-pas.md).

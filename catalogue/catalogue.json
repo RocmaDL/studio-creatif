@@ -1,0 +1,726 @@
+{
+  "note": "Source unique du catalogue. Après une modification : python3 outils/catalogue.py. Niveaux : fige (consignes lues en entier, scripts contrôlés, version bloquée), officiel (publié par l’éditeur du logiciel ou présent dans l’annuaire d’Anthropic), repere (utile, à contrôler avant d’installer).",
+  "metiers": {
+    "marque": "Marque et logo",
+    "visuel": "Image, illustration, infographie et présentation",
+    "mouvement": "Animation et vidéo",
+    "web": "Web, UX et UI",
+    "com": "Communication et marketing",
+    "outils": "Ses logiciels et son navigateur",
+    "claude": "Améliorer Claude lui-même"
+  },
+  "fiches": [
+    {
+      "nom": "logo-design",
+      "depot": "kaankiziltug/logo-design-skill",
+      "metier": "marque",
+      "niveau": "fige",
+      "quoi": "Méthode complète de logo : brief, concepts, construction en SVG, essais à 16 pixels et en une couleur, présentation au client, déclinaisons.",
+      "besoin": "Python 3, fourni par les outils Apple",
+      "attention": "Sa bibliothèque contient 1 432 logos de marques existantes : ils s’étudient, ils ne se réutilisent pas."
+    },
+    {
+      "nom": "brand-voice",
+      "depot": "anthropics/knowledge-work-plugins",
+      "metier": "marque",
+      "niveau": "officiel",
+      "quoi": "Retrouve la voix d’une marque dans ses documents, en fait un guide, puis relit les nouveaux textes."
+    },
+    {
+      "nom": "brand-identity",
+      "depot": "fatihaydost/brand-identity-skill",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Plusieurs identités à partir d’un brief (logo, polices, couleurs mesurées), comparées côte à côte, puis une charte en PDF.",
+      "besoin": "Python et uv"
+    },
+    {
+      "nom": "brand-building-skills",
+      "depot": "arnabbagxd/Brand-building-skills",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "29 skills de stratégie de marque : positionnement, nom, voix, messages, lancement."
+    },
+    {
+      "nom": "brand-md",
+      "depot": "caiopizzol/brand.md",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Écrit et tient à jour une fiche BRAND.md : cible, positionnement, personnalité, ton."
+    },
+    {
+      "nom": "hue",
+      "depot": "dominikmartn/hue",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Transforme un site ou une capture d’écran en skill de style réutilisable."
+    },
+    {
+      "nom": "design-dna",
+      "depot": "zanwei/design-dna",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Décrit le style d’images ou de sites de référence dans une fiche structurée, puis l’applique à un nouveau projet."
+    },
+    {
+      "nom": "brand-docs",
+      "depot": "ferdinandobons/brand-docs",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Apprend des modèles Word, PowerPoint et Excel, puis crée des documents fidèles à la charte.",
+      "besoin": "Python 3.10 à 3.13"
+    },
+    {
+      "nom": "creative-director",
+      "depot": "smixs/creative-director-skill",
+      "metier": "marque",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Vingt méthodes pour trouver des concepts de campagne, et une notation sévère des idées.",
+      "attention": "Vérifier les campagnes citées en exemple avant de s’en servir."
+    },
+    {
+      "nom": "icon-design",
+      "depot": "Jaksenc/icon-design",
+      "metier": "visuel",
+      "niveau": "fige",
+      "quoi": "Compléter un jeu d’icônes, en dessiner un cohérent, aligner et contrôler des SVG.",
+      "besoin": "Python 3.10 ou plus pour la planche de contrôle"
+    },
+    {
+      "nom": "canva",
+      "depot": "canva-sdks/canva-skills",
+      "metier": "visuel",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Créer, modifier, décliner et vérifier des créations Canva.",
+      "compte": "Canva"
+    },
+    {
+      "nom": "color-expert",
+      "depot": "meodai/skill.color-expert",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Tout sur la couleur : espaces, palettes, dégradés, pigments, écart entre écran et papier.",
+      "attention": "Très long à charger : le réserver à une vraie question de couleur."
+    },
+    {
+      "nom": "dataink",
+      "depot": "oh-da/dataink",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Graphiques et infographies : choisir la forme, raconter les chiffres, relire le résultat."
+    },
+    {
+      "nom": "drawio-design",
+      "depot": "MitchStares/drawio-design",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Schémas et diagrammes modifiables, 52 modèles, aux couleurs d’une marque.",
+      "besoin": "Python 3.10 et l’application draw.io"
+    },
+    {
+      "nom": "spotkit",
+      "depot": "Devesh-Shirsath/spotkit",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Petites illustrations abstraites en SVG pour présenter une fonction ou un écran.",
+      "besoin": "Python 3"
+    },
+    {
+      "nom": "codesign",
+      "depot": "imgly/codesign",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Ouvre InDesign (IDML), Photoshop, PowerPoint et PDF calque par calque, décline un format, exporte en PDF/X et CMJN.",
+      "besoin": "Node.js 18",
+      "attention": "Se met à jour seul et envoie des données d’usage qu’on ne peut pas couper entièrement."
+    },
+    {
+      "nom": "frontend-slides",
+      "depot": "zarazhangrui/frontend-slides",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Présentations web animées, à partir de zéro ou d’un PowerPoint.",
+      "attention": "La mise en ligne passe par un compte Vercel, le reste non."
+    },
+    {
+      "nom": "banana-claude",
+      "depot": "AgriciDaniel/banana-claude",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Création d’images par l’API Gemini, avec une bibliothèque de styles.",
+      "besoin": "Python 3.11 et une clé d’API Gemini",
+      "attention": "La clé est facturée à part : l’abonnement Google AI Pro ne la couvre pas. Le skill image-ia du studio utilise l’abonnement."
+    },
+    {
+      "nom": "antialgorithm",
+      "depot": "mankidev/antialgorithm",
+      "metier": "visuel",
+      "niveau": "fige",
+      "quoi": "Écarte la première idée, sage et attendue, quand un choix créatif reste ouvert : image, mise en page, nom, slogan.",
+      "besoin": "Python 3, fourni par les outils Apple, et pour contrôler un SVG Pillow, NumPy et librsvg",
+      "attention": "Garde sur le Mac un journal de ses idées, pour ne pas se répéter."
+    },
+    {
+      "nom": "poster-generator",
+      "depot": "howardz27/poster-generator-skill",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Affiches portées par un seul dispositif : une lettre qui sert de fenêtre, un objet devenu géant.",
+      "attention": "Ses images passent par GPT-Image, payant. Garder la méthode et créer l’image avec image-ia."
+    },
+    {
+      "nom": "image-pro-max",
+      "depot": "tensorlabtech/image-pro-max",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Vingt-trois styles graphiques dessinés par le code : risographie, isotype, suisse, papier découpé.",
+      "besoin": "Python 3 et un navigateur",
+      "licence": "MIT"
+    },
+    {
+      "nom": "illustrations-mengto",
+      "depot": "MengTo/Skills",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Quinze styles d’illustration vectorielle : gouache, encre, pinceau, emblème, trait continu.",
+      "attention": "N’installer que le dossier agent-skills/illustration : ailleurs, des scripts vidéo installent des programmes et effacent des dossiers."
+    },
+    {
+      "nom": "huashu-design",
+      "depot": "alchaincyf/huashu-design",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Prototypes, affiches et présentations, avec trois directions qui sont trois idées et un répertoire de styles.",
+      "attention": "Écrit en chinois."
+    },
+    {
+      "nom": "genart",
+      "depot": "camilleroux/genart-skill",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Dessins au trait et motifs calculés par un programme : fonds, couvertures, textures."
+    },
+    {
+      "nom": "example-skills",
+      "depot": "anthropics/skills",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Les skills d’exemple d’Anthropic, dont canvas-design (affiches) et algorithmic-art (motifs calculés).",
+      "attention": "Le lot ajoute une dizaine d’autres skills, certains pour développeurs."
+    },
+    {
+      "nom": "moodboard-first",
+      "depot": "adeline-ai/moodboard-first",
+      "metier": "visuel",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Part de cinq à dix images choisies par elle, en tire une direction écrite et s’y tient."
+    },
+    {
+      "nom": "motion-design",
+      "depot": "LottieFiles/motion-design-skill",
+      "metier": "mouvement",
+      "niveau": "fige",
+      "quoi": "Règles du mouvement : durées, accélérations, personnalité, enchaînements, accessibilité. Pour un logo animé, une interface ou un prototype.",
+      "attention": "Propose une fois un service en ligne de LottieFiles, facultatif."
+    },
+    {
+      "nom": "motion-showreel",
+      "depot": "ConardLi/garden-skills",
+      "metier": "mouvement",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Styles d’animation pour vidéos courtes : estampe, risographie, bande dessinée, typographie.",
+      "plugin": "motion-showreel-skills"
+    },
+    {
+      "nom": "motion-skills",
+      "depot": "iart-ai/motion-skills",
+      "metier": "mouvement",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Recettes de vidéos courtes pour les réseaux, la vente ou un lancement.",
+      "attention": "Oriente vers iArt, le service en ligne de son éditeur."
+    },
+    {
+      "nom": "after-effects-mcp",
+      "depot": "DaxPerera/after-effects-mcp",
+      "metier": "mouvement",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Claude pilote After Effects : compositions, calques, textes, images clés.",
+      "besoin": "Node.js et un panneau à installer dans After Effects",
+      "attention": "Pas de mise à jour depuis avril 2026."
+    },
+    {
+      "nom": "figma",
+      "depot": "figma/mcp-server-guide",
+      "metier": "web",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Lire et écrire dans Figma, FigJam et Slides, avec les skills de l’éditeur.",
+      "compte": "Figma"
+    },
+    {
+      "nom": "design",
+      "depot": "anthropics/knowledge-work-plugins",
+      "metier": "web",
+      "niveau": "officiel",
+      "quoi": "Critique de maquette, accessibilité, recherche utilisateur, textes d’interface, remise au développeur."
+    },
+    {
+      "nom": "frontend-design",
+      "depot": "anthropics/claude-plugins-official",
+      "metier": "web",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Donne du caractère aux pages et aux prototypes que Claude construit."
+    },
+    {
+      "nom": "stitch-skills",
+      "depot": "google-labs-code/stitch-skills",
+      "metier": "web",
+      "niveau": "officiel",
+      "forme": "skill",
+      "quoi": "Créer des écrans avec Stitch, l’outil de Google, puis les reprendre dans Claude.",
+      "compte": "Google"
+    },
+    {
+      "nom": "impeccable",
+      "depot": "pbakaus/impeccable",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Critiquer, corriger et affiner une interface, commande par commande.",
+      "attention": "Demande une fois s’il peut envoyer des données d’usage. Rien ne part sans un oui."
+    },
+    {
+      "nom": "taste-skill",
+      "depot": "Leonxlnx/taste-skill",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Construit des sites et des portfolios soignés, vérifiés dans un navigateur."
+    },
+    {
+      "nom": "hallmark",
+      "depot": "Nutlope/hallmark",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Cherche la chose la plus forte du sujet et en fait la signature de la page.",
+      "attention": "Propose d’ajouter un contrôle automatique aux réglages de Claude : facultatif."
+    },
+    {
+      "nom": "unslop",
+      "depot": "heydamir/unslop",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Liste précise des signes d’IA sur un écran, avec un remède pour chacun."
+    },
+    {
+      "nom": "oil-ui",
+      "depot": "oil-oil/oil-ui",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Montre trois pistes d’interface côte à côte avant de choisir.",
+      "attention": "Son service d’images est payant et facultatif."
+    },
+    {
+      "nom": "ui-ux-pro-max",
+      "depot": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Grande base de styles, palettes, associations de polices et règles d’interface."
+    },
+    {
+      "nom": "design-skills",
+      "depot": "cuellarfr/design-skills",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Dix skills d’UX : stratégie, recherche, architecture de l’information, textes d’interface."
+    },
+    {
+      "nom": "intent",
+      "depot": "ghaida/intent",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "18 skills de stratégie UX : recherche, parcours, contenu, éthique, mesure."
+    },
+    {
+      "nom": "dembrandt",
+      "depot": "dembrandt/dembrandt",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Relève les couleurs, polices et espacements d’un site existant.",
+      "besoin": "Node.js 20"
+    },
+    {
+      "nom": "dembrandt-skills",
+      "depot": "dembrandt/dembrandt-skills",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "plugin": "dembrandt",
+      "quoi": "89 fiches de décision UX : quand choisir une fenêtre, un tiroir, un tableau.",
+      "attention": "Beaucoup de skills d’un coup : ils prennent la place des autres dans la liste de Claude."
+    },
+    {
+      "nom": "apple-design",
+      "depot": "dickwu/apple-design-skill",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Relit une interface d’après les règles d’Apple pour iPhone, iPad et Mac."
+    },
+    {
+      "nom": "avoid-ai-design",
+      "depot": "funboy322/avoid-ai-design",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "skill",
+      "quoi": "Repère et remplace les réflexes visuels de l’IA dans une page."
+    },
+    {
+      "nom": "no-slop-design",
+      "depot": "agshinrajabov/no-slop-design",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Part de vraies références et note le résultat avant de le montrer."
+    },
+    {
+      "nom": "uxkin",
+      "depot": "uxkin/agent",
+      "metier": "web",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Cherche des écrans et des parcours d’applications réelles.",
+      "attention": "S’appuie sur le service en ligne UXKIN."
+    },
+    {
+      "nom": "marketing",
+      "depot": "anthropics/knowledge-work-plugins",
+      "metier": "com",
+      "niveau": "officiel",
+      "quoi": "Campagnes, contenus, relecture de marque, veille concurrentielle, bilans."
+    },
+    {
+      "nom": "marketing-skills",
+      "depot": "coreyhaines31/marketingskills",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "53 skills de marketing : pages, publicité, e-mails, prix, référencement, mesure.",
+      "attention": "Très volumineux : n’en prendre que les skills utiles, sinon ils cachent les autres."
+    },
+    {
+      "nom": "claude-seo",
+      "depot": "AgriciDaniel/claude-seo",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Audit complet du référencement d’un site, avec un plan d’action trié.",
+      "besoin": "Python"
+    },
+    {
+      "nom": "linkedin-skills",
+      "depot": "sergebulaev/linkedin-skills",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Écrire, relire et planifier des posts et des commentaires LinkedIn.",
+      "attention": "La publication passe par Publora et la lecture de posts par Apify, deux services facultatifs."
+    },
+    {
+      "nom": "instagram-skills",
+      "depot": "sergebulaev/instagram-skills",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Légendes, carrousels image par image, accroches et semaine de publications.",
+      "attention": "La publication passe par Publora et la lecture de posts par Apify, deux services facultatifs."
+    },
+    {
+      "nom": "email-marketing-bible",
+      "depot": "CosmoBlk/email-marketing-bible",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Newsletters et séquences d’e-mails : contenu, listes, envoi, arrivée en boîte de réception.",
+      "attention": "Vérifier ses conseils avec les règles de la CNIL avant tout envoi."
+    },
+    {
+      "nom": "copy-that-sells",
+      "depot": "avectats7/copy-that-sells",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Accroches, affiches, annonces et manifestes : une écriture publicitaire qui pousse à agir."
+    },
+    {
+      "nom": "humanizer",
+      "depot": "blader/humanizer",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Retire les tournures d’IA d’un texte.",
+      "attention": "Pensé pour l’anglais. En français, le skill relecture du studio convient mieux."
+    },
+    {
+      "nom": "zapier",
+      "depot": "zapier/mcp",
+      "metier": "com",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Relie Claude à des milliers d’applications pour enchaîner des actions.",
+      "compte": "Zapier"
+    },
+    {
+      "nom": "adhd",
+      "depot": "UditAkhourii/adhd",
+      "metier": "com",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Cherche des idées sous cinq points de vue séparés, puis note et creuse les trois meilleures.",
+      "attention": "Lance une dizaine d’agents à chaque fois : à garder pour les choix importants."
+    },
+    {
+      "nom": "adobe-for-creativity",
+      "depot": "adobe/skills",
+      "metier": "outils",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Retouche, détourage, déclinaisons, Express, Firefly, polices, PDF et vidéo, sur les serveurs d’Adobe.",
+      "compte": "Adobe",
+      "attention": "Marche dans l’application Claude, pas dans le Terminal."
+    },
+    {
+      "nom": "notion",
+      "depot": "makenotion/claude-code-notion-plugin",
+      "metier": "outils",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Chercher, créer et mettre à jour des pages et des bases Notion.",
+      "compte": "Notion"
+    },
+    {
+      "nom": "miro",
+      "depot": "miroapp/miro-ai",
+      "metier": "outils",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Lire un tableau Miro et y créer des schémas.",
+      "compte": "Miro"
+    },
+    {
+      "nom": "playwright",
+      "depot": "microsoft/playwright-mcp",
+      "metier": "outils",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Un navigateur à part pour ouvrir des pages, faire des captures et vérifier un site.",
+      "besoin": "Node.js"
+    },
+    {
+      "nom": "chrome-devtools-mcp",
+      "depot": "ChromeDevTools/chrome-devtools-mcp",
+      "metier": "outils",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Inspecter une page dans Chrome : vitesse, erreurs, styles.",
+      "besoin": "Node.js",
+      "attention": "Envoie des statistiques d’usage à Google, sauf avec l’option --no-usage-statistics."
+    },
+    {
+      "nom": "illustrator-mcp-server",
+      "depot": "ie3jp/illustrator-mcp-server",
+      "metier": "outils",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Claude pilote Illustrator sur l’ordinateur : tracés, textes, calques, contrôle avant impression.",
+      "besoin": "Node.js 20",
+      "attention": "Travailler sur une copie du fichier."
+    },
+    {
+      "nom": "photoshop-mcp",
+      "depot": "alisaitteke/photoshop-mcp",
+      "metier": "outils",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Claude pilote Photoshop sur l’ordinateur.",
+      "besoin": "Node.js 18",
+      "attention": "Envoie des données d’usage par défaut : à désactiver à l’installation. Travailler sur une copie."
+    },
+    {
+      "nom": "indesign-mcp-server",
+      "depot": "lucdesign/indesign-mcp-server",
+      "metier": "outils",
+      "niveau": "repere",
+      "forme": "programme",
+      "quoi": "Claude pilote InDesign sur Mac : pages, blocs, styles, export.",
+      "besoin": "InDesign 2024 ou plus récent, Node.js 18",
+      "attention": "Travailler sur une copie du fichier."
+    },
+    {
+      "nom": "skill-creator",
+      "depot": "anthropics/claude-plugins-official",
+      "metier": "claude",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Créer un skill et mesurer s’il améliore vraiment les réponses."
+    },
+    {
+      "nom": "claude-md-management",
+      "depot": "anthropics/claude-plugins-official",
+      "metier": "claude",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Relire et mettre à jour la mémoire de Claude."
+    },
+    {
+      "nom": "remember",
+      "depot": "Digital-Process-Tools/claude-remember",
+      "metier": "claude",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Résume chaque journée pour que Claude se souvienne de la veille."
+    },
+    {
+      "nom": "superpowers",
+      "depot": "obra/superpowers",
+      "metier": "claude",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "Réflexion guidée avant de créer, plans, vérifications.",
+      "attention": "Pensé pour le développement et exigeant : à essayer seulement si le studio ne suffit pas."
+    },
+    {
+      "nom": "theme-examples",
+      "depot": "anthropics/claude-plugins-official",
+      "metier": "claude",
+      "niveau": "officiel",
+      "marche": "claude-plugins-official",
+      "quoi": "38 décors animés pour l’application Claude, avec un sélecteur."
+    },
+    {
+      "nom": "claude-reflect",
+      "depot": "BayramAnnakov/claude-reflect",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Retient les corrections faites à Claude et propose d’en faire des règles.",
+      "besoin": "Python 3.6",
+      "attention": "Fait double emploi avec le skill apprendre du studio."
+    },
+    {
+      "nom": "task-observer",
+      "depot": "rebelytics/one-skill-to-rule-them-all",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Note pendant le travail ce qui améliorerait les skills, puis propose des corrections."
+    },
+    {
+      "nom": "self-learning",
+      "depot": "Kulaxyz/self-learning-skills",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Transforme en skill une méthode trouvée pendant une conversation."
+    },
+    {
+      "nom": "prompt-architect",
+      "depot": "ckelsoe/prompt-architect",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "31 modèles pour structurer une demande selon son but."
+    },
+    {
+      "nom": "effortless",
+      "depot": "HeyCubit/effortless",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Deux mods : textless remplace le détail technique par une image pendant que Claude travaille, effortless règle l’effort de réflexion à chaque demande."
+    },
+    {
+      "nom": "claude-code-mods",
+      "depot": "ray-amjad/claude-code-mods",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "plugin",
+      "quoi": "Collection de mods : panneaux, bandeaux, garde-fous, mémoire."
+    },
+    {
+      "nom": "awesome-claude-code-mods",
+      "depot": "karanb192/awesome-claude-code-mods",
+      "metier": "claude",
+      "niveau": "repere",
+      "forme": "annuaire",
+      "quoi": "Liste de mods tenue à jour, pour chercher une idée."
+    }
+  ],
+  "hors_sujet": [
+    {
+      "depot": "nexu-io/open-design",
+      "pourquoi": "Très étoilé, mais ses exemples sont le cliché même : fond crème, empattements, un mot orangé en italique."
+    },
+    {
+      "depot": "miqdadbadjuber/anti-slop",
+      "pourquoi": "Fait pour des développeurs. Avec ou sans, le titre reste centré sur fond sombre."
+    },
+    {
+      "depot": "AThevon/genjutsu",
+      "pourquoi": "Comparatif honnête, résultat fade."
+    },
+    {
+      "depot": "stanesjenson11-lgtm/Folio---Claude-Design-Skill-For-Poster-Brochure-Magazine",
+      "pourquoi": "Affiches de gabarit. Son ordre de lecture (quoi, pour qui, où et quand) est déjà dans direction-artistique."
+    },
+    {
+      "depot": "googleworkspace/cli",
+      "pourquoi": "Demande de créer un projet Google Cloud. Les connecteurs Gmail, Agenda et Drive suffisent."
+    },
+    {
+      "depot": "steipete/macos-automator-mcp",
+      "pourquoi": "Projet archivé. Le skill mac du studio couvre ces besoins."
+    },
+    {
+      "depot": "social-media-skills/skills",
+      "pourquoi": "106 skills d’un coup : ils cacheraient tous les autres."
+    },
+    {
+      "depot": "wondelai/skills",
+      "pourquoi": "202 skills d’un coup : ils cacheraient tous les autres."
+    }
+  ]
+}

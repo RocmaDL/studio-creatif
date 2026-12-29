@@ -1,0 +1,13 @@
+{
+  "name": "studio-marque",
+  "displayName": "Studio Marque",
+  "version": "0.1.0",
+  "description": "De l’idée à la charte : positionnement, choix du nom, identité visuelle, logo, couleurs contrôlées, nuancier Adobe et guide de marque.",
+  "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "homepage": "https://github.com/RocmaDL/studio-creatif",
+  "repository": "https://github.com/RocmaDL/studio-creatif",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["marque", "logo", "identité visuelle", "charte graphique", "nom de marque", "français"],
+  "dependencies": ["studio"]
+}

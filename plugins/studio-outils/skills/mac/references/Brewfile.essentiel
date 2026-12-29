@@ -1,0 +1,12 @@
+# Lot « Essentiel » : gratuit, sans compte.
+# Installation : brew bundle --file=Brewfile.essentiel
+brew "imagemagick"   # redimensionner, convertir, assembler des images
+brew "ghostscript"   # contrôler l'encrage et préparer les PDF
+brew "poppler"       # vérifier les polices et les images d'un PDF
+brew "exiftool"      # lire et nettoyer les informations des photos
+brew "qpdf"          # découper, réunir, réparer des PDF
+brew "pngquant"      # alléger les PNG
+brew "jpegoptim"     # alléger les JPEG
+brew "webp"          # créer des images légères pour le web
+brew "svgo"          # nettoyer les SVG
+brew "node"          # nécessaire à Playwright, qui pilote un navigateur

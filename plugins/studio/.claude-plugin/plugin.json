@@ -1,0 +1,34 @@
+{
+  "name": "studio",
+  "displayName": "Studio",
+  "version": "0.1.0",
+  "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
+  "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
+  "homepage": "https://github.com/RocmaDL/studio-creatif",
+  "repository": "https://github.com/RocmaDL/studio-creatif",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["graphisme", "communication", "marketing", "brief", "français"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "recherche": {
+      "type": "string",
+      "title": "Recherche sur internet",
+      "description": "auto : à chaque demande de fond. toujours : à chaque message, sauf « oui » ou « merci ». jamais : seulement si vous la demandez.",
+      "options": ["auto", "toujours", "jamais"],
+      "default": "auto"
+    },
+    "garde": {
+      "type": "boolean",
+      "title": "Protéger mes fichiers et mes envois",
+      "description": "Demande votre accord avant une suppression ou un envoi, et refuse d’écraser vos images d’origine.",
+      "default": true
+    },
+    "bandeau": {
+      "type": "boolean",
+      "title": "Boutons au-dessus du message",
+      "description": "Affiche les boutons Idées, Préciser ma demande et Relire.",
+      "default": true
+    }
+  }
+}
