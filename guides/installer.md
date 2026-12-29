@@ -14,9 +14,9 @@ Il vous faut un Mac sous macOS 13 ou plus récent, et une formule Claude payante
    ```
 
 5. Dans la liste, prenez **studio-complet** et cliquez sur **Add plugin**. Si l’application demande pour qui l’installer, choisissez votre compte : le studio vous suivra dans tous vos dossiers.
-6. Ouvrez une nouvelle conversation et écrivez : « Démarre avec le studio. »
+6. Ouvrez une nouvelle conversation. L’atelier s’affiche à côté et vous guide : suivez la visite, ou écrivez « Démarre avec le studio. »
 
-Claude regarde alors votre Mac, vous pose quelques questions, puis propose de brancher vos outils un par un. « Plus tard » est une bonne réponse à chaque étape.
+Quand vous vous présentez, Claude regarde votre Mac, vous pose quelques questions, puis propose de brancher vos outils un par un. « Plus tard » est une bonne réponse à chaque étape.
 
 Selon la langue de votre application, ces boutons peuvent être traduits.
 
@@ -44,7 +44,7 @@ Dans la même liste se trouve **antialgorithm**, de mankidev. Il apprend à Clau
 
 ## Vérifier, mettre à jour, retirer
 
-- **Vérifier.** Tapez `/studio` : des idées de demandes s’affichent. Rien ne vient ? Fermez l’application, rouvrez-la, commencez une nouvelle conversation.
+- **Vérifier.** Tapez `/atelier` : l’atelier s’ouvre. Tapez `/studio` : des idées de demandes s’affichent. Rien ne vient ? Fermez l’application, rouvrez-la, commencez une nouvelle conversation.
 - **Mettre à jour.** Écrivez « Mets à jour le studio » : Claude s’en charge et vous dit ce qui a changé. La nouvelle version sert dans la conversation suivante. Pour ne plus y penser, demandez « Allume la mise à jour automatique du studio ».
 - **Alléger.** Retirez `studio-complet` et gardez les plugins qui vous servent. `studio` est le socle de plusieurs autres : gardez-le.
 - **Retirer.** Même fenêtre. Vos notes restent dans le dossier `Studio-Claude`, à votre nom, en fichiers que vous pouvez lire et supprimer.

@@ -23,6 +23,19 @@ Il faut une formule Claude payante. Le [guide d’installation](guides/installer
 /plugin install studio-complet --marketplace RocmaDL/studio-creatif
 ```
 
+## Votre première séance
+
+L’**atelier** s’ouvre à côté de la conversation et vous fait la visite, une étape à la fois :
+
+1. choisir votre ambiance, du gris neutre au carnet rose et bordeaux ;
+2. vous présenter, pour que Claude retienne votre métier et vos goûts ;
+3. ouvrir le dossier d’un projet ;
+4. lancer une première création en trois clics ;
+5. donner votre avis sur une image ;
+6. découvrir les boutons au-dessus du message.
+
+Vous pouvez passer une étape ou fermer la visite. `/visite` la rouvre, `/atelier` rouvre l’atelier.
+
 ## Lui parler
 
 Aucun prompt à apprendre. Dites la chose comme elle vient :

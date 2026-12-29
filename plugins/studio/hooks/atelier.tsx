@@ -12,6 +12,7 @@ import { lancer, proposer } from './message'
 import { noterVolet, ouvrirPlanche, rafraichir } from './planche'
 import { regarderProjet } from './reprise'
 import { distributeur } from './vignettes'
+import { demarrerVisite, etapeDeVisite, fermerVisite, noterVisite, reprendreVisite } from './visite'
 
 export const VOLET_ATELIER = 'studio-atelier'
 const TITRE = 'L’atelier'
@@ -25,6 +26,8 @@ const ambiance = atom({ plugin: 'studio', key: 'ambiance' } as const, 'projet', 
 const pas = atom({ plugin: 'studio', key: 'pas' } as const, [], { shape: 'pas-1' })
 const auTravail = atom({ plugin: 'studio', key: 'auTravail' } as const, false, { shape: 'travail-1' })
 const commande = atom({ plugin: 'studio', key: 'commande' } as const, { support: '', ton: '' }, { shape: 'commande-1' })
+const aProfil = atom({ plugin: 'studio', key: 'aProfil' } as const, true, { shape: 'profil-1' })
+const visite = atom({ plugin: 'studio', key: 'visite' } as const, { estOuverte: false, faites: [] }, { shape: 'visite-1' })
 
 export const SUPPORTS = ['Une affiche', 'Un logo', 'Un post', 'Une plaquette', 'Une page web', 'Un packaging']
 export const TONS = ['Surprenant', 'Drôle', 'Élégant', 'Brut', 'Tendre', 'Sobre']
@@ -71,7 +74,9 @@ export async function ouvrirAtelier($: EngineInterface): Promise<boolean> {
 
 export async function demarrerAtelier($: EngineInterface, doitOuvrir: boolean): Promise<void> {
   await $.command.register({ name: 'atelier', description: 'Le projet, ses images, et de quoi lancer une création' })
+  await $.command.register({ name: 'visite', description: 'Refaire la visite guidée de l’atelier' })
   await update($, auTravail, () => false)
+  await demarrerVisite($)
   estAccueillie = !doitOuvrir
   await accueillirFenetre($)
 }
@@ -104,6 +109,11 @@ export const poserAtelier: Register = on => {
   on('command.run', { command: 'atelier' }, async $ => ({
     text: (await ouvrirAtelier($)) ? 'L’atelier est ouvert à côté de la conversation.' : 'L’atelier s’affiche dans l’application Claude, partie Code. Ici, `/studio` donne des idées de demandes.',
   }))
+
+  on('command.run', { command: 'visite' }, async $ => {
+    await reprendreVisite($)
+    return { text: (await ouvrirAtelier($)) ? 'La visite commence dans l’atelier, à côté de la conversation.' : 'La visite se fait dans l’application Claude, partie Code.' }
+  })
 
   on('ui.render', { component: 'Pane', requestId: VOLET_ATELIER }, async ($, e) => {
     const { Box, Button, Text, ...autres } = $.ui.resolve(e)
@@ -182,7 +192,41 @@ export const poserAtelier: Register = on => {
       )
     }
 
+    const { estOuverte, faites } = await read($, visite)
+    const etape = estOuverte ? etapeDeVisite(faites, await read($, aProfil), ici.nom !== '') : undefined
+    const ambiances = e.surface === 'desktop' && (
+      <Box flexWrap="wrap" gap="sm">
+        {AMBIANCES.map(une => (
+          <Button key={`ambiance-${une.id}`} label={une.nom} variant={une.id === decor ? 'primary' : 'secondary'} onPress={() => choisirAmbiance($, une.id)} />
+        ))}
+      </Box>
+    )
+    const guide = etape !== undefined && (
+      <Box flexDirection="column" gap="sm" borderStyle="round" padding="md">
+        <Text dimColor>{etape.restantes === 1 ? 'Visite guidée, dernière étape' : `Visite guidée, encore ${etape.restantes} étapes`}</Text>
+        <Text size="heading" weight="semibold">{etape.titre}</Text>
+        <Text>{etape.texte}</Text>
+        {etape.id === 'ambiance' && ambiances}
+        <Box flexWrap="wrap" gap="sm">
+          {etape.id === 'profil' && (
+            <Button
+              key="visite-profil"
+              label="Faire connaissance"
+              variant="primary"
+              onPress={async () => {
+                await noterVisite($, 'profil')
+                await lancer($, 'Démarre avec le studio.', 'Faire connaissance')
+              }}
+            />
+          )}
+          <Button key="visite-suite" label={etape.suite} variant={etape.id === 'profil' || etape.id === 'creer' ? 'secondary' : 'primary'} onPress={() => noterVisite($, etape.id)} />
+          <Button key="visite-fermer" label="Fermer la visite" plain dimColor onPress={() => fermerVisite($)} />
+        </Box>
+      </Box>
+    )
+
     const partir = async () => {
+      await noterVisite($, 'creer')
       const demande = demandeDe(support, ton, sujet)
       sujet = ''
       await update($, commande, () => ({ support: '', ton: '' }))
@@ -204,6 +248,7 @@ export const poserAtelier: Register = on => {
     return (
       <Box flexDirection="column" gap="lg">
         {enTete}
+        {guide}
         {ici.nom !== '' && (
           <Box flexDirection="column" gap="sm">
             {ici.suite !== '' && <Text>{ici.suite}</Text>}
@@ -218,7 +263,10 @@ export const poserAtelier: Register = on => {
                 {image(un, largeur)}
                 <Box flexWrap="wrap" gap="sm">
                   {AVIS.map(avis => (
-                    <Button key={`${avis.id}-${rang}`} label={avis.bouton} onPress={() => lancer($, avis.demande(un.nom), avis.bouton)} />
+                    <Button key={`${avis.id}-${rang}`} label={avis.bouton} onPress={async () => {
+                      await noterVisite($, 'avis')
+                      await lancer($, avis.demande(un.nom), avis.bouton)
+                    }} />
                   ))}
                 </Box>
               </Box>
@@ -257,16 +305,13 @@ export const poserAtelier: Register = on => {
           )}
           <Button key="idees" label="Autre chose : marque, web, textes, devis…" plain dimColor onPress={() => $.ui.open({ id: 'studio-idees', title: 'Que puis-je demander ?' })} />
         </Box>
-        {e.surface === 'desktop' && (
+        {ambiances !== false && etape?.id !== 'ambiance' && (
           <Box flexDirection="column" gap="sm">
             <Text weight="semibold">L’ambiance</Text>
-            <Box flexWrap="wrap" gap="sm">
-              {AMBIANCES.map(une => (
-                <Button key={`ambiance-${une.id}`} label={une.nom} variant={une.id === decor ? 'primary' : 'secondary'} onPress={() => choisirAmbiance($, une.id)} />
-              ))}
-            </Box>
+            {ambiances}
           </Box>
         )}
+        {etape === undefined && <Button key="visite-refaire" label="Refaire la visite guidée" plain dimColor onPress={() => reprendreVisite($)} />}
       </Box>
     )
   })

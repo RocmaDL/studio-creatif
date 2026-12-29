@@ -6,6 +6,7 @@ import { SUPPORTS, TONS, demandeDe, etapeSuivante } from './atelier'
 import { usageCreatif } from './demandes'
 import { suiteDans } from './reprise'
 import { SCENES } from './scenes'
+import { ETAPES, etapeDeVisite } from './visite'
 
 const ATELIER = {
   plugin: 'studio',
@@ -220,4 +221,32 @@ test('carnet : une application plus ancienne garde les couleurs et le décor', a
   expect((pose.backdrop as { scene: string }).scene).toBe('carnet')
   expect('style' in pose).toBe(false)
   expect('sound' in pose).toBe(false)
+})
+
+test('la visite saute ce qui est déjà en place et finit', () => {
+  expect(etapeDeVisite([], false, false)?.id).toBe('ambiance')
+  expect(etapeDeVisite(['ambiance'], true, false)?.id).toBe('projet')
+  expect(etapeDeVisite(['ambiance'], true, true)?.id).toBe('creer')
+  expect(etapeDeVisite(ETAPES.map(une => une.id), false, false)).toBeUndefined()
+})
+
+test('la visite s’ouvre la première fois, avance d’un clic, et une visite fermée le reste', async ($, on) => {
+  const vu = mac(on, {})
+  const debut = { cwd: '/Users/moi/fournil', surface: 'desktop', isInteractive: true } as const
+  await $.session.start(debut)
+  const ui = await $.ui.mount({ ...ATELIER, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: ETAPES[0]!.titre })).toBeDefined()
+  await ui.press({ key: 'ambiance-carnet' })
+  expect(await ui.find({ type: 'Text', text: ETAPES[0]!.titre })).toBeDefined()
+  await ui.press({ key: 'visite-suite' })
+  await ui.press({ key: 'visite-profil' })
+  expect(vu.envois.some(un => un.startsWith('Démarre avec le studio'))).toBe(true)
+  expect(await ui.find({ type: 'Text', text: ETAPES[3]!.titre })).toBeDefined()
+  await ui.press({ key: 'visite-fermer' })
+  expect(await ui.find({ key: 'visite-suite' })).toBeUndefined()
+  await $.session.start(debut)
+  expect(await ui.find({ key: 'visite-suite' })).toBeUndefined()
+  await ui.press({ key: 'visite-refaire' })
+  expect(await ui.find({ type: 'Text', text: ETAPES[0]!.titre })).toBeDefined()
+  await ui.unmount()
 })

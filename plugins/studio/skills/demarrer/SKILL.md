@@ -9,6 +9,8 @@ Accueille la personne et prépare son environnement. Compte une étape par messa
 
 **Règle de l’accueil** : regarder est libre. Installer, brancher, ou écrire ailleurs que dans `~/Studio-Claude` demande son oui, étape par étape. Elle tape elle-même ses mots de passe.
 
+Dans l’application, l’atelier fait aussi visiter les lieux (`/visite`). Elle demande comment marche un bouton ou l’atelier ? Explique en deux phrases et propose-lui cette commande.
+
 Si `~/Studio-Claude/installation.md` existe, lis-le et reprends à la première étape non cochée.
 
 ## Étape 1 · Regarder

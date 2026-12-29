@@ -34,6 +34,8 @@ declare module 'claude-code' {
       nouveaux: Shaped<number>
       /** Ambiance choisie : `projet`, `table`, `labo`, `riso`, `carnet` ou `aucune`. */
       ambiance: Shaped<string>
+      /** La visite guidée : ouverte ou non, et les étapes déjà faites. */
+      visite: Shaped<{ estOuverte: boolean; faites: string[] }>
       /** Le dossier ouvert : nom, étapes faites, prochaine étape notée dans suivi.md. */
       projet: Shaped<{ nom: string; etapes: string[]; suite: string }>
       /** Les dernières actions de Claude, dites en français. */

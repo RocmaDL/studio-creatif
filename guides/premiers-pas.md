@@ -2,6 +2,10 @@
 
 Dites la chose comme elle vient, même en désordre, même dictée. Claude la reformule, cherche ce qui manque, propose trois pistes et vous pose une seule question. Vous n’avez pas à apprendre l’art du prompt : c’est lui qui les écrit.
 
+## La visite guidée
+
+À la première ouverture, l’atelier vous montre une chose à la fois, à faire tout de suite. Pour la refaire, tapez `/visite`, ou cliquez sur **Refaire la visite guidée** en bas de l’atelier.
+
 ## Ou sans rien écrire
 
 Ouvrez le dossier d’un projet : l’atelier s’affiche à côté de la conversation. Cliquez sur **Une affiche**, puis sur **Drôle**, écrivez « la boulangerie ferme du 2 au 15 août », et **Lancer trois directions**. Quand les images arrivent, un clic suffit : **Je la garde**, **Plus fou** ou **Trois variantes**.
