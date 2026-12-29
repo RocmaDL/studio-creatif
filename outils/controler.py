@@ -151,6 +151,9 @@ def controler_textes():
         relatif = chemin.relative_to(RACINE)
         if not chemin.is_file() or relatif.parts[0] == ".git" or chemin.suffix in {".png", ".jpg", ".ase"}:
             continue
+        # Python y range ses fichiers compilés, avec le chemin de l’ordinateur. Git ne les envoie pas.
+        if "__pycache__" in relatif.parts:
+            continue
         if chemin == Path(__file__).resolve():
             continue
         texte = chemin.read_text(encoding="utf-8", errors="replace")

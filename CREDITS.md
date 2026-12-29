@@ -49,6 +49,8 @@ Toutes viennent de [Google Fonts](https://fonts.google.com), sous [licence SIL O
 | Publication de la librairie | Alegreya (Juan Pablo del Peral) ; Libre Franklin (Impallari Type) ; Commissioner (Kostas Bartsokas) |
 | Affiches de recrutement | Gabarito ; Big Shoulders (Patric King) |
 | Page du réparateur de vélos | Archivo (Omnibus-Type) ; Gabarito ; Barlow (Jeremy Tribby) |
+| Story de la fournée | League Gothic (Tyler Finck, Caroline Hadilaksono, Micah Rich) ; Sofia Sans Extra Condensed (Lettersoup, Botio Nikoltchev, Ani Petrova) |
+| Identité de la boulangerie | League Gothic ; Sofia Sans Condensed (Lettersoup, Botio Nikoltchev, Ani Petrova) |
 | Levain & Co. | National Park (Andrea Herstowski, Ben Hoepner, Jeremy Shellhorn) |
 
 ## Images des exemples

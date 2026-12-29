@@ -82,7 +82,7 @@ Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ic
 
 ## Pas encore essayé en conditions réelles
 
-- `detourer.swift`, sur un Mac avec une vraie photo.
+- `detourer.swift`, avec les vraies photos d’un client. Il tourne sur le Mac de GitHub (macOS 26.7.3, images d’exemple), mais personne n’a encore jugé la finesse des contours.
 - `lancer-adobe.sh`, avec Photoshop, Illustrator et InDesign ouverts.
 - Les listes d’outils (`Brewfile`), sur un Mac neuf.
 - Les boutons et le volet du plugin `studio`, dans l’application pour Mac.
