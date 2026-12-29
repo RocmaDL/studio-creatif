@@ -24,7 +24,7 @@ Regarde ce qu’elle possède dans `~/Studio-Claude/profil.md`, puis vérifie en
 - **Adobe Firefly** (Photoshop, Illustrator, Firefly) : prolonger, remplir, remplacer, vectoriser. À privilégier pour un client prudent.
 - **Google Pics ou Gemini** : créer, puis corriger en discutant. Google Pics travaille par calques et sait détourer.
 - **Google Flow** : courtes vidéos, à partir d’un texte ou d’une image.
-- **Un connecteur branché ici** (Adobe, Figma, Canva) : lance la création toi-même après avoir annoncé si elle consomme des crédits.
+- **Un connecteur branché ici** (Adobe, Figma, Canva) : lance la création toi-même. Si elle consomme des crédits, ou si tu ne sais pas, dis combien d’images tu prévois et ce que tu connais du coût, puis attends son oui avant de lancer. Ce oui vaut pour ce lot, pas pour le suivant.
 - **Antigravity**, avec Google AI Pro : crée l’image depuis ici, sans ouvrir de site (étape 3).
 
 Écris la consigne d’après [references/consignes.md](references/consignes.md) : une scène, une lumière, un cadrage, la place du titre.

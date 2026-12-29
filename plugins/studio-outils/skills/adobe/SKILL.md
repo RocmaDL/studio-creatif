@@ -36,7 +36,7 @@ Il se branche par le bouton **+** de la conversation, puis **Connecteurs**. Il f
 
 Les skills `adobe-…` viennent du plugin officiel `adobe-for-creativity`. Sans lui, les outils du connecteur suffisent.
 
-**Demande avant** de partager un lien, d’inviter quelqu’un ou de télécharger une image Adobe Stock : cela sort du dossier ou consomme une licence.
+**Demande avant** de partager un lien, d’inviter quelqu’un, de télécharger une image Adobe Stock ou de lancer une création qui consomme des crédits : cela sort du dossier, ou entame ce qu’elle a payé.
 
 ## 3. Le script local
 

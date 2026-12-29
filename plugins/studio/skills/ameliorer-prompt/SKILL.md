@@ -21,7 +21,7 @@ Elle décrit une intention, tu écris la demande précise. Elle doit pouvoir la 
 3. **Une variante** qui change une seule chose importante (photo ou illustration, intérieur ou façade).
 4. **Une question**, seulement si sa réponse changerait le prompt.
 
-Si un connecteur capable de créer l’image est branché (Adobe, par exemple), propose de la lancer toi-même.
+Si un connecteur capable de créer l’image est branché (Adobe, par exemple), propose de la lancer toi-même, en disant si cela consomme des crédits, et attends son oui.
 
 **Pour une IA de texte**, le prompt contient ces six parties, dans cet ordre :
 
