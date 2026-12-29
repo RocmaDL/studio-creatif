@@ -41,6 +41,7 @@ GitHub refait les mêmes contrôles à chaque envoi, sous Linux et sur un Mac. L
 - Claude est tutoyé, l’utilisatrice est « la personne » ou « elle ». Dans les guides, elle est vouvoyée.
 - `${CLAUDE_SKILL_DIR}` marche dans `SKILL.md`, pas dans les fichiers de `references/`.
 - **Essaie avant et après.** Confie la même demande à un sous-agent sans le skill, puis à un autre avec. Regarde les images toi-même. Un skill qui ne change rien au résultat se supprime.
+- **Pour une phrase modifiée**, un essai court suffit : décris une situation où l’ancien texte a échoué, demande « Que fais-tu ? » à un lecteur neuf avec l’ancien `SKILL.md`, puis avec le nouveau, trois fois chacun. Les réponses doivent changer, puis se ressembler.
 - Une règle négative seule se contourne. Écris ce qu’il faut faire, avec un exemple.
 - Un script ou le module qui relit un texte du studio accepte les deux sortes d’espaces : `\s` plutôt qu’une espace tapée.
 

@@ -15,6 +15,8 @@ Dans l’ordre :
 2. Une photo libre de droits pour un usage commercial, avec une surface vide. Note l’auteur et la licence.
 3. Un décor créé par IA, avec une surface unie et sans texte (skill `image-ia`).
 
+**Sans photo du lieu, n’attends pas** : montre une première pose dans un décor du point 2 ou 3, puis demande cette photo pour la version définitive. C’est la seule question.
+
 Évite les décors que l’on voit partout : bureau en marbre, plante floue, téléphone qui flotte.
 
 ## 2. Choisir la méthode
