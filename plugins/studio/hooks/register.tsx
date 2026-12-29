@@ -5,21 +5,26 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import { ecrasementDans, envoiDans, suppressionDans } from './commandes'
-import { rappelPour } from './demandes'
+import { rappelPour, usageCreatif } from './demandes'
 import type { Recherche } from './demandes'
 import { dire, poserClair } from './clair'
 import { poserClicDroit } from './clic-droit'
+import { noterExigence, ouvrirExigence, refusAvantRecherche } from './exigence'
+import { noteDeFadeur, oublierFadeur } from './fadeur'
+import { poserFin } from './fin'
 import { FAMILLES, GARDER, REUSSI, champsDe, ideesEnTexte, remplir } from './idees'
 import type { Idee } from './idees'
 import { proposer } from './message'
 import { ID_METHODE, METHODE } from './methode'
 import { demarrerPlanche, ouvrirPlanche, poserPlanche } from './planche'
-import { noterRegard, oublierRegard, poserRegard } from './regard'
+import { noterRegard, oublierRegard } from './regard'
+import { texteDuTirage, tirer } from './tirage'
 import { demarrerVersions, garderRecents, ouvrirVersions, poserVersions, rappelDeReprise } from './versions'
 
 const VOLET = 'studio-idees'
 const TITRE = 'Que puis-je demander ?'
 const JOURS_ENTRE_VEILLES = 14
+const LECONS_AVANT_BILAN = 40
 const JOUR = 86_400_000
 
 const familleActive = atom({ plugin: 'studio', key: 'famille' } as const, 'marque', { shape: 'famille-1' })
@@ -61,6 +66,18 @@ async function choisirIdee($: EngineInterface, idee: Idee, aUneFiche: boolean): 
   await update($, ideeOuverte, () => idee.titre)
 }
 
+/** Tire les cartes d’une création, en gardant la trace des dernières d’une séance à l’autre. */
+async function tirageDe($: EngineInterface, texte: string): Promise<string | undefined> {
+  const usage = usageCreatif(texte)
+  if (usage === undefined) return undefined
+  const garde = await $.store.get('dernieresCartes').catch(() => undefined)
+  const recents = Array.isArray(garde) ? garde.filter(une => typeof une === 'string') : []
+  const mains = tirer(usage, recents, Math.random)
+  await $.store.set('dernieresCartes', [...recents, ...mains.flatMap(main => Object.values(main))].slice(-80)).catch(() => undefined)
+
+  return texteDuTirage(usage, mains)
+}
+
 /** Regarde si le profil existe et si la dernière veille est ancienne. */
 async function accueillir($: EngineInterface): Promise<void> {
   const maison = await $.env.get('HOME')
@@ -69,10 +86,17 @@ async function accueillir($: EngineInterface): Promise<void> {
   await update($, aProfil, () => profil !== undefined)
   if (profil === undefined) return
 
+  const maintenant = await $.clock.now()
+  const lecons = ((await lire($, `${maison}/Studio-Claude/lecons.md`)) ?? '').split('\n').filter(une => une.startsWith('- ')).length
+  const dernierBilan = Number((await $.store.get('dernierRappelDeBilan')) ?? 0)
+  if (lecons > LECONS_AVANT_BILAN && maintenant - dernierBilan > JOURS_ENTRE_VEILLES * JOUR) {
+    await $.store.set('dernierRappelDeBilan', maintenant)
+    $.ui.toast(`${lecons} leçons notées. Dites « fais le bilan de ce que tu as appris » pour faire le tri.`)
+  }
+
   const veille = await lire($, `${maison}/Studio-Claude/veille.md`)
   const date = /Dernier passage\s*:\s*(\d{4}-\d{2}-\d{2})/.exec(veille ?? '')?.[1]
   if (!date) return
-  const maintenant = await $.clock.now()
   const jours = Math.floor((maintenant - Date.parse(date)) / JOUR)
   const dernierRappel = Number((await $.store.get('dernierRappelDeVeille')) ?? 0)
   if (jours < JOURS_ENTRE_VEILLES || maintenant - dernierRappel < 3 * JOUR) return
@@ -86,11 +110,13 @@ export const register: Register = (on, options) => {
   const aBandeau = options.bandeau !== false
   const aVersions = options.versions !== false
   const estClair = options.clair !== false
+  const estAudacieux = options.audace !== false
+  const estExigeant = options.exigence !== false
 
   poserPlanche(on, options)
   poserVersions(on, options)
   poserClair(on, options)
-  poserRegard(on, options)
+  poserFin(on, options)
   poserClicDroit(on, options)
 
   // La personne n’a pas à connaître l’art de la demande : Claude reçoit la méthode.
@@ -114,6 +140,7 @@ export const register: Register = (on, options) => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
       oublierRegard()
+      oublierFadeur()
       if (aVersions) await garderRecents($).catch(() => undefined)
     }
     return next(e)
@@ -121,13 +148,24 @@ export const register: Register = (on, options) => {
 
   // Un sous-agent travaille en parallèle : sa ligne remplacerait celle de Claude.
   on('tool.call', async ($, e, next) => {
-    if (e.agentId !== undefined) return next(e)
     const entree = e as unknown as Record<string, unknown>
-    const resultat = estClair ? await dire($, e.tool, entree, () => next(e)) : await next(e)
-    const estRatee = 'deny' in resultat || ('isError' in resultat && resultat.isError === true)
-    if (!estRatee) noterRegard(e.tool, entree)
+    if (e.agentId !== undefined) {
+      noterExigence(e.tool, entree, false, true)
+      return next(e)
+    }
+    const refus = estExigeant ? refusAvantRecherche(e.tool, entree) : undefined
+    if (refus !== undefined) return { deny: refus }
 
-    return resultat
+    const resultat = estClair ? await dire($, e.tool, entree, () => next(e)) : await next(e)
+    if (resultat.deny !== undefined) return resultat
+    const estRatee = resultat.isError === true
+    const aide = noterExigence(e.tool, entree, estRatee)
+    if (!estRatee) noterRegard(e.tool, entree)
+    const fadeur = estAudacieux && !estRatee ? noteDeFadeur(e.tool, entree) : undefined
+    const notes = [estExigeant ? aide : undefined, fadeur].filter(une => une !== undefined)
+    if (notes.length === 0) return resultat
+
+    return { ...resultat, context: [...(resultat.context ?? []), ...notes] } as typeof resultat
   })
 
   on('command.run', { command: 'studio' }, async $ => {
@@ -137,10 +175,13 @@ export const register: Register = (on, options) => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    if (e.command || e.isMeta || ORIGINES_AUTOMATIQUES.has(e.origin.kind)) return next(e)
+    if (e.isMeta || ORIGINES_AUTOMATIQUES.has(e.origin.kind)) return next(e)
+    ouvrirExigence(e.command ? '' : e.text, recherche)
+    if (e.command) return next(e)
     const doitPreciser = await read($, aPreciser)
     if (doitPreciser) await update($, aPreciser, () => false)
-    const rappels = [rappelPour(e.text, recherche, doitPreciser), rappelDeReprise()].filter(un => un !== undefined)
+    const tirage = estAudacieux ? await tirageDe($, e.text) : undefined
+    const rappels = [rappelPour(e.text, recherche, doitPreciser), tirage, rappelDeReprise()].filter(un => un !== undefined)
 
     return next(rappels.length === 0 ? e : { ...e, context: [...(e.context ?? []), ...rappels] })
   })
@@ -266,6 +307,11 @@ export const register: Register = (on, options) => {
           key="relire"
           label="Relire"
           onPress={() => proposer($, 'Relis ton dernier résultat avant que je l’envoie.')}
+        />
+        <Button
+          key="oser"
+          label="Oser plus"
+          onPress={() => proposer($, 'C’est trop sage. Repars d’une idée que personne n’attend, et garde les informations.')}
         />
         <Button key="masquer" label="Masquer" plain dimColor onPress={() => update($, estMasque, () => true)} />
       </Box>

@@ -39,13 +39,19 @@ Personne n’a à apprendre l’art du prompt. À chaque séance, Claude reçoit
 | **Revenir en arrière**, ou `/versions` | Vos fichiers tels qu’ils étaient avant un changement. « Reprendre celle-ci » garde aussi la version remplacée |
 | **Préciser ma demande** | Claude reformule votre prochain message avant de commencer |
 | **Relire** | Claude contrôle son dernier résultat |
+| **Oser plus** | Trop sage ? Claude repart d’une idée que personne n’attend |
 | La ligne d’attente | « Je lis menu.md », « Je cherche sur internet » : ce qu’il fait, en français |
 | Le clic droit sur un passage | Explique-moi ça, Reformule ce passage, Retiens ça (application de bureau) |
 
 Un bouton écrit dans la zone de message et n’envoie rien : vous relisez, puis vous envoyez.
 
-Sans rien afficher, le studio veille aussi sur deux points :
+Sans rien afficher, le studio agit aussi sur sept points :
 
+- **Le tirage** : avant chaque création, le programme tire au sort des cartes pour chaque direction : un monde, un geste, un mécanisme, une contrainte. Claude écarte les idées qui lui viennent toutes seules, croise les cartes avec le projet et ne retombe pas toujours sur les mêmes idées.
+- **La fadeur** : quand une page, un SVG ou un texte vient d’être écrit avec un fond crème, un dégradé violet ou deux autres signes passe-partout (police réflexe, « incontournable »…), Claude en est averti et reprend.
+- **La meilleure méthode** : pour une création ou une question de fond, Claude doit chercher sur internet comment font les meilleurs. S’il écrit un fichier sans l’avoir fait, l’écriture est refusée une fois, le temps de chercher.
+- **La mémoire** : une préférence, un refus ou une méthode trouvée doit être noté dans `Studio-Claude`. Sinon, Claude y retourne une fois avant de rendre.
+- **L’entêtement** : après deux échecs de suite avec le même outil, il est poussé à chercher la solution au lieu d’insister.
 - Un visuel dessiné en code (SVG, page web) doit être regardé en image avant d’être rendu. Sinon, Claude y retourne une fois.
 - Claude demande un accord avant une suppression ou un envoi, et refuse d’écraser une image d’origine. Ce filet limite les accidents, il ne remplace pas une sauvegarde.
 
@@ -60,6 +66,8 @@ Le style de réponse **Studio** parle comme un partenaire de création, sans jar
 | Réglage | Choix | Au départ |
 |---|---|---|
 | Recherche sur internet | `auto` (demandes de fond), `toujours` (chaque message), `jamais` | `auto` |
+| Pousser l’audace (tirage et fadeur) | oui, non | oui |
+| Exiger la recherche et l’apprentissage | oui, non | oui |
 | Protéger mes fichiers et mes envois | oui, non | oui |
 | Boutons au-dessus du message | oui, non | oui |
 | Garder les versions précédentes | oui, non | oui |

@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -18,6 +18,18 @@
       "options": ["auto", "toujours", "jamais"],
       "default": "auto"
     },
+    "audace": {
+      "type": "boolean",
+      "title": "Pousser l’audace",
+      "description": "Tire au sort des contraintes avant chaque création, et signale à Claude les fichiers qui ressemblent à tout le monde.",
+      "default": true
+    },
+    "exigence": {
+      "type": "boolean",
+      "title": "Exiger la recherche et l’apprentissage",
+      "description": "Claude doit chercher la meilleure méthode sur internet avant de produire, puis noter ce qu’il a appris. Le réglage de recherche « jamais » retire la partie recherche.",
+      "default": true
+    },
     "garde": {
       "type": "boolean",
       "title": "Protéger mes fichiers et mes envois",
@@ -27,7 +39,7 @@
     "bandeau": {
       "type": "boolean",
       "title": "Boutons au-dessus du message",
-      "description": "Affiche les boutons Idées, Planche, Revenir en arrière, Préciser ma demande et Relire.",
+      "description": "Affiche les boutons Idées, Planche, Revenir en arrière, Préciser ma demande, Relire et Oser plus.",
       "default": true
     },
     "versions": {

@@ -91,6 +91,7 @@ Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ic
 - `lancer-adobe.sh`, avec Photoshop, Illustrator et InDesign ouverts.
 - Les listes d’outils (`Brewfile`), sur un Mac neuf.
 - Les boutons, les volets (planche, versions, fiche), la ligne d’attente et le clic droit du plugin `studio`, dans l’application pour Mac. Leurs essais simulent l’application.
+- Le tirage, le contrôle de fadeur et l’exigence (`hooks/tirage.ts`, `fadeur.ts`, `exigence.ts`), avec Claude lui-même : à surveiller surtout, le temps et le quota pris par les recherches obligatoires.
 - La méthode de `hooks/methode.ts`, avec Claude lui-même. Ses phrases ont été comparées avec et sans, sur six demandes types, avec un autre modèle.
 
 Quand un point est vérifié, retire-le de cette liste et note la version de macOS ou d’Adobe.

@@ -89,7 +89,7 @@ const SES_SOURCES =
 const INSPIRATION =
   /(^|[ ,.!?(])((cherche|trouve|montre|donne|propose)(r|z)?(-(moi|nous))? [^.!?]{0,30}(inspirations?|références? visuelles?|moodboards?)|inspire-moi|(une? |des )?(moodboards?|planches? (d'inspirations?|d'ambiance|de tendances?)))(?=[ ,.!?:;)]|$)/
 
-const ADJECTIF_DUR = 'banal|fade|plat|générique|lisse|cliché|déjà vu|bateau|convenu|froid|moche|mal composé|chargé'
+const ADJECTIF_DUR = 'banal|fade|sage|timide|plat|générique|lisse|cliché|déjà vu|bateau|convenu|froid|moche|mal composé|chargé'
 
 const REFUS = new RegExp(
   '(^|[ ,.!?(])(' +
@@ -137,6 +137,7 @@ export function genreDe(texte: string): Genre {
     !estRetouche &&
     !estVague &&
     !propre.includes('studio:') &&
+    !RENSEIGNEMENT.test(demande) &&
     CREATION.test(propre) &&
     ((FLOU.test(propre) && propre.length < 400) || mots.length <= 8)
 
@@ -165,13 +166,47 @@ const LIGNES = {
     'Des inspirations sont demandées : passe par le skill studio:inspiration (sites ouverts et regardés, essais avec Gemini, planche en image).',
   recherche:
     'Avant de répondre, fais au moins une recherche web utile à cette demande, ouvre les pages qui comptent et donne leurs liens.',
+  methode:
+    'Avant de produire, cherche comment les meilleurs professionnels font ce travail aujourd’hui : une recherche web en français et une autre en anglais, en même temps, une page ouverte au moins, aucun nom de client. Pars de ~/Studio-Claude/methodes.md s’il existe. Applique ce qui change le résultat, dis-le en une ligne avec le lien, puis note la méthode dans ce fichier.',
   preference:
     'Une préférence vient d’être exprimée : applique-la, puis range-la avec le skill studio:apprendre.',
+}
+
+/** « Quel format pour une story ? » demande un renseignement, pas une création. */
+const RENSEIGNEMENT = /^(quels?|quelles?|combien|où|quand|pourquoi)(?= )/
+
+const TEXTE_A_FAIRE_BRILLER = /(^|[ '«(])(posts?|légendes?|accroches?|titres?|slogans?|noms?|baselines?|scripts?|discours|newsletters?)(?=[ ,.!?:;)»]|$)/
+
+/** Ce que l’on crée, quand il y a une idée à trouver ; `undefined` pour un geste, une retouche ou une question. */
+export function usageCreatif(texte: string): 'visuel' | 'texte' | undefined {
+  const genre = genreDe(texte)
+  if (genre.estBanale || genre.estMecanique || genre.estRetouche || genre.estVague) return undefined
+  const demande = sansPolitesse(normaliser(texte))
+  if (TEXTE_A_ECRIRE.test(demande) || /^(r?écris|rédige)/.test(demande)) return TEXTE_A_FAIRE_BRILLER.test(demande) ? 'texte' : undefined
+
+  return genre.estVisuelle || genre.estFloue || genre.estRefus || genre.estInspiration ? 'visuel' : undefined
 }
 
 /** Vrai quand la réponse gagnera à être cherchée ailleurs que chez elle. */
 function demandeDuFond(genre: Genre): boolean {
   return !genre.estMecanique && !genre.estRetouche && !genre.estVague && !genre.aSesSources
+}
+
+const QUESTION_DE_FOND =
+  /(^|[ ,.!?(])(comment (on |je |faire|bien |mieux |créer|gagner|trouver|vendre|attirer|présenter|s'y )|combien|quel(le)?s? |meilleure?s? |cherche|tendances?|prix|tarifs?|concurrents?|concurrence|stratégie|quel outil|logiciel)/
+
+const SANS_CHERCHER = /sans (chercher|recherche|internet)|(pas (besoin|la peine) de|ne) (rien )?cherche/
+
+/** Vrai quand Claude doit chercher la meilleure façon de faire, et pas seulement y penser. */
+export function exigeRecherche(texte: string, recherche: Recherche): boolean {
+  const genre = genreDe(texte)
+  const propre = normaliser(texte)
+  if (recherche === 'jamais' || genre.estBanale || SANS_CHERCHER.test(propre)) return false
+  if (recherche === 'toujours') return true
+  const demande = sansPolitesse(propre)
+  const estCreation = genre.estVisuelle || genre.estFloue || genre.estInspiration || TEXTE_A_ECRIRE.test(demande)
+
+  return demandeDuFond(genre) && !genre.estRefus && (estCreation || QUESTION_DE_FOND.test(propre))
 }
 
 /** Le rappel joint à un message, ou `undefined` quand il n’y a rien à ajouter. */
@@ -180,6 +215,7 @@ export function rappelPour(texte: string, recherche: Recherche, doitPreciser = f
   if (genre.estBanale && !doitPreciser) return undefined
 
   const lignes: string[] = []
+  const doitChercher = !doitPreciser && exigeRecherche(texte, recherche)
   if (genre.estInspiration && !doitPreciser) {
     lignes.push(LIGNES.inspiration)
   } else if (doitPreciser || genre.estFloue) {
@@ -188,9 +224,10 @@ export function rappelPour(texte: string, recherche: Recherche, doitPreciser = f
     lignes.push(LIGNES.refus)
   } else if (genre.estVisuelle) {
     lignes.push(LIGNES.direction)
-  } else if (recherche === 'toujours' || (recherche === 'auto' && demandeDuFond(genre))) {
+  } else if (!doitChercher && (recherche === 'toujours' || (recherche === 'auto' && demandeDuFond(genre)))) {
     lignes.push(LIGNES.recherche)
   }
+  if (doitChercher) lignes.push(LIGNES.methode)
   if (genre.estPreference) lignes.push(LIGNES.preference)
   if (lignes.length === 0) return undefined
 

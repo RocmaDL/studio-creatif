@@ -1,7 +1,5 @@
 // « Le regard » : un visuel écrit en code (SVG, HTML) se juge en image. Si Claude
 // s’arrête sans l’avoir regardé, il y est renvoyé une seule fois par message.
-import type { Register } from 'claude-code'
-
 import { estVisuel, extensionDe, nomDe } from './fichiers'
 
 const DESSINES = new Set(['svg', 'html', 'htm'])
@@ -32,21 +30,11 @@ export function noterRegard(outil: string, entree: Record<string, unknown>): voi
   if (estUnRegard(outil, entree)) aRegarder.clear()
 }
 
-export const poserRegard: Register = (on, options) => {
-  if (options.regard === false) return
+/** Ce qui manque quand un visuel dessiné n’a pas été regardé ; dit une seule fois. */
+export function manqueDeRegard(): string | undefined {
+  if (aRegarder.size === 0) return undefined
+  const noms = [...aRegarder].map(nomDe).join(', ')
+  aRegarder = new Set()
 
-  on('classic.Stop', async ($, e, next) => {
-    const fin = await next(e)
-    if (aRegarder.size === 0 || e.stop_hook_active || (e.background_tasks?.length ?? 0) > 0) return fin
-    const noms = [...aRegarder].map(nomDe).join(', ')
-    aRegarder = new Set()
-
-    return {
-      ...fin,
-      additionalContext: [
-        ...(fin.additionalContext ?? []),
-        `Tu as modifié ${noms} sans le regarder. Rends-le en image, ouvre cette image et corrige ce qui heurte : texte coupé, chevauchement, contraste, alignement. Si aucun rendu n’est possible ici, dis-le-lui en une phrase. Termine par une réponse complète, car c’est la dernière qu’elle lira. Si ce fichier n’est pas un visuel, dis simplement que tu as fini.`,
-      ],
-    }
-  })
+  return `Tu as modifié ${noms} sans le regarder. Rends-le en image, ouvre cette image et corrige ce qui heurte : texte coupé, chevauchement, contraste, alignement. Si aucun rendu n’est possible ici, dis-le-lui en une phrase. Si ce fichier n’est pas un visuel, passe.`
 }

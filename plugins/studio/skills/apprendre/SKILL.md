@@ -18,6 +18,7 @@ Une correction donnée une fois ne doit pas avoir à être répétée.
 | Un goût, un outil, une habitude à elle | `~/Studio-Claude/profil.md` |
 | Une règle de travail pour toi | `~/Studio-Claude/lecons.md` |
 | Une chose propre à un client | `client.md`, dans le dossier de ce client. **Jamais dans la mémoire générale** |
+| Une façon de faire trouvée sur internet | `~/Studio-Claude/methodes.md` |
 | Une méthode complète | Propose `studio:creer-un-skill` |
 
 4. Dis-le en une ligne : « Noté : les titres jamais tout en capitales. »
@@ -30,6 +31,19 @@ Forme d’une leçon :
 
 Avant d’ajouter une ligne, relis le fichier. Si la leçon existe déjà, précise-la au lieu de la doubler. Si elle contredit une ancienne, remplace l’ancienne et signale-le.
 
+## Les méthodes trouvées
+
+`methodes.md` (crée-le s’il manque) garde une section par type de tâche, « Affiche de vitrine », « Post Instagram », sans nom de client :
+
+```markdown
+## Affiche de vitrine · vérifié le 29/12/2026
+- Trois à cinq points qui ont changé le résultat.
+- Ce qui n’a pas marché.
+- Source : lien de la page ouverte.
+```
+
+La tâche revient ? Pars de cette section, cherche seulement ce qui a changé depuis sa date, et corrige-la au lieu d’en ajouter une. La même méthode a servi trois fois : propose `studio:creer-un-skill`.
+
 ## Ce qui ne s’enregistre pas
 
 Mots de passe, coordonnées de clients, tarifs négociés, avis sur une personne, et toute information marquée confidentielle.
@@ -38,7 +52,7 @@ Mots de passe, coordonnées de clients, tarifs négociés, avis sur une personne
 
 Quand elle demande un bilan, ou quand `lecons.md` dépasse 40 lignes :
 
-1. Relis `profil.md` et `lecons.md`.
+1. Relis `profil.md`, `lecons.md` et `methodes.md`.
 2. Fusionne les doublons, retire ce qui n’a plus cours. Montre la nouvelle version **avant** de l’enregistrer.
 3. Trois leçons sur le même sujet forment une méthode : propose d’en faire un skill.
 4. Si un skill du studio s’est trompé, propose de préparer un signalement pour le dépôt, sans donnée de client.

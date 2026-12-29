@@ -44,6 +44,7 @@ Un « bof » suffit aussi. Claude dit ce qui cloche, puis refait.
 |---|---|
 | `profil.md` | vos métiers, vos outils, vos goûts |
 | `lecons.md` | vos corrections et vos préférences |
+| `methodes.md` | les bonnes façons de faire trouvées sur internet, avec leur date et leur lien |
 | `idees.md` | les pistes déjà montrées, pour ne pas les resservir |
 | `outils.md` | vos abonnements et leurs limites |
 | `veille.md` | les nouveautés déjà signalées |

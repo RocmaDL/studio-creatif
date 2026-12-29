@@ -46,7 +46,7 @@ Mets une étoile aux cinq choses que personne ne montre jamais. Note aussi ce qu
 
 ## 4. Douze idées
 
-Croise la matière avec les mécanismes de [references/idees.md](references/idees.md), six différents au moins. Une ligne par idée : « **On voit** … **On comprend** … ». Écris les douze sans juger. Les trois premières sont presque toujours du déjà-vu.
+Croise la matière avec les mécanismes de [references/idees.md](references/idees.md), six différents au moins. Une ligne par idée : « **On voit** … **On comprend** … ». Écris les douze sans juger. Les trois premières sont presque toujours du déjà-vu. Si un tirage au sort accompagne la demande, trois au moins partent de chacune de ses mains, et chaque direction montrée vient d’une main différente.
 
 Réponds ensuite par oui ou non, pour chacune :
 
@@ -57,7 +57,7 @@ Réponds ensuite par oui ou non, pour chacune :
 
 ## 5. Trois directions
 
-Garde trois idées **de natures différentes** : une portée par un objet ou une photo, une par les mots, une par une forme ou un procédé. Avant de composer, cherche des références **d’un autre domaine** et essaie les idées en images avec Gemini (skill `inspiration`, étapes 2 à 4) ; pour un petit format, deux ou trois références suffisent. Remplis cette fiche pour chacune, sans sauter de ligne :
+Garde trois idées **de natures différentes** : une portée par un objet ou une photo, une par les mots, une par une forme ou un procédé. L’une des trois est **celle que tu hésites à montrer** : juste, faisable, et que personne n’attend. Avant de composer, cherche des références **d’un autre domaine** et essaie les idées en images avec Gemini (skill `inspiration`, étapes 2 à 4) ; pour un petit format, deux ou trois références suffisent. Remplis cette fiche pour chacune, sans sauter de ligne :
 
 ```markdown
 ### A. [nom en deux ou trois mots]
