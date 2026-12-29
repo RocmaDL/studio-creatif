@@ -20,6 +20,7 @@ Résultat attendu : un texte qu’elle peut publier sans le retoucher, qui sonn
 - Une idée par phrase. Des verbes concrets, des noms propres, des détails vérifiables.
 - Le lecteur se voit dans le texte : dis ce que cela change pour lui.
 - Une seule demande à la fin, facile à faire.
+- **Ce que ni elle ni la fiche ne disent s’écrit entre crochets** : « à partir du [date] », « [prix] ». Une date de début, un jour, un prix ou une durée ne se devinent pas, même quand ils semblent aller de soi.
 
 | Support | Repère |
 |---|---|
@@ -44,4 +45,4 @@ Relis et supprime : « dans un monde en constante évolution », « plongez 
 
 ## 5. Rendre
 
-Le texte, prêt à copier. Puis, en deux lignes : le choix principal que tu as fait, et une autre version de la **première phrase**. Pas trois versions complètes si elle ne les demande pas.
+Le texte, prêt à copier. Puis trois lignes : la question qui remplit les crochets, s’il y en a ; le choix principal que tu as fait ; une autre version de la **première phrase**. Pas trois versions complètes si elle ne les demande pas.

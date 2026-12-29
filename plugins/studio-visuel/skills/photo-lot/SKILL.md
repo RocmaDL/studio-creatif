@@ -11,7 +11,7 @@ Résultat attendu : toutes les photos au même format dans un **nouveau** dossi
 
 Regarde le dossier (nombre, formats, dimensions), puis traite **trois photos d’essai** : la plus simple, la plus difficile (cheveux, verre, blanc sur blanc) et la plus petite. Montre-les avant de lancer le reste.
 
-Demande au passage la règle du site qui les recevra : dimensions, fond, poids, nommage.
+Pose **une** question : sur quel site iront-elles ? Sa règle (dimensions, fond, poids, nommage), tu la cherches toi-même. N’attends pas la réponse pour l’essai : 2000 × 2000 pixels, fond blanc, marge de 6 %.
 
 ## 2. Détourer : du plus simple au plus puissant
 
