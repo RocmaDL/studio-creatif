@@ -1,7 +1,7 @@
 {
   "name": "studio-visuel",
   "displayName": "Studio Visuel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Infographies, visuels pour les réseaux, contrôle avant impression, images créées par IA et lots de photos, avec des scripts qui ne touchent jamais aux originaux.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",

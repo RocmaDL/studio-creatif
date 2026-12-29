@@ -77,7 +77,7 @@ La [mémoire globale](memoire/README.md) contient les consignes à donner à Cla
 
 - Il ne remplace ni votre œil ni un conseil juridique. Il prépare, vous décidez.
 - Il n’envoie, ne publie et ne supprime rien sans votre accord.
-- Ses scripts ont été essayés sous Linux et avec le bash du Mac. Le pilotage d’Illustrator, de Photoshop et d’InDesign attend encore un essai sur un vrai poste : la liste exacte est dans [MAINTENIR.md](MAINTENIR.md).
+- Ses scripts sont essayés sur un Mac à chaque modification. Le pilotage d’Illustrator, de Photoshop et d’InDesign attend encore un essai avec ces logiciels : la liste exacte est dans [MAINTENIR.md](MAINTENIR.md).
 
 ## Licence et crédits
 

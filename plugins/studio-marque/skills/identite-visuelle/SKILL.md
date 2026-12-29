@@ -11,7 +11,7 @@ C’est elle la graphiste. Ton rôle : ouvrir des pistes, chercher, construire 
 
 ## 1. Partir d’une position, pas d’un goût
 
-Lis `plateforme-de-marque.md` ou `brief.md`. S’ils manquent, demande le public, la différence et trois traits de caractère avant de dessiner.
+Lis `plateforme-de-marque.md` ou `brief.md`. S’ils manquent, tire de la fiche du client le public, la différence et trois traits de caractère, avance avec eux, et écris-les en tête de ta réponse : « J’ai supposé… ». Sans fiche non plus, demande-les avant de dessiner.
 
 **Vérifie le nom d’abord**, même si le client y tient : étape 4 du skill `plateforme-de-marque`. Une marque proche déposée pour la même activité se dit avant de dessiner, pas à la livraison.
 
@@ -23,7 +23,7 @@ Méfie-toi des réflexes : la feuille pour le bio, l’épi pour le pain, la bu
 
 ## 3. Trois territoires
 
-Cherche-les avec les étapes 1 à 4 du skill `studio:direction-artistique` : situation, déjà-vu, matière, douze idées. La suite de ce skill est faite pour une affiche ou une page ; pour une identité, continue ici. Dans le tableau du déjà-vu, le noir et le blanc servent seulement à étudier le logo : ils ne prennent aucune case. Une couleur que la fiche du client cite, celle de sa devanture ou d’un outil, reste permise : elle se relève sur place.
+Cherche-les avec les étapes 1 à 4 du skill `studio:direction-artistique` : situation, déjà-vu, matière, douze idées. Ses étapes 5 à 8 règlent une affiche ou une page : laisse-les et continue ici. Dans le tableau du déjà-vu, n’écris ni noir ni blanc : ils servent seulement à étudier le logo. Une couleur que la fiche du client cite, celle de sa devanture ou d’un outil, reste permise : elle se relève sur place.
 
 Pour chaque territoire, une seule idée porte tout :
 
@@ -39,19 +39,20 @@ Pour chaque territoire, une seule idée porte tout :
 
 Montre **deux planches** :
 
-1. les trois logos en noir sur blanc, à la même taille, avec leur réduction à 64, 32 et 16 pixels : la couleur fait oublier la forme. Cache les dessins : les trois noms ne se ressemblent pas, chacun a sa famille de lettres ;
+1. les trois logos en noir sur blanc, à la même taille, avec leur réduction à 64, 32 et 16 pixels : la couleur fait oublier la forme. Pour juger la plus petite, réduis-la avec `sips -Z 16`, puis agrandis-la à 320 pixels sur la planche avec `image-rendering: pixelated`. Cache les dessins : les trois noms ne se ressemblent pas, chacun a sa famille de lettres ;
 2. les trois, en couleur, sur le support que les clients de la marque voient le plus.
 
-Fais-leur passer ces épreuves et écris les réponses dans `direction.md`. Une épreuve ratée se corrige avant de montrer, ou le territoire est remplacé.
+Fais-leur passer ces épreuves et écris « réussie » ou « ratée » dans `direction.md`, avec ce que tu as vu. « Faible » et « passable » comptent comme ratée. **On ne montre que des territoires qui ont tout réussi** : corrige, ou remplace. Après trois dessins ratés, une idée quitte le logo : garde-la pour une phrase, une photo ou un détail de support, et pars d’un autre fait de la fiche. S’il ne reste que deux territoires, montre-les et dis pourquoi le troisième est tombé.
 
 | Épreuve | Réussie si |
 |---|---|
+| Sans légende | confie chaque dessin seul, sans le nom ni le métier, à un agent qui n’a rien lu, avec cette question : « Que représente ce dessin ? Trois réponses, de la plus probable à la moins probable. » La première est ce que tu voulais dessiner, et aucune ne désigne un autre métier ou un bouton d’application. La petite marque y passe aussi |
 | Au téléphone | il se décrit en une phrase courte, et la personne au bout du fil pourrait le dessiner |
 | En retirant | nomme chaque partie du dessin et retire-la : l’idée tombe. Si elle tient, la partie ne revient pas. Trois parties au plus |
 | À 16 pixels | on le reconnaît, ou une petite marque tirée de lui prend le relais |
 | Une couleur, puis en négatif | rien ne disparaît |
 | Le nom du concurrent à la place | cela sonne faux |
-| Au milieu des logos du relevé | sur une page de travail, les logos des concurrents, capturés sur leurs sites agrandis à 300 %, et le tien, tous en gris et à la même hauteur : on le trouve du premier coup d’œil |
+| Au milieu des logos du relevé | sur une page de travail qui ne sort pas du dossier, une balise `<img>` par logo concurrent, lue à son adresse sur leur site, et le tien, tous en gris et à la même hauteur. Compte-les : un logo absent se remplace par une capture de leur site. On trouve le tien du premier coup d’œil |
 | Chaque partie | elle vient d’un fait de la marque |
 
 Recommande un territoire, dis son point faible, puis attends son choix.
@@ -65,7 +66,7 @@ Si le skill `logo-design` est installé, utilise-le pour les concepts, la constr
 - Il se reconnaît à 16 pixels, en une seule couleur, en négatif, en broderie.
 - Ouvre l’aperçu et regarde-le vraiment : jonctions, équilibre, lettres ambiguës, lecture à l’envers.
 - Livre un SVG aux calques nommés, qu’elle ouvre dans Illustrator. **Les lettres y sont des tracés**, sinon elles changent de police sur un autre ordinateur. Dans Illustrator : **Texte**, puis **Vectoriser** (⇧⌘O), et le Pathfinder pour souder ou évider. Sans Illustrator, fabrique `logo.pdf` avec `apercu.sh` (skill `studio:direction-artistique`), puis `pdftocairo -svg logo.pdf logo.svg`, et range les tracés dans des groupes nommés (`<g id="symbole">`), qu’Illustrator affiche sous ce nom ; `pdftocairo` vient avec `poppler`, skill `mac`.
-- Cherche les ressemblances : recherche d’image inversée, marques figuratives sur TMview. Préviens que ce n’est pas une garantie juridique.
+- Cherche les ressemblances : recherche d’image inversée, et [TMview](https://www.tmdn.org/tmview/), où l’appareil photo compare un dessin aux marques déposées. Elle y dépose l’image elle-même, car le logo n’est pas encore public. Préviens que ce n’est pas une garantie juridique.
 
 ## 5. Les couleurs
 

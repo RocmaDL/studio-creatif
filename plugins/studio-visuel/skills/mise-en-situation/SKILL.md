@@ -41,7 +41,7 @@ bash "${CLAUDE_SKILL_DIR}/scripts/poser.sh" --photo rue.jpg --coins "812,340 149
 bash "${CLAUDE_SKILL_DIR}/scripts/poser.sh" --photo rue.jpg --visuel affiche.png --coins "812,340 1490,402 1476,1310 798,1222"
 ```
 
-La perspective et les ombres de la photo s’appliquent au visuel. `--ombres 40` les adoucit. Le script ne sait pas passer **derrière** un objet : si une plante ou une main cache la surface, termine dans Photoshop.
+La perspective et les ombres de la photo s’appliquent au visuel. `--ombres 40` les adoucit. Le script ne sait pas passer **derrière** un objet : si une plante, une main ou un bout de ruban adhésif cache la surface, termine dans Photoshop.
 
 ## 4. Regarder
 

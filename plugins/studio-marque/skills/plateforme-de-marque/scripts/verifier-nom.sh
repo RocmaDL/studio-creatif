@@ -1,11 +1,23 @@
 #!/bin/bash
-# Premier tri d'une liste de noms : domaines .fr et .com, entreprises françaises du même nom.
+# Premier tri d'une liste de noms : domaines .fr et .com, entreprises françaises du même nom,
+# et un lien par classe vers les marques déposées qui ressemblent, à ouvrir dans le navigateur.
 # Sans compte ni clé. Seuls les noms à vérifier sont envoyés, à l'Afnic, à rdap.org et à l'État français.
 # Compatible avec le bash 3.2 fourni par macOS.
 #
-#   bash verifier-nom.sh "Levain & Co" "Mie de pain" "Fournée"
+#   bash verifier-nom.sh --classes 30,43 "Levain & Co" "Mie de pain" "Fournée"
 set -u
-[ $# -gt 0 ] || { echo 'Usage : bash verifier-nom.sh "Nom 1" "Nom 2" …' >&2; exit 2; }
+classes=""
+if [ "${1:-}" = "--classes" ]; then
+  [ $# -gt 1 ] && classes="$(printf '%s' "$2" | tr -d ' ')" && shift
+  shift
+  case ",$classes," in *[!0-9,]*|*,,*) classes="0" ;; esac
+  for classe in $(printf '%s' "$classes" | tr ',' ' '); do
+    if [ "${#classe}" -gt 2 ] || [ "$classe" -lt 1 ] || [ "$classe" -gt 45 ]; then
+      echo "Une classe est un nombre de 1 à 45, par exemple --classes 30,43." >&2; exit 2
+    fi
+  done
+fi
+[ $# -gt 0 ] || { echo 'Usage : bash verifier-nom.sh [--classes 30,43] "Nom 1" "Nom 2" …' >&2; exit 2; }
 
 sans_accent() {
   # Remplacements octet par octet : le résultat ne dépend pas de la langue du système.
@@ -23,6 +35,17 @@ domaine() {
   case "$code" in 404) echo "probablement libre" ;; 200) echo "pris" ;; *) echo "à vérifier (réponse $code)" ;; esac
 }
 
+pour_adresse() {
+  # Chaque octet qui n'est ni une lettre ni un chiffre devient %XX : espaces, accents, « & »…
+  printf '%s' "$1" | od -An -v -tx1 | tr -s ' ' '\n' | while read -r octet; do
+    case "$octet" in
+      "") ;;
+      3[0-9]|4[1-9a-f]|5[0-9a]|6[1-9a-f]|7[0-9a]) printf "\\x$octet" ;;
+      *) printf '%%%s' "$octet" ;;
+    esac
+  done
+}
+
 for nom in "$@"; do
   racine="$(sans_accent "$nom" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr -cd 'a-z0-9')"
   echo "== $nom"
@@ -37,6 +60,13 @@ for nom in "$@"; do
     echo "  entreprises en activité trouvées avec ces mots : $total"
     printf '%s' "$reponse" | grep -o '"nom_complet":"[^"]*"' | cut -d'"' -f4 | head -3 | sed 's/^/    · /'
   fi
+  # TMview ne retient qu'une classe par adresse. « criteria=F » : recherche approximative, les plus proches d'abord.
+  for classe in $(printf '%s' "$classes" | tr ',' ' '); do
+    echo "  marques proches, classe $classe : https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=F&offices=FR,EM,WO&basicSearch=$(pour_adresse "$nom")&niceClass=$classe&tmStatus=Filed,Registered"
+  done
 done
 echo
-echo "Reste à faire à la main : marques déposées (data.inpi.fr et tmdn.org/tmview), réseaux sociaux, sens dans d'autres langues."
+if [ -z "$classes" ]; then
+  echo "Marques déposées : trouve la classe de l'activité sur https://tmclass.tmdn.org/ec2/ (tape le métier), puis relance avec --classes."
+fi
+echo "Reste à faire dans le navigateur : les liens ci-dessus, data.inpi.fr, les réseaux sociaux, le sens dans d'autres langues."

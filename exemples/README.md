@@ -100,5 +100,5 @@ Une boulangerie inventée, qui a servi à mettre au point la méthode, avec les 
 
 - Tout est composé en code par Claude, puis ouvert, regardé et repris. Aucun modèle de mise en page.
 - La devanture et la croûte de pain sont des images créées avec Gemini, par le skill `image-ia`. Pour un vrai client, elles seraient photographiées.
-- Trois détails ont été repris après coup : la taille du bout de baguette, ramenée à 7 % exactement, et la taille du titre sur deux visuels où il touchait presque le bord.
+- Quatre détails ont été repris après coup : la taille du bout de baguette, ramenée à 7 % exactement, celle du titre sur deux visuels où il touchait presque le bord, et un accord fautif sur le troisième post de la librairie.
 - Ce sont des propositions, à finir par une graphiste.

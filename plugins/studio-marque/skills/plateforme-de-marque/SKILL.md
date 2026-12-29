@@ -39,13 +39,13 @@ Le client a déjà un nom ? Fais les points 3 et 4 avec ce nom, puis dis-lui ce
 
 1. Trente idées réparties en cinq familles : descriptif, évocateur, inventé, nom de personne ou de lieu, détourné.
 2. Élimine ce qui se prononce mal au téléphone, s’écrit de deux façons ou ressemble à un concurrent.
-3. Lance un premier tri sur les cinq meilleurs :
+3. Tape le métier sur [TMclass](https://tmclass.tmdn.org/ec2/) dans le navigateur : il donne le numéro de sa classe (accordage de piano : 37). Puis lance un premier tri sur les cinq meilleurs :
 
 ```bash
-bash "${CLAUDE_SKILL_DIR}/scripts/verifier-nom.sh" "Nom 1" "Nom 2" "Nom 3"
+bash "${CLAUDE_SKILL_DIR}/scripts/verifier-nom.sh" --classes N,N "Nom 1" "Nom 2" "Nom 3"
 ```
 
-4. Pour les deux ou trois finalistes, vérifie les marques déposées, à l’identique **et** ressemblantes, dans les bonnes classes : [data.inpi.fr](https://data.inpi.fr) (France), [TMview](https://www.tmdn.org/tmview/) (Europe et monde). Ouvre-les dans le navigateur : ils refusent la lecture automatique.
+4. Pour les deux ou trois finalistes, ouvre dans le navigateur les liens TMview que le script affiche, un par classe : la France, l’Europe et l’international, les noms les plus proches d’abord. Lis la première page et note ceux qui se ressemblent à l’œil **ou à l’oreille**, avec leur date, leurs classes et leur numéro. Cherche aussi le nom exact sur [data.inpi.fr](https://data.inpi.fr). Ces deux sites refusent la lecture automatique.
 5. Présente chaque finaliste en situation : au téléphone, sur une enseigne, dans une adresse mail.
 
 Dépôt à l’INPI : 190 € pour une classe, 40 € par classe en plus, protection de 10 ans renouvelable ([tarifs](https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/deposant-et-cout-dune-marque), relevés le 29/12/2026). La base gratuite ne montre que les marques identiques : dis clairement que tu fais un premier tri, pas une recherche juridique, et conseille la recherche d’antériorités de l’INPI ou un conseil en propriété industrielle avant le dépôt.
