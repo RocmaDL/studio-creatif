@@ -119,7 +119,7 @@ export const register: Register = (on, options) => {
   // La personne n’a pas à connaître l’art de la demande : Claude reçoit la méthode.
   on('prompt.compose', async ($, e, next) => {
     const { sections } = await next(e)
-    if (e.traits.includes('bare') || e.traits.includes('analysis')) return { sections }
+    if (options.methode === false || e.traits.includes('bare') || e.traits.includes('analysis')) return { sections }
 
     return { sections: [...sections, { id: ID_METHODE, text: METHODE, scope: 'session' }] }
   })

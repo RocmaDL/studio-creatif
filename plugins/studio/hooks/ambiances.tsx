@@ -38,8 +38,8 @@ export const GRIS = {
     dark: ['#121743', '#181e54', '#1f2664', '#262d6e', '#fff0f4', '#e6c9dc', '#bfb0d2'],
   },
   carnet: {
-    light: ['#f6dbe0', '#fbe9ec', '#fffafa', undefined, '#3d0f1c', '#6e1a32', '#7f3d4f'],
-    dark: ['#2a0b17', '#35101f', '#401627', '#46192b', '#ffecf0', '#f6c2cf', '#d898a9'],
+    light: ['#f9b4ca', '#fdd0de', '#fff2f6', undefined, '#3d0f1c', '#6a1630', '#6f2440'],
+    dark: ['#4d0f2c', '#5b1636', '#6b1f43', '#75274c', '#fff0f4', '#ffc9d8', '#f7b3c7'],
   },
 } as const
 
@@ -47,7 +47,7 @@ const ENCRES: Record<Decor, Encres> = {
   table: { accent: '#2136c4', bulle: '#d9f24f' },
   labo: { accent: '#ff5b3d', bulle: '#ff5b3d' },
   riso: { accent: '#2f3fd4', bulle: '#ff7a5c' },
-  carnet: { accent: '#7d1f3a', bulle: '#f2b5c4' },
+  carnet: { accent: '#7d1f3a', bulle: '#f27fa5' },
 }
 
 /**
@@ -58,17 +58,17 @@ const ENCRES: Record<Decor, Encres> = {
 const RETOUCHES: Partial<Record<Decor, Record<'light' | 'dark', Record<string, string>>>> = {
   carnet: {
     light: {
-      'bg-user-message': '#f2b5c4',
+      'bg-user-message': '#f27fa5',
       'text-user-message': '#3d0f1c',
       'role-accent-fill': '#7d1f3a',
       'role-accent-fill-hover': '#65152d',
       'role-accent-on': '#ffffff',
     },
     dark: {
-      'bg-user-message': '#eda3b6',
+      'bg-user-message': '#ff94b8',
       'text-user-message': '#330a16',
-      'role-accent-fill': '#f2b0c0',
-      'role-accent-fill-hover': '#f8c6d2',
+      'role-accent-fill': '#ffa6c4',
+      'role-accent-fill-hover': '#ffc2d7',
       'role-accent-on': '#3d0f1c',
     },
   },

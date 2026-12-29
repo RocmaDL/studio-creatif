@@ -84,6 +84,12 @@
       "title": "Regarder chaque visuel avant de rendre",
       "description": "Si Claude termine sans avoir ouvert le visuel qu’il vient de dessiner, il y retourne une fois.",
       "default": true
+    },
+    "methode": {
+      "type": "boolean",
+      "title": "Donner sa méthode à Claude",
+      "description": "Claude reçoit au début de chaque séance la façon de travailler du studio. Non : il garde ses habitudes, et l’apparence reste.",
+      "default": true
     }
   }
 }

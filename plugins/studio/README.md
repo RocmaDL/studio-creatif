@@ -94,6 +94,7 @@ Le style de réponse **Studio** parle comme un partenaire de création, sans jar
 | Garder les versions précédentes | oui, non | oui |
 | Dire en français ce que Claude est en train de faire | oui, non | oui |
 | Regarder chaque visuel avant de rendre | oui, non | oui |
+| Donner sa méthode à Claude | oui, non | oui |
 
 **Les versions gardées.** Avant une modification, et avant chaque demande pour les huit images les plus récentes du dossier, le studio copie le fichier dans `Studio-Claude/versions`. Il garde dix copies par fichier, trente jours, 500 Mo en tout. Un fichier de plus de 20 Mo n’est pas copié, et un document modifié seulement par une commande peut manquer. Ce n’est pas une sauvegarde : gardez Time Machine.
 
