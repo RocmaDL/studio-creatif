@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -14,8 +14,8 @@
     "ambiance": {
       "type": "string",
       "title": "Ambiance de l’application",
-      "description": "projet : les couleurs du client, lues dans sa charte ou son brief. table : gris neutres. labo : chambre noire. riso : deux encres. aucune : l’application d’origine. Le choix fait dans l’atelier l’emporte.",
-      "options": ["projet", "table", "labo", "riso", "aucune"],
+      "description": "projet : les couleurs du client, lues dans sa charte ou son brief. table : gris neutres. labo : chambre noire. riso : deux encres. carnet : rose et bordeaux, comme un beau carnet. aucune : l’application d’origine. Le choix fait dans l’atelier l’emporte.",
+      "options": ["projet", "table", "labo", "riso", "carnet", "aucune"],
       "default": "projet"
     },
     "atelier": {

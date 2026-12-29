@@ -1,5 +1,6 @@
 // Les décors, dessinés pour rester dans les marges : le milieu appartient aux mots.
 // Chaque pièce a une position de repos, pour qui a demandé moins d’animations.
+import { DECOR_CARNET } from './carnet'
 
 const svg = (dedans: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${dedans}</svg>`
@@ -62,4 +63,5 @@ export const SCENES: Readonly<Record<string, { source: string; alt: string }>> =
   table: { source: TABLE, alt: 'Une table lumineuse, avec des traits de coupe et une gamme de contrôle' },
   labo: { source: LABO, alt: 'Une chambre noire : des tirages sèchent sur un fil, sous une lampe rouge' },
   riso: { source: RISO, alt: 'Deux trames de points, corail et bleue, imprimées l’une sur l’autre' },
+  carnet: DECOR_CARNET,
 }

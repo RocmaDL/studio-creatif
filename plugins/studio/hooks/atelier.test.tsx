@@ -1,7 +1,7 @@
 import type { On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
-import { AMBIANCES, defautsDe, encreSur, encresDans, habitDe } from './ambiances'
+import { AMBIANCES, ATTENTES, GRIS, attenteDe, defautsDe, encreSur, encresDans, habitDe } from './ambiances'
 import { SUPPORTS, TONS, demandeDe, etapeSuivante } from './atelier'
 import { usageCreatif } from './demandes'
 import { suiteDans } from './reprise'
@@ -135,4 +135,89 @@ test('une fenêtre attachée après coup ouvre l’atelier, une seule fois', asy
   await $.session.attach({ surface: 'desktop', clientId: 'a' })
   await $.session.attach({ surface: 'desktop', clientId: 'b' })
   expect(vu.volets).toEqual(['studio-atelier'])
+})
+
+/** Le rapport de contraste entre deux couleurs à six chiffres. */
+function contraste(a: string, b: string): number {
+  const clarte = (hex: string) => {
+    const [r, v, bleu] = [1, 3, 5].map(rang => {
+      const une = parseInt(hex.slice(rang, rang + 2), 16) / 255
+      return une <= 0.04045 ? une / 12.92 : ((une + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r! + 0.7152 * v! + 0.0722 * bleu!
+  }
+  const [haut, bas] = [clarte(a), clarte(b)].sort((x, y) => y - x)
+  return (haut! + 0.05) / (bas! + 0.05)
+}
+
+/** L’écart entre deux teintes sur le cercle des couleurs, en degrés. */
+function ecartDeTeinte(a: string, b: string): number {
+  const teinte = (hex: string) => {
+    const [r, v, bleu] = [1, 3, 5].map(rang => parseInt(hex.slice(rang, rang + 2), 16))
+    return (Math.atan2(Math.sqrt(3) * (v! - bleu!), 2 * r! - v! - bleu!) * 180) / Math.PI
+  }
+  const ecart = Math.abs(teinte(a) - teinte(b)) % 360
+  return Math.min(ecart, 360 - ecart)
+}
+
+test('carnet : textes, bulles et boutons se lisent à 4,5 pour 1 au moins, de jour comme de nuit', () => {
+  const inputs = (habitDe('carnet').colors as unknown as { inputs: Record<'light' | 'dark', Record<string, string>> }).inputs
+  for (const mode of ['light', 'dark'] as const) {
+    const [s0, s1, s2, s3, ...encres] = GRIS.carnet[mode]
+    for (const fond of [s0, s1, s2, s3]) {
+      if (fond === undefined) continue
+      for (const encre of encres) expect(contraste(encre!, fond)).toBeGreaterThan(4.5)
+    }
+    const teinte = inputs[mode]!
+    expect(contraste(teinte['text-user-message']!, teinte['bg-user-message']!)).toBeGreaterThan(4.5)
+    expect(contraste(teinte['role-accent-on']!, teinte['role-accent-fill']!)).toBeGreaterThan(4.5)
+    expect(contraste(teinte['role-accent-on']!, teinte['role-accent-fill-hover']!)).toBeGreaterThan(4.5)
+  }
+  // Un bouton ordinaire n’est pas de la couleur d’une suppression.
+  for (const mode of ['light', 'dark'] as const) {
+    expect(ecartDeTeinte(inputs[mode]!['role-accent-fill']!, inputs[mode]!['role-danger-fill']!)).toBeGreaterThan(25)
+  }
+  // La nuit a sa propre bulle : ce n’est pas la même couleur baissée.
+  expect(inputs.dark!['bg-user-message']).not.toBe(inputs.light!['bg-user-message'])
+})
+
+const ATTENTE = { plugin: 'studio', component: 'Spinner', surface: 'desktop', props: { word: 'Working', message: null, suffix: '', mode: 'thinking' } } as const
+
+test('carnet : un clic pose le décor, la mascotte et les mots d’attente', async ($, on) => {
+  const vu = mac(on, {})
+  on('ui.render', { component: 'Spinner' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.word}</Text>
+  })
+  await $.session.start({ cwd: '/Users/moi/fournil', surface: 'desktop', isInteractive: true })
+
+  const ui = await $.ui.mount({ ...ATELIER, surface: 'desktop' })
+  expect(await ui.find({ type: 'Svg' })).toBeUndefined()
+  await ui.press({ key: 'ambiance-carnet' })
+  expect(await ui.find({ type: 'Svg' })).toBeDefined()
+  await ui.unmount()
+
+  const pose = vu.themes.at(-1)!
+  expect((pose.backdrop as { scene: string }).scene).toBe('carnet')
+  expect(Object.keys((pose.sound as { cues: object }).cues)).toContain('done')
+  expect(Object.keys((pose.sound as { cues: object }).cues)).toContain('ask')
+  expect((pose.style as { UserMessage: { color: string } }).UserMessage.color).toBe('text-user-message')
+
+  const ligne = await $.ui.mount(ATTENTE as never)
+  expect(await ligne.find({ type: 'Text', text: ATTENTES.reflexion[0] })).toBeDefined()
+  await ligne.unmount()
+  expect(attenteDe('table', 'reflexion', 0)).toBeUndefined()
+  expect(attenteDe('carnet', 'reponse', 3)).toBe(ATTENTES.reponse[1])
+})
+
+test('carnet : une application plus ancienne garde les couleurs et le décor', async ($, on) => {
+  const vu = mac(on, {}, true)
+  await $.session.start({ cwd: '/Users/moi/fournil', surface: 'desktop', isInteractive: true })
+  const ui = await $.ui.mount({ ...ATELIER, surface: 'desktop' })
+  await ui.press({ key: 'ambiance-carnet' })
+  await ui.unmount()
+  const pose = vu.themes.at(-1)!
+  expect((pose.backdrop as { scene: string }).scene).toBe('carnet')
+  expect('style' in pose).toBe(false)
+  expect('sound' in pose).toBe(false)
 })

@@ -12,6 +12,7 @@ export const AMBIANCES = [
   { id: 'table', nom: 'Table lumineuse' },
   { id: 'labo', nom: 'Chambre noire' },
   { id: 'riso', nom: 'Atelier riso' },
+  { id: 'carnet', nom: 'Carnet bordeaux' },
   { id: 'aucune', nom: 'Sans décor' },
 ] as const
 
@@ -23,7 +24,7 @@ const ambiance = atom({ plugin: 'studio', key: 'ambiance' } as const, 'projet', 
 
 const ROLES = { danger: '#c8322b', success: '#2f7d46', warning: '#a86a10', pro: '#6b4fa0' }
 
-const GRIS = {
+export const GRIS = {
   table: {
     light: ['#d9dbdd', '#e6e8e9', '#f5f6f7', undefined, '#15171a', '#3d4248', '#535a62'],
     dark: ['#1a1b1d', '#222426', '#2a2c2f', '#303236', '#f1f2f3', '#c9ccd0', '#a6abb1'],
@@ -36,13 +37,45 @@ const GRIS = {
     light: ['#f7cfdb', '#fbdfe7', '#fff1f4', undefined, '#17205c', '#333c7c', '#4b5283'],
     dark: ['#121743', '#181e54', '#1f2664', '#262d6e', '#fff0f4', '#e6c9dc', '#bfb0d2'],
   },
+  carnet: {
+    light: ['#f6dbe0', '#fbe9ec', '#fffafa', undefined, '#3d0f1c', '#6e1a32', '#7f3d4f'],
+    dark: ['#2a0b17', '#35101f', '#401627', '#46192b', '#ffecf0', '#f6c2cf', '#d898a9'],
+  },
 } as const
 
 const ENCRES: Record<Decor, Encres> = {
   table: { accent: '#2136c4', bulle: '#d9f24f' },
   labo: { accent: '#ff5b3d', bulle: '#ff5b3d' },
   riso: { accent: '#2f3fd4', bulle: '#ff7a5c' },
+  carnet: { accent: '#7d1f3a', bulle: '#f2b5c4' },
 }
+
+/**
+ * Le carnet choisit ses couleurs une à une, de jour puis de nuit : des bulles roses
+ * à l’encre bordeaux, et des boutons bordeaux le jour, roses la nuit. Le danger reste
+ * un vermillon, pour qu’un bouton ordinaire ne ressemble jamais à une suppression.
+ */
+const RETOUCHES: Partial<Record<Decor, Record<'light' | 'dark', Record<string, string>>>> = {
+  carnet: {
+    light: {
+      'bg-user-message': '#f2b5c4',
+      'text-user-message': '#3d0f1c',
+      'role-accent-fill': '#7d1f3a',
+      'role-accent-fill-hover': '#65152d',
+      'role-accent-on': '#ffffff',
+    },
+    dark: {
+      'bg-user-message': '#eda3b6',
+      'text-user-message': '#330a16',
+      'role-accent-fill': '#f2b0c0',
+      'role-accent-fill-hover': '#f8c6d2',
+      'role-accent-on': '#3d0f1c',
+    },
+  },
+}
+
+/** Le gris neutre glissé sous une image, pour que le rose n’en fausse pas les couleurs. */
+export const PASSE_PARTOUT = '#b8b8b8'
 
 const NOMS = ['surface-0', 'surface-1', 'surface-2', 'surface-3', 'text-primary', 'text-secondary', 'text-muted'] as const
 
@@ -85,7 +118,7 @@ export function defautsDe(decor: Decor, encres: Encres = ENCRES[decor]): string[
 
 function couleursDe(decor: Decor, encres: Encres) {
   const { light, dark } = GRIS[decor]
-  const roles = { ...ROLES, accent: encres.accent }
+  const roles = { ...ROLES, ...(decor === 'carnet' ? { danger: '#c4400f' } : {}), accent: encres.accent }
   const { theme, problems } = makeColors({
     label: `Studio ${decor}`,
     roles,
@@ -93,7 +126,9 @@ function couleursDe(decor: Decor, encres: Encres) {
     dark: mode(dark),
   })
   const bulle = { 'bg-user-message': encres.bulle, 'text-user-message': encreSur(encres.bulle) }
-  const inputs = Object.fromEntries(Object.entries(theme.inputs).map(([nom, valeurs]) => [nom, { ...valeurs, ...bulle }]))
+  const inputs = Object.fromEntries(
+    Object.entries(theme.inputs).map(([nom, valeurs]) => [nom, { ...valeurs, ...bulle, ...RETOUCHES[decor]?.[nom as 'light' | 'dark'] }]),
+  )
 
   return { theme: { ...theme, inputs } as typeof theme, problems }
 }
@@ -104,6 +139,71 @@ const STYLE: NonNullable<ThemeSetArgs['style']> = {
   UserMessage: { backgroundColor: 'bg-user-message', color: 'text-user-message', radius: [2, 18, 2, 18], fontWeight: 'semibold', paddingX: 18, paddingY: 12 },
   AssistantMessage: { backgroundColor: 'surface-2', color: 'text-primary', radius: 2, paddingX: 22, paddingY: 14 },
   ToolUse: { backgroundColor: 'surface-1', color: 'text-secondary', radius: 2, paddingX: 10, paddingY: 4 },
+}
+
+type Regle = Extract<NonNullable<ThemeSetArgs['style']>['UserMessage'], { radius?: unknown }>
+
+const BULLE: Regle = {
+  backgroundColor: 'bg-user-message',
+  color: 'text-user-message',
+  radius: [18, 18, 4, 18],
+  borderColor: '#7d1f3a59',
+  borderWidth: 1,
+  shadow: { y: 2, blur: 8, color: '#3d0f1c2b' },
+  fontWeight: 'semibold',
+  paddingX: 18,
+  paddingY: 12,
+}
+
+// La réponse est une page du carnet : coins doux et petit signet bordeaux en haut à
+// droite. Le milieu reste uni, on y lit.
+const STYLE_CARNET: NonNullable<ThemeSetArgs['style']> = {
+  Text: { fontSize: 16, lineHeight: 26 },
+  Heading: { fontWeight: 'bold', color: 'text-secondary' },
+  UserMessage: BULLE,
+  AssistantMessage: {
+    backgroundColor: 'surface-2',
+    color: 'text-primary',
+    radius: 12,
+    paddingTop: 16,
+    paddingBottom: 16,
+    paddingLeft: 22,
+    paddingRight: 34,
+    shadow: { y: 2, blur: 8, color: '#3d0f1c24' },
+    fill: {
+      vector: {
+        viewBox: 96,
+        slice: 40,
+        paths: [
+          { d: 'M12 0H84Q96 0 96 12V84Q96 96 84 96H12Q0 96 0 84V12Q0 0 12 0Z', color: 'surface-2' },
+          { d: 'M72 0H84V30L78 24L72 30Z', color: '#a3294a80' },
+        ],
+      },
+    },
+  },
+  ToolUse: { backgroundColor: 'surface-1', color: 'text-secondary', radius: 8, borderColor: '#a3294a4d', borderWidth: 1, paddingX: 12, paddingY: 5 },
+}
+
+// Discrets : un froissement de page à l’envoi, deux clochettes quand c’est prêt.
+const SONS_CARNET: NonNullable<ThemeSetArgs['sound']> = {
+  cues: {
+    send: { layers: [{ wave: 'pink', gain: 0.08, attack: 0.05, release: 0.12, filter: { type: 'bandpass', hz: 1200, to: 3200 } }] },
+    done: { reverb: 0.25, layers: [{ wave: 'bell', notes: ['E5', 'B5'], step: 0.12, gain: 0.16, release: 0.7 }] },
+    ask: { layers: [{ wave: 'sine', notes: ['A4', 'E5'], step: 0.14, gain: 0.18, release: 0.18 }] },
+    error: { layers: [{ wave: 'triangle', notes: ['E4', 'C4'], step: 0.18, gain: 0.15, release: 0.3 }] },
+  },
+}
+
+/** Ce que dit la ligne d’attente dans le carnet, à la place des mots ordinaires. */
+export const ATTENTES = {
+  reflexion: ['Je taille mon crayon', 'Je feuillette le carnet', 'Je compare deux roses', 'Je pèse mes mots'],
+  reponse: ['Je recopie au propre', 'Je soigne la mise en page'],
+} as const
+
+/** `undefined` hors du carnet : la phrase habituelle reste. Le rang fait tourner les mots. */
+export function attenteDe(decor: string, moment: keyof typeof ATTENTES, rang: number): string | undefined {
+  if (decor !== 'carnet') return undefined
+  return ATTENTES[moment][rang % ATTENTES[moment].length]
 }
 
 /** Rien ne sonne tant que la personne n’a pas touché le haut-parleur de la fenêtre. */
@@ -117,10 +217,10 @@ const SONS: NonNullable<ThemeSetArgs['sound']> = {
 export function habitDe(decor: Decor, encres: Encres = ENCRES[decor]): ThemeSetArgs {
   return {
     colors: couleursDe(decor, encres).theme,
-    backdrop: { scene: decor, glass: { blur: 14, opacity: 0.82 } },
+    backdrop: { scene: decor, glass: { blur: decor === 'carnet' ? 10 : 14, opacity: decor === 'carnet' ? 0.84 : 0.82 } },
     ...(decor === 'labo' ? { overrideColorScheme: 'dark' as const } : {}),
-    style: STYLE,
-    sound: SONS,
+    style: decor === 'carnet' ? STYLE_CARNET : STYLE,
+    sound: decor === 'carnet' ? SONS_CARNET : SONS,
   }
 }
 

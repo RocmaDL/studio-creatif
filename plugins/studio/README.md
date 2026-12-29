@@ -39,7 +39,8 @@ Personne n’a à apprendre l’art du prompt. À chaque séance, Claude reçoit
 - **L’atelier** s’ouvre à côté de la conversation : le nom du projet, ce qui est fait, la prochaine étape, vos dernières images. Vous cliquez sur un support et un ton, vous dites le sujet en une phrase, puis **Lancer trois directions**. Rien à rédiger.
 - **Pendant le travail**, il montre ce que Claude est en train de faire et les images dès qu’elles sortent. Elles apparaissent aussi dans la conversation, sous l’action.
 - **Sur chaque image** : Je la garde, Plus fou, Trois variantes.
-- **L’application change d’ambiance.** Couleurs du projet (celles de la charte, du brief ou de la fiche du client), Table lumineuse, Chambre noire, Atelier riso, ou Sans décor. Les gris de la table restent neutres, pour ne pas fausser vos couleurs. Deux sons discrets annoncent une question ou la fin du travail, si vous activez le haut-parleur de la fenêtre.
+- **L’application change d’ambiance.** Couleurs du projet (celles de la charte, du brief ou de la fiche du client), Table lumineuse, Chambre noire, Atelier riso, Carnet bordeaux, ou Sans décor. Les gris de la table restent neutres, pour ne pas fausser vos couleurs. Deux sons discrets annoncent une question ou la fin du travail, si vous activez le haut-parleur de la fenêtre.
+- **Carnet bordeaux** se choisit à la main : papier rose et toile bordeaux, des bulles en page de carnet, un tube de gouache qui s’endort en mode sombre, et ses propres mots d’attente. Les boutons sont bordeaux (roses la nuit), les suppressions vermillon. Sur un grand écran, une carte, une lampe et le tube se posent dans la marge ; sur un portable, la page reste nue. Sous les images, un gris neutre ; autour, le rose reste : pour juger une couleur à l’écran, préférez **Table lumineuse**.
 - **Le projet se souvient** : `suivi.md` garde ce qui est validé, refusé, en attente du client, et la suite. Claude le relit à la séance suivante.
 
 `/atelier` le rouvre à tout moment. Les boutons de l’atelier **envoient** la demande tout de suite ; Claude demande toujours votre accord avant une suppression ou un envoi.
@@ -81,7 +82,7 @@ Le style de réponse **Studio** parle comme un partenaire de création, sans jar
 
 | Réglage | Choix | Au départ |
 |---|---|---|
-| Ambiance de l’application | `projet`, `table`, `labo`, `riso`, `aucune` | `projet` |
+| Ambiance de l’application | `projet`, `table`, `labo`, `riso`, `carnet`, `aucune` | `projet` |
 | Ouvrir l’atelier au démarrage | oui, non | oui |
 | Montrer les images dans la conversation | oui, non | oui |
 | Recherche sur internet | `auto` (demandes de fond), `toujours` (chaque message), `jamais` | `auto` |

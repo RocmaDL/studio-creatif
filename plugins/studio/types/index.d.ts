@@ -32,7 +32,7 @@ declare module 'claude-code' {
       lieu: Shaped<'dossier' | 'vaste'>
       /** Nombre d’images apparues depuis le début de la séance. */
       nouveaux: Shaped<number>
-      /** Ambiance choisie : `projet`, `table`, `labo`, `riso` ou `aucune`. */
+      /** Ambiance choisie : `projet`, `table`, `labo`, `riso`, `carnet` ou `aucune`. */
       ambiance: Shaped<string>
       /** Le dossier ouvert : nom, étapes faites, prochaine étape notée dans suivi.md. */
       projet: Shaped<{ nom: string; etapes: string[]; suite: string }>

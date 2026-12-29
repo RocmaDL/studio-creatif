@@ -2,11 +2,15 @@
 import type { EngineInterface, Register } from 'claude-code'
 import { atom, read, update } from 'claude-code'
 
+import { attenteDe } from './ambiances'
 import { estVisuel, nomDe } from './fichiers'
 
 const LONGUEUR = 70
 
 const enCours = atom({ plugin: 'studio', key: 'enCours' } as const, '', { shape: 'en-cours-1' })
+
+const ambiance = atom({ plugin: 'studio', key: 'ambiance' } as const, 'projet', { shape: 'ambiance-1' })
+const pas = atom({ plugin: 'studio', key: 'pas' } as const, [], { shape: 'pas-1' })
 
 const texte = (valeur: unknown): string => (typeof valeur === 'string' ? valeur.replace(/\s+/g, ' ').trim() : '')
 
@@ -76,13 +80,14 @@ export const poserClair: Register = (on, options) => {
     const phrase = await read($, enCours)
     const { mode, message } = e.props
     if (message !== null) return next(e)
+    const [decor, rang] = [await read($, ambiance), (await read($, pas)).length]
     const word =
       (mode === 'tool-use' || mode === 'tool-input') && phrase !== ''
         ? phrase
         : mode === 'responding'
-          ? 'J’écris ma réponse'
+          ? (attenteDe(decor, 'reponse', rang) ?? 'J’écris ma réponse')
           : mode === 'thinking' || mode === 'requesting'
-            ? 'Je réfléchis'
+            ? (attenteDe(decor, 'reflexion', rang) ?? 'Je réfléchis')
             : e.props.word
 
     return next({ ...e, props: { ...e.props, word } })

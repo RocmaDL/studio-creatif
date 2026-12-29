@@ -4,7 +4,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import { AMBIANCES, choisirAmbiance } from './ambiances'
+import { AMBIANCES, PASSE_PARTOUT, attenteDe, choisirAmbiance } from './ambiances'
+import { MASCOTTE } from './carnet'
 import type { Fichier } from '../types'
 import { phrasePour } from './clair'
 import { lancer, proposer } from './message'
@@ -108,6 +109,7 @@ export const poserAtelier: Register = on => {
     const { Box, Button, Text, ...autres } = $.ui.resolve(e)
     const Input = 'Input' in autres ? autres.Input : undefined
     const Image = 'Image' in autres ? autres.Image : undefined
+    const Svg = 'Svg' in autres && (e.surface === 'desktop' || e.surface === 'mobile') ? autres.Svg : undefined
     const [images, ici, travaille] = [await read($, visuels), await read($, projet), await read($, auTravail)]
     const [etapesDites, fraiches] = [await read($, pas), await read($, nouveaux)]
     const { support, ton } = await read($, commande)
@@ -115,11 +117,20 @@ export const poserAtelier: Register = on => {
     const largeur = Math.max(20, Math.min(e.props.bodyColumns, 100))
     const vignetteDe = distributeur()
     const suite = etapeSuivante(ici.etapes, ici.suite)
+    const estCarnet = decor === 'carnet'
+    const attente = attenteDe(decor, 'reflexion', etapesDites.length) ?? 'Je réfléchis'
 
     const image = (un: Fichier, colonnes: number) => {
       const png = vignetteDe(un, VIGNETTE)
       return png !== undefined && Image !== undefined ? (
-        <Image source={{ png }} columns={colonnes} rows={Math.ceil(colonnes / 2)} alt={un.nom} />
+        estCarnet ? (
+          // Un passe-partout gris : le rose ne touche pas l’image.
+          <Box backgroundColor={PASSE_PARTOUT} padding="sm" justifyContent="center">
+            <Image source={{ png }} columns={colonnes - 2} rows={Math.ceil((colonnes - 2) / 2)} alt={un.nom} />
+          </Box>
+        ) : (
+          <Image source={{ png }} columns={colonnes} rows={Math.ceil(colonnes / 2)} alt={un.nom} />
+        )
       ) : (
         <Text dimColor wrap="truncate-middle">{un.nom}</Text>
       )
@@ -128,7 +139,7 @@ export const poserAtelier: Register = on => {
     if (e.props.placement === 'widget') {
       return (
         <Box flexDirection="column" gap="sm">
-          <Text weight="semibold">{travaille ? (etapesDites.at(-1) ?? 'Je réfléchis') : ici.nom || TITRE}</Text>
+          <Text weight="semibold">{travaille ? (etapesDites.at(-1) ?? attente) : ici.nom || TITRE}</Text>
           {images[0] !== undefined && image(images[0], largeur)}
         </Box>
       )
@@ -136,6 +147,7 @@ export const poserAtelier: Register = on => {
 
     const enTete = (
       <Box flexDirection="column" gap="sm">
+        {estCarnet && Svg !== undefined && <Svg source={MASCOTTE} alt="Un tube de gouache souriant" width={56} height={81} />}
         <Text size="title" weight="bold">{ici.nom || 'Bienvenue à l’atelier'}</Text>
         {ici.nom === '' ? (
           <Text dimColor>Ouvrez le dossier d’un projet pour y retrouver son brief, ses images et sa prochaine étape.</Text>
@@ -157,12 +169,12 @@ export const poserAtelier: Register = on => {
           {enTete}
           <Box flexDirection="column" gap="xs">
             <Text dimColor>En ce moment</Text>
-            <Text size="heading" weight="semibold">{etapesDites.at(-1) ?? 'Je réfléchis'}</Text>
+            <Text size="heading" weight="semibold">{etapesDites.at(-1) ?? attente}</Text>
             {etapesDites.slice(0, -1).reverse().map((phrase, rang) => <Text key={`pas-${rang}`} dimColor>{phrase}</Text>)}
           </Box>
           {fraiches > 0 && (
             <Box flexDirection="column" gap="sm">
-              <Text dimColor>Ce qui vient de sortir</Text>
+              <Text dimColor>{estCarnet ? 'Tout juste sorti de presse' : 'Ce qui vient de sortir'}</Text>
               {images.slice(0, Math.min(3, fraiches)).map(un => <Box key={`frais-${un.chemin}`}>{image(un, largeur)}</Box>)}
             </Box>
           )}

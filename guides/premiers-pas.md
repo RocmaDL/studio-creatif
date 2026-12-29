@@ -6,7 +6,7 @@ Dites la chose comme elle vient, même en désordre, même dictée. Claude la re
 
 Ouvrez le dossier d’un projet : l’atelier s’affiche à côté de la conversation. Cliquez sur **Une affiche**, puis sur **Drôle**, écrivez « la boulangerie ferme du 2 au 15 août », et **Lancer trois directions**. Quand les images arrivent, un clic suffit : **Je la garde**, **Plus fou** ou **Trois variantes**.
 
-En bas de l’atelier, **L’ambiance** change l’air de toute l’application.
+En bas de l’atelier, **L’ambiance** change l’air de toute l’application. **Carnet bordeaux** met du rose, du bordeaux et un petit tube de gouache ; il reste assez sage pour un écran partagé.
 
 ## À dire tel quel
 
