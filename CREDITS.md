@@ -15,6 +15,14 @@ Ils ne sont pas copiés dans ce dépôt. Chacun est figé sur une version que no
 
 `logo-design` contient des logos de marques existantes. Ils servent à étudier et restent la propriété de ces marques.
 
+## Guides officiels appliqués à la place de la personne
+
+Le texte de `plugins/studio/hooks/methode.ts`, la mémoire et les skills `brief`, `ameliorer-prompt` et `relecture` en reprennent les conseils, avec nos mots.
+
+- [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), Addy Osmani
+- [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/), Lydia Hallie
+- [Bonnes pratiques du prompt engineering](https://claude.com/fr/resources/articles/best-practices-for-prompt-engineering), Anthropic
+
 ## Méthodes qui ont nourri `direction-artistique`
 
 Aucun texte n’est repris : les idées ci-dessous ont été réécrites, mélangées et essayées sur nos propres exemples.

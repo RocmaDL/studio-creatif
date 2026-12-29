@@ -43,6 +43,8 @@ Puis une commande `claude plugin update NOM@studio-creatif` par plugin installé
 
 Si une nouveauté contredit un skill (« vérifié le… » dépassé, outil arrêté, prix changé), dis-le clairement, utilise l’information récente, et note l’écart dans `lecons.md`.
 
+Après la sortie d’un nouveau modèle de Claude, propose-lui de taper `/doctor prompt-audit` : la commande signale les consignes devenues inutiles dans sa mémoire et ses skills, et ne change rien sans accord.
+
 ## Programmer la veille
 
 Propose une tâche planifiée dans l’application (page **Scheduled** ou **Routines**), le lundi matin par exemple. Consigne à coller :

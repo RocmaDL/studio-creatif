@@ -19,6 +19,7 @@ Mis à jour : [jj/mm/aaaa]
 - J’évite : [ ]
 
 ## Façon de travailler
+- Se parler : [« vous » ou « tu »]
 - Autonomie de Claude : [propose et attends / décide et montre]
 - Niveau d’explication : [court / avec le pourquoi]
 - Imprimeurs et prestataires habituels : [ ]

@@ -25,12 +25,28 @@ Le noyau du Studio Créatif. Il change la façon dont Claude travaille avec une 
 
 Ils regardent avec un œil neuf : `critique-visuelle` pour une image ou une page, `correctrice` pour un texte français, `veilleur` pour une recherche longue.
 
-## Un mod
+## Une méthode, donnée à Claude
 
-- La commande `/studio` ouvre des idées de demandes, classées par métier.
-- Des boutons au-dessus du message : **Idées**, **Préciser ma demande**, **Relire**.
-- Un rappel de méthode, invisible, accompagne chaque demande de fond : chercher, reformuler, retenir.
-- Un filet : Claude demande un accord avant une suppression ou un envoi, et refuse d’écraser une image d’origine. Ce filet limite les accidents, il ne remplace pas une sauvegarde.
+Personne n’a à apprendre l’art du prompt. À chaque séance, Claude reçoit une méthode tirée de trois guides officiels, cités dans les [crédits](../../CREDITS.md) : dire ce qu’il a compris et à quoi l’on verra que c’est réussi, appliquer des corrections sans toucher au reste, refaire tout de suite après un « bof », signaler les documents qui se contredisent, avouer ce qui reste faible.
+
+## Des boutons et des volets
+
+| Ce que vous voyez | Ce que cela fait |
+|---|---|
+| **Idées**, ou `/studio` | Des exemples de demandes par métier. Un clic ouvre une petite fiche à remplir, et la demande s’écrit toute seule |
+| **Planche**, ou `/planche` | Les six images les plus récentes du dossier côte à côte. Un clic en agrandit une, avec des remarques à cocher : trop chargé, peu lisible, déjà vu… |
+| **Revenir en arrière**, ou `/versions` | Vos fichiers tels qu’ils étaient avant un changement. « Reprendre celle-ci » garde aussi la version remplacée |
+| **Préciser ma demande** | Claude reformule votre prochain message avant de commencer |
+| **Relire** | Claude contrôle son dernier résultat |
+| La ligne d’attente | « Je lis menu.md », « Je cherche sur internet » : ce qu’il fait, en français |
+| Le clic droit sur un passage | Explique-moi ça, Reformule ce passage, Retiens ça (application de bureau) |
+
+Un bouton écrit dans la zone de message et n’envoie rien : vous relisez, puis vous envoyez.
+
+Sans rien afficher, le studio veille aussi sur deux points :
+
+- Un visuel dessiné en code (SVG, page web) doit être regardé en image avant d’être rendu. Sinon, Claude y retourne une fois.
+- Claude demande un accord avant une suppression ou un envoi, et refuse d’écraser une image d’origine. Ce filet limite les accidents, il ne remplace pas une sauvegarde.
 
 ## Un ton
 
@@ -45,6 +61,11 @@ Le style de réponse **Studio** parle comme un partenaire de création, sans jar
 | Recherche sur internet | `auto` (demandes de fond), `toujours` (chaque message), `jamais` | `auto` |
 | Protéger mes fichiers et mes envois | oui, non | oui |
 | Boutons au-dessus du message | oui, non | oui |
+| Garder les versions précédentes | oui, non | oui |
+| Dire en français ce que Claude est en train de faire | oui, non | oui |
+| Regarder chaque visuel avant de rendre | oui, non | oui |
+
+**Les versions gardées.** Avant une modification, et avant chaque demande pour les huit images les plus récentes du dossier, le studio copie le fichier dans `Studio-Claude/versions`. Il garde dix copies par fichier, trente jours, 500 Mo en tout. Un fichier de plus de 20 Mo n’est pas copié, et un document modifié seulement par une commande peut manquer. Ce n’est pas une sauvegarde : gardez Time Machine.
 
 Tout ce que Claude apprend reste sur le Mac, dans le dossier `Studio-Claude`, en fichiers texte lisibles. Le plugin n’envoie rien ailleurs.
 

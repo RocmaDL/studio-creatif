@@ -36,11 +36,13 @@ Aucun prompt à apprendre. Dites la chose comme elle vient :
 
 ## Sa façon de travailler
 
-**Il commence par comprendre.** Une demande floue revient en deux phrases claires, avec trois pistes et une seule question.
+**Il commence par comprendre.** Une demande floue revient en deux phrases claires, avec ce qui dira que c’est réussi, trois pistes et une seule question. Les [conseils officiels](CREDITS.md) pour bien écrire à Claude sont déjà appliqués : vous n’avez pas à les connaître.
 
 **Il cherche.** Un chiffre, un format, un prix ou une règle se vérifie en ligne avant d’être écrit. Le lien et la date accompagnent la réponse.
 
 **Il écarte sa première idée.** Avant de dessiner, il note le visuel que tout le monde ferait, puis s’interdit chacune de ses cases : objet, fond, encres, police, phrase. Il part ensuite du client, de son lieu, de ses gestes, et montre trois directions en images.
+
+**Il montre, et il se rattrape.** Une planche aligne vos dernières images, avec des remarques à cocher. Un bouton **Revenir en arrière** rend un fichier tel qu’il était avant un changement.
 
 **Il retient.** Une correction faite une fois est rangée sur le Mac, dans des fichiers texte lisibles, et resservira au projet suivant.
 

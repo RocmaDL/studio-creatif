@@ -86,9 +86,10 @@ Le skill `mac` contient la liste des outils gratuits qui s’installent sans com
 
 Demande-lui un vrai travail en cours, même flou, et lance le skill `studio:brief`. C’est le moment où elle comprend l’intérêt du reste.
 
-Termine par trois phrases à retenir :
+Termine par quatre phrases à retenir :
 - « Dites-le comme ça vient, je reformule. »
-- « Tapez `/studio` pour voir des idées de demandes. »
+- « Le bouton **Idées** montre des exemples, **Planche** vos dernières images avec des remarques à cocher. »
+- « Un fichier abîmé ? **Revenir en arrière** le rend tel qu’il était. »
 - « Quand je me trompe, dites-le : je le note pour la prochaine fois. »
 
 Propose enfin deux choses, avec `studio:veille` : allumer la mise à jour automatique du studio, et programmer une veille hebdomadaire.

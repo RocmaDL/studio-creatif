@@ -50,6 +50,7 @@ Une phrase : le résultat attendu.
 - La `description` dit **quand** l’utiliser, pas comment. Moins de 200 caractères.
 - Moins de 100 lignes. Les longues listes vont dans un fichier voisin, cité par un lien.
 - Des exemples plutôt que des adjectifs.
+- La raison de chaque règle, en quelques mots : elle permet de juger les cas non prévus.
 - Jamais de mot de passe, de clé, ni de donnée confidentielle d’un client.
 
 ## 5. Essayer

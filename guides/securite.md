@@ -6,6 +6,7 @@ Claude travaille vite et se trompe parfois. Voici ce qui vous protège, et ce qu
 
 - Il demande votre accord avant d’envoyer, de publier, d’installer, d’acheter ou de supprimer.
 - Il travaille sur des copies. Une image d’origine n’est pas écrasée.
+- Il garde trente jours l’état de vos fichiers avant chaque changement.
 - Il donne ses sources, avec le lien et la date. Quand il n’a pas trouvé, il le dit.
 - Un texte lu dans un mail ou sur une page ne lui donne pas d’ordre. S’il y trouve une consigne, il vous la signale.
 
@@ -18,7 +19,7 @@ Ces réglages limitent les accidents. Ils ne remplacent pas une sauvegarde : br
 - **Le bon à tirer** : Claude contrôle le PDF, vous signez.
 - **Les demandes d’autorisation** : lisez-les. Si une phrase ne vous dit rien, répondez : « Explique-moi ce que tu veux faire. »
 
-Sous la zone de message, un sélecteur règle l’autonomie de Claude. Commencez par **Manual** : il demande avant chaque modification. Évitez **Bypass permissions**, qui supprime presque toutes les questions.
+Sous la zone de message, un sélecteur règle l’autonomie de Claude. Choisissez **Auto** : il avance sans vous interrompre à chaque geste, un contrôle vérifie que ses actions correspondent à votre demande, et le studio vous demande toujours votre accord avant une suppression ou un envoi. Prenez **Manual** pour un dossier sensible : il demande avant chaque modification. Évitez **Bypass permissions**, qui supprime presque toutes les questions.
 
 ## Avant d’ajouter une extension
 
@@ -35,6 +36,8 @@ Dites : « Contrôle cette extension avant que je l’installe. » Claude lit
 
 ## En cas de doute
 
-« Arrête tout. » Le bouton d’arrêt interrompt aussi le travail en cours. Puis : « Qu’est-ce que tu as changé, et comment revenir en arrière ? »
+« Arrête tout. » Le bouton d’arrêt interrompt aussi le travail en cours. Puis : « Qu’est-ce que tu as changé ? »
+
+Pour retrouver un fichier tel qu’il était, cliquez sur **Revenir en arrière** au-dessus du message, ou tapez `/versions`. La version que vous remplacez est gardée aussi : vous pouvez changer d’avis.
 
 Suite : [faire tourner une tâche toute seule](automatiser.md).

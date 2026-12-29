@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -27,7 +27,25 @@
     "bandeau": {
       "type": "boolean",
       "title": "Boutons au-dessus du message",
-      "description": "Affiche les boutons Idées, Préciser ma demande et Relire.",
+      "description": "Affiche les boutons Idées, Planche, Revenir en arrière, Préciser ma demande et Relire.",
+      "default": true
+    },
+    "versions": {
+      "type": "boolean",
+      "title": "Garder les versions précédentes",
+      "description": "Copie vos fichiers dans Studio-Claude/versions avant chaque changement, pour pouvoir revenir en arrière. Les copies restent 30 jours.",
+      "default": true
+    },
+    "clair": {
+      "type": "boolean",
+      "title": "Dire en français ce que Claude est en train de faire",
+      "description": "Remplace la ligne d’attente par une phrase simple, comme « Je lis menu.md ».",
+      "default": true
+    },
+    "regard": {
+      "type": "boolean",
+      "title": "Regarder chaque visuel avant de rendre",
+      "description": "Si Claude termine sans avoir ouvert le visuel qu’il vient de dessiner, il y retourne une fois.",
       "default": true
     }
   }

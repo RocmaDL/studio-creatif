@@ -32,6 +32,10 @@ Dites-le avec vos mots. Chacun renvoie Claude à un endroit précis de son trava
 | « Le zoning ne va pas. » | la composition, avec six nouvelles vignettes |
 | « Ça fait IA. » | la matière : le procédé, l’image, la couleur |
 
+Pour une image, il y a plus rapide. Cliquez sur **Planche** au-dessus du message : vos dernières images s’affichent côte à côte. Cliquez sur l’une d’elles, cochez « Trop chargé » ou « Peu lisible », et la remarque s’écrit pour vous. Vous n’avez plus qu’à l’envoyer.
+
+Un « bof » suffit aussi. Claude dit ce qui cloche, puis refait.
+
 ## Il retient ce que vous lui dites
 
 « Retiens que je ne centre jamais un titre. » La phrase est notée et resservira au prochain projet. Tout est rangé dans le dossier `Studio-Claude`, à votre nom, sur votre Mac :
@@ -54,6 +58,8 @@ Ce sont des fichiers texte. Ouvrez-les avec TextEdit, corrigez, effacez : ils s
 
 ## Des raccourcis
 
-Tapez `/studio` pour voir d’autres exemples, rangés par métier. Au-dessus de la zone de message, trois boutons font de même : **Idées**, **Préciser ma demande** et **Relire**.
+Au-dessus de la zone de message, cliquez sur **Idées** : choisissez un exemple, remplissez les cases, la demande s’écrit toute seule. **Préciser ma demande** fait reformuler votre prochain message, **Relire** fait contrôler le dernier résultat.
+
+Dans l’application, sélectionnez un passage que vous ne comprenez pas, faites un clic droit, puis **Explique-moi ça**.
 
 Suite : [brancher Adobe, Figma, Notion et Gmail](adobe-figma-notion-gmail.md).

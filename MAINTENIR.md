@@ -47,6 +47,10 @@ GitHub refait les mêmes contrôles à chaque envoi, sous Linux et sur un Mac. L
 
 Les fichiers livrés à deux endroits sont déclarés dans [outils/copies.json](outils/copies.json). Le contrôle échoue si l’un change sans l’autre.
 
+## Le mod du plugin `studio`
+
+`hooks/register.tsx` porte les accroches communes, car un évènement sans filtre n’en accepte qu’une par plugin. Chaque volet a son fichier. `hooks/methode.ts` contient le texte que Claude reçoit à chaque séance : à la sortie d’un nouveau modèle, relis-le, retire ce qu’il fait déjà seul, et lance `/doctor prompt-audit`.
+
 ## Surveiller les extensions des autres
 
 Chaque lundi, GitHub relève les étoiles, les licences, les dépôts disparus et les liens morts. L’exécution échoue quand il y a une décision à prendre, et GitHub t’écrit. Pour le faire à la main, avec `gh` connecté :
@@ -86,6 +90,7 @@ Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ic
 - `detourer.swift`, avec les vraies photos d’un client. Il tourne sur le Mac de GitHub (macOS 26.7.3, images d’exemple), mais personne n’a encore jugé la finesse des contours.
 - `lancer-adobe.sh`, avec Photoshop, Illustrator et InDesign ouverts.
 - Les listes d’outils (`Brewfile`), sur un Mac neuf.
-- Les boutons et le volet du plugin `studio`, dans l’application pour Mac.
+- Les boutons, les volets (planche, versions, fiche), la ligne d’attente et le clic droit du plugin `studio`, dans l’application pour Mac. Leurs essais simulent l’application.
+- La méthode de `hooks/methode.ts`, avec Claude lui-même. Ses phrases ont été comparées avec et sans, sur six demandes types, avec un autre modèle.
 
 Quand un point est vérifié, retire-le de cette liste et note la version de macOS ou d’Adobe.

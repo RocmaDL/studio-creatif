@@ -14,6 +14,12 @@ export type Genre = {
   estVisuelle: boolean
   /** Un visuel jugé banal, froid, mal composé, ou qui « fait IA ». */
   estRefus: boolean
+  /** Des corrections à appliquer telles quelles : « remplace 14 h par 15 h ». */
+  estRetouche: boolean
+  /** Une remarque sans détail sur un résultat : « bof », « il manque un truc ». */
+  estVague: boolean
+  /** Elle désigne ses propres documents comme source. */
+  aSesSources: boolean
   /** Une préférence ou une correction à retenir. */
   estPreference: boolean
 }
@@ -49,6 +55,34 @@ const VISUEL = new RegExp(
     "s?(?=[ ,.!?:;)]|$)",
 )
 
+/** « Fais le texte de la plaquette » se rédige, même si une plaquette se dessine. */
+const TEXTE_A_ECRIRE = new RegExp(
+  "^(re)?(fais|faire|écris|écrire|rédige|rédiger|prépare|préparer|propose|proposer|crée|créer|trouve|trouver|imagine|imaginer|cherche|chercher|compose|composer)(-moi|-nous)? " +
+    "((le|la|les|un|une|des|mon|ma|mes|son|sa|ses|ce|cette|ces|deux|trois|quatre|cinq|quelques|plusieurs|autres?|d'autres|nouveau|nouvelle|nouveaux|nouvelles|petite?|courte?) |l')*" +
+    '(texte|légende|accroche|titre|slogan|e-mail|mail|courriel|message|description|prompt|nom|contenu|script|discours|brief|devis|planning|calendrier|liste|résumé|compte rendu|plan)s?(?=[ ,.!?:;)]|$)',
+)
+
+const RETOUCHE = new RegExp(
+  "(^|[ ,.!?(])retours? (de|du|des) |" +
+    '^(corrige|corriger|remplace|remplacer|change|changer|modifie|modifier|décale|décaler|ajoute|ajouter|rajoute|rajouter|retire|retirer|mets|mettre)(-(moi|le|la|les))? |' +
+    "^(le client|la cliente|les clients|elle|il|ils|elles) (veut|veulent|voudrait|voudraient|demande|demandent|souhaite|souhaitent|préfère|préfèrent|aimerait|aimeraient) (le |la |les |l'|de |d'|que |plus |moins )",
+)
+
+const VAGUE = new RegExp(
+  '^(bof|mouais|mwais|moyen|hmm*|améliore(-le|-la|-les|-moi ça| ça)?)(?=[ ,.!?…]*$)|' +
+    '^(bof|mouais|mwais|moyen|hmm*)(?=[ ,.!?…])|' +
+    '(^|[ ,.!?(])(' +
+    'il (manque|faudrait) (un truc|quelque chose)|' +
+    "(pas mal|mieux|bien|presque ça),? mais|" +
+    'pas (très |trop |vraiment |du tout |super )*(convaincue?|fan|emballée?|terrible)|' +
+    "j'aime pas (trop|vraiment)|" +
+    '(fais|rends)(-le|-la|-les)? (ça )?(un peu )?(plus|moins) [a-zà-ÿ]+' +
+    ')(?=[ ,.!?:)]|$)',
+)
+
+const SES_SOURCES =
+  /(^|[ ,(])(avec|d'après|selon|à partir (de|du|des|d'))( |(?<='))?(ce qu'il y a|ce qui est|ce que j'ai|(mes|mon|ces|les|la|le|l')? ?(notes?|documents?|fichiers?|dossier|brief|mails?|infos?|informations|logo))(?=[ ,.!?:)]|$)/
+
 const ADJECTIF_DUR = 'banal|fade|plat|générique|lisse|cliché|déjà vu|bateau|convenu|froid|moche|mal composé|chargé'
 
 const REFUS = new RegExp(
@@ -65,7 +99,7 @@ const FLOU =
   /(^|[ '"«(])(truc|machin|quelque chose|sympa|joli|jolie|cool|stylé|classe|moderne|qui claque|qui attire|original|originale|une idée|des idées|aide-moi|aide moi|je sais pas|je ne sais pas|un peu|genre)(?=[ ,.!?:;'"»)]|$)/
 
 const PREFERENCE =
-  /(^|[ ,.!?(])(plus jamais|la prochaine fois|à l'avenir|retiens|souviens-toi|je préfère|j'aime pas|je n'aime pas|je déteste|arrête de|toujours (mettre|utiliser|faire|écrire)|ne (mets|fais|utilise|change|touche|propose|mélange|écris) (plus|jamais|pas)|c'est pas ce que|ce n'est pas ce que|pas comme ça)(?=[ ,.!?:)]|$)/
+  /(^|[ ,.!?(])(plus jamais|la prochaine fois|à l'avenir|retiens|souviens-toi|je préfère|j'aime pas(?! trop| vraiment)|je n'aime pas|je déteste|arrête de|toujours (mettre|utiliser|faire|écrire)|ne (mets|fais|utilise|change|touche|propose|mélange|écris) (plus|jamais|pas)|c'est pas ce que|ce n'est pas ce que|pas comme ça)(?=[ ,.!?:)]|$)/
 
 function normaliser(texte: string): string {
   return texte.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()
@@ -82,17 +116,34 @@ export function genreDe(texte: string): Genre {
   const mots = propre.replace(/[,.!?…:;]/g, ' ').split(' ').filter(Boolean)
   const estBanale = mots.length === 0 || (mots.length <= 6 && mots.every(mot => PETITS_MOTS.has(mot)))
   const estMecanique = !estBanale && GESTE.test(sansPolitesse(propre))
+  const demande = sansPolitesse(propre)
   const estRefus = !estBanale && !estMecanique && REFUS.test(propre)
-  const estVisuelle = !estBanale && !estMecanique && VISUEL.test(sansPolitesse(propre))
+  const estRetouche = !estBanale && !estMecanique && !estRefus && RETOUCHE.test(demande)
+  const estVisuelle = !estBanale && !estMecanique && !estRetouche && VISUEL.test(demande) && !TEXTE_A_ECRIRE.test(demande)
+  // Au-delà de quelques phrases, « pas mal, mais » appartient à une vraie demande.
+  const estVague =
+    !estBanale && !estMecanique && !estRefus && !estRetouche && !estVisuelle && mots.length <= 25 && VAGUE.test(propre)
   const estFloue =
     !estBanale &&
     !estMecanique &&
     !estRefus &&
+    !estRetouche &&
+    !estVague &&
     !propre.includes('studio:') &&
     CREATION.test(propre) &&
     ((FLOU.test(propre) && propre.length < 400) || mots.length <= 8)
 
-  return { estBanale, estMecanique, estFloue, estVisuelle, estRefus, estPreference: !estBanale && PREFERENCE.test(propre) }
+  return {
+    estBanale,
+    estMecanique,
+    estFloue,
+    estVisuelle,
+    estRefus,
+    estRetouche,
+    estVague,
+    aSesSources: SES_SOURCES.test(propre),
+    estPreference: !estBanale && PREFERENCE.test(propre),
+  }
 }
 
 const LIGNES = {
@@ -108,6 +159,11 @@ const LIGNES = {
     'Une préférence vient d’être exprimée : applique-la, puis range-la avec le skill studio:apprendre.',
 }
 
+/** Vrai quand la réponse gagnera à être cherchée ailleurs que chez elle. */
+function demandeDuFond(genre: Genre): boolean {
+  return !genre.estMecanique && !genre.estRetouche && !genre.estVague && !genre.aSesSources
+}
+
 /** Le rappel joint à un message, ou `undefined` quand il n’y a rien à ajouter. */
 export function rappelPour(texte: string, recherche: Recherche, doitPreciser = false): string | undefined {
   const genre = genreDe(texte)
@@ -120,7 +176,7 @@ export function rappelPour(texte: string, recherche: Recherche, doitPreciser = f
     lignes.push(LIGNES.refus)
   } else if (genre.estVisuelle) {
     lignes.push(LIGNES.direction)
-  } else if (recherche === 'toujours' || (recherche === 'auto' && !genre.estMecanique)) {
+  } else if (recherche === 'toujours' || (recherche === 'auto' && demandeDuFond(genre))) {
     lignes.push(LIGNES.recherche)
   }
   if (genre.estPreference) lignes.push(LIGNES.preference)

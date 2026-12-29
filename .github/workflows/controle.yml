@@ -85,3 +85,13 @@ jobs:
         run: |
           swift plugins/studio-visuel/skills/photo-lot/scripts/detourer.swift "$RUNNER_TEMP/detoure" exemples/images/*.jpg
           ls -l "$RUNNER_TEMP/detoure"
+      - name: Aperçus de la planche avec Quick Look (Mac)
+        if: runner.os == 'macOS'
+        timeout-minutes: 3
+        run: |
+          # La planche attend « nom.ext.png » : c’est ce nom que l’on vérifie.
+          mkdir -p "$RUNNER_TEMP/apercus"
+          image="$(ls exemples/images/*.jpg | head -1)"
+          qlmanage -t -s 360 -o "$RUNNER_TEMP/apercus" "$image"
+          ls -l "$RUNNER_TEMP/apercus"
+          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP/apercus/$(basename "$image").png"

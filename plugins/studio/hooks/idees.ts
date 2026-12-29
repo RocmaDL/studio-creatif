@@ -78,3 +78,21 @@ export const FAMILLES: Famille[] = [
 export function ideesEnTexte(): string {
   return FAMILLES.map(famille => `**${famille.nom}**\n${famille.idees.map(idee => `- ${idee.demande}`).join('\n')}`).join('\n\n')
 }
+
+/** Ce qu’il y a à remplir dans une demande : « [client] » donne « client ». */
+export function champsDe(demande: string): string[] {
+  return [...new Set([...demande.matchAll(/\[([^\]]+)\]/g)].map(trouve => trouve[1]!))]
+}
+
+export const REUSSI = 'reussi'
+export const GARDER = 'garder'
+
+/** La demande complète. Un champ vide garde ses crochets : on voit ce qui manque. */
+export function remplir(demande: string, valeurs: Readonly<Record<string, string>>): string {
+  const valeurDe = (nom: string): string => (valeurs[nom] ?? '').trim()
+  const lignes = [demande.replace(/\[([^\]]+)\]/g, (entier, nom: string) => valeurDe(nom) || entier)]
+  if (valeurDe(REUSSI)) lignes.push(`Réussi si : ${valeurDe(REUSSI)}`)
+  if (valeurDe(GARDER)) lignes.push(`À garder tel quel : ${valeurDe(GARDER)}`)
+
+  return lignes.join('\n')
+}

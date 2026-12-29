@@ -69,6 +69,8 @@ test('le volet montre les idées et les écrit dans le message', async ($, on) =
     const ui = await $.ui.mount({ ...VOLET, surface })
     expect(await ui.find({ type: 'Text', text: /Explorer un logo/ })).toBeDefined()
     await ui.press({ key: 'idee-Explorer un logo' })
+    await ui.press({ key: 'ecrire' })
+    await ui.press({ key: 'retour' })
     await ui.press({ key: 'famille-communication' })
     expect(await ui.find({ type: 'Text', text: /Préparer un calendrier/ })).toBeDefined()
     await ui.press({ key: 'famille-marque' })

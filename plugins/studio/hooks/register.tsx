@@ -1,12 +1,21 @@
-// Mod « studio » : des idées à portée de clic, un rappel de méthode joint aux
-// demandes, et un filet autour des suppressions, des originaux et des envois.
+// Mod « studio » : la méthode donnée à Claude, des idées à portée de clic, et un
+// filet autour des suppressions, des originaux et des envois. Les autres volets
+// ont chacun leur fichier.
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import { ecrasementDans, envoiDans, suppressionDans } from './commandes'
 import { rappelPour } from './demandes'
 import type { Recherche } from './demandes'
-import { FAMILLES, ideesEnTexte } from './idees'
+import { dire, poserClair } from './clair'
+import { poserClicDroit } from './clic-droit'
+import { FAMILLES, GARDER, REUSSI, champsDe, ideesEnTexte, remplir } from './idees'
+import type { Idee } from './idees'
+import { proposer } from './message'
+import { ID_METHODE, METHODE } from './methode'
+import { demarrerPlanche, ouvrirPlanche, poserPlanche } from './planche'
+import { noterRegard, oublierRegard, poserRegard } from './regard'
+import { demarrerVersions, garderRecents, ouvrirVersions, poserVersions, rappelDeReprise } from './versions'
 
 const VOLET = 'studio-idees'
 const TITRE = 'Que puis-je demander ?'
@@ -14,9 +23,14 @@ const JOURS_ENTRE_VEILLES = 14
 const JOUR = 86_400_000
 
 const familleActive = atom({ plugin: 'studio', key: 'famille' } as const, 'marque', { shape: 'famille-1' })
+const ideeOuverte = atom({ plugin: 'studio', key: 'ideeOuverte' } as const, '', { shape: 'idee-1' })
 const estMasque = atom({ plugin: 'studio', key: 'estMasque' } as const, false, { shape: 'masque-1' })
 const aPreciser = atom({ plugin: 'studio', key: 'aPreciser' } as const, false, { shape: 'preciser-1' })
 const aProfil = atom({ plugin: 'studio', key: 'aProfil' } as const, true, { shape: 'profil-1' })
+
+// Écrites par la planche et par les versions, lues ici pour le bandeau.
+const nouveaux = atom({ plugin: 'studio', key: 'nouveaux' } as const, 0, { shape: 'nouveaux-1' })
+const copies = atom({ plugin: 'studio', key: 'copies' } as const, [], { shape: 'copies-1' })
 
 /** Messages qui ne viennent pas de la personne : aucun rappel à y joindre. */
 const ORIGINES_AUTOMATIQUES = new Set([
@@ -37,13 +51,14 @@ async function lire($: EngineInterface, chemin: string): Promise<string | undefi
   }
 }
 
-/** Écrit une demande dans la zone de message, sans effacer ce qui y est déjà. */
-async function proposer($: EngineInterface, demande: string): Promise<void> {
-  const { text } = await $.prompt.read()
-  const { refusal } = await $.prompt.fill(
-    text.trim() === '' ? { text: demande } : { text: `\n${demande}`, mode: 'append' },
-  )
-  if (refusal === 'no_composer') $.ui.toast(`À copier dans votre message : ${demande}`, { timeoutMs: 12_000 })
+/** Réponses de la fiche ouverte. Elles ne quittent pas la séance. */
+let reponses: Record<string, string> = {}
+
+/** Sur un écran sans champ de saisie, l’idée part telle quelle, avec ses crochets. */
+async function choisirIdee($: EngineInterface, idee: Idee, aUneFiche: boolean): Promise<void> {
+  if (!aUneFiche) return proposer($, idee.demande)
+  reponses = {}
+  await update($, ideeOuverte, () => idee.titre)
 }
 
 /** Regarde si le profil existe et si la dernière veille est ancienne. */
@@ -69,12 +84,50 @@ export const register: Register = (on, options) => {
   const recherche = (options.recherche ?? 'auto') as Recherche
   const estGarde = options.garde !== false
   const aBandeau = options.bandeau !== false
+  const aVersions = options.versions !== false
+  const estClair = options.clair !== false
+
+  poserPlanche(on, options)
+  poserVersions(on, options)
+  poserClair(on, options)
+  poserRegard(on, options)
+  poserClicDroit(on, options)
+
+  // La personne n’a pas à connaître l’art de la demande : Claude reçoit la méthode.
+  on('prompt.compose', async ($, e, next) => {
+    const { sections } = await next(e)
+    if (e.traits.includes('bare') || e.traits.includes('analysis')) return { sections }
+
+    return { sections: [...sections, { id: ID_METHODE, text: METHODE, scope: 'session' }] }
+  })
 
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'studio', description: 'Des idées de demandes, classées par métier' })
     await accueillir($)
+    await demarrerPlanche($)
+    // Un journal illisible n’empêche pas la séance de commencer.
+    if (aVersions) await demarrerVersions($).catch(() => undefined)
 
     return next(e)
+  })
+
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      oublierRegard()
+      if (aVersions) await garderRecents($).catch(() => undefined)
+    }
+    return next(e)
+  })
+
+  // Un sous-agent travaille en parallèle : sa ligne remplacerait celle de Claude.
+  on('tool.call', async ($, e, next) => {
+    if (e.agentId !== undefined) return next(e)
+    const entree = e as unknown as Record<string, unknown>
+    const resultat = estClair ? await dire($, e.tool, entree, () => next(e)) : await next(e)
+    const estRatee = 'deny' in resultat || ('isError' in resultat && resultat.isError === true)
+    if (!estRatee) noterRegard(e.tool, entree)
+
+    return resultat
   })
 
   on('command.run', { command: 'studio' }, async $ => {
@@ -87,9 +140,9 @@ export const register: Register = (on, options) => {
     if (e.command || e.isMeta || ORIGINES_AUTOMATIQUES.has(e.origin.kind)) return next(e)
     const doitPreciser = await read($, aPreciser)
     if (doitPreciser) await update($, aPreciser, () => false)
-    const rappel = rappelPour(e.text, recherche, doitPreciser)
+    const rappels = [rappelPour(e.text, recherche, doitPreciser), rappelDeReprise()].filter(un => un !== undefined)
 
-    return next(rappel === undefined ? e : { ...e, context: [...(e.context ?? []), rappel] })
+    return next(rappels.length === 0 ? e : { ...e, context: [...(e.context ?? []), ...rappels] })
   })
 
   // Un contrôle qui échoue demande l’accord au lieu de tout bloquer.
@@ -120,13 +173,48 @@ export const register: Register = (on, options) => {
   }).catch(() => ({ decision: 'ask', reason: 'Le contrôle du studio n’a pas pu lire cette action. Relisez-la avant d’accepter.' }))
 
   on('ui.render', { component: 'Pane', requestId: VOLET }, async ($, e) => {
-    const { Box, Button, Text } = $.ui.resolve(e)
+    const { Box, Button, Text, ...autres } = $.ui.resolve(e)
+    const Input = 'Input' in autres ? autres.Input : undefined
     const active = await read($, familleActive)
+    const titre = await read($, ideeOuverte)
+    const idee = FAMILLES.flatMap(une => une.idees).find(une => une.titre === titre)
+
+    if (idee !== undefined && Input !== undefined) {
+      const ecrire = () => proposer($, remplir(idee.demande, reponses))
+      const champ = (cle: string, label: string, exemple: string) => (
+        <Input
+          key={`champ-${cle}`}
+          label={label}
+          placeholder={exemple}
+          value={reponses[cle] ?? ''}
+          submitLabel="écrire"
+          onInput={valeur => {
+            reponses[cle] = valeur
+          }}
+          onSubmit={valeur => {
+            reponses[cle] = valeur
+            void ecrire()
+          }}
+        />
+      )
+
+      return (
+        <Box flexDirection="column" gap="md">
+          <Button key="retour" label="Toutes les idées" plain dimColor onPress={() => update($, ideeOuverte, () => '')} />
+          <Text weight="semibold">{idee.titre}</Text>
+          <Text dimColor>{idee.demande}</Text>
+          {champsDe(idee.demande).map(nom => champ(nom, nom.charAt(0).toUpperCase() + nom.slice(1), ''))}
+          {champ(REUSSI, 'Ce sera réussi si… (facultatif)', 'la date se lit à trois mètres')}
+          {champ(GARDER, 'À garder tel quel (facultatif)', 'le logo et le slogan')}
+          <Button key="ecrire" label="Écrire la demande" variant="primary" onPress={ecrire} />
+        </Box>
+      )
+    }
     const famille = FAMILLES.find(une => une.id === active) ?? FAMILLES[0]!
 
     return (
       <Box flexDirection="column" gap="md">
-        <Text dimColor>Cliquez sur une idée, complétez les crochets, puis envoyez.</Text>
+        <Text dimColor>Cliquez sur une idée, complétez-la, puis envoyez.</Text>
         <Box flexWrap="wrap" gap="sm">
           {FAMILLES.map(une => (
             <Button
@@ -139,7 +227,7 @@ export const register: Register = (on, options) => {
         </Box>
         <Box flexDirection="column" gap="sm">
           {famille.idees.map(idee => (
-            <Button key={`idee-${idee.titre}`} label={idee.titre} plain onPress={() => proposer($, idee.demande)}>
+            <Button key={`idee-${idee.titre}`} label={idee.titre} plain onPress={() => choisirIdee($, idee, Input !== undefined)}>
               <Box flexDirection="column">
                 <Text weight="semibold">{idee.titre}</Text>
                 <Text dimColor>{idee.demande}</Text>
@@ -147,6 +235,7 @@ export const register: Register = (on, options) => {
             </Button>
           ))}
         </Box>
+        <Button key="planche" label="Voir les images du dossier" onPress={() => ouvrirPlanche($)} />
       </Box>
     )
   })
@@ -155,6 +244,7 @@ export const register: Register = (on, options) => {
     if (!aBandeau || e.props.hasSurvey || e.props.isWorking || (await read($, estMasque))) return next(e)
     const { Box, Button } = $.ui.resolve(e)
     const [doitPreciser, estConnue] = [await read($, aPreciser), await read($, aProfil)]
+    const [images, gardees] = [await read($, nouveaux), await read($, copies)]
 
     return (
       <Box flexWrap="wrap" gap="sm">
@@ -162,6 +252,10 @@ export const register: Register = (on, options) => {
           <Button key="commencer" label="Commencer" variant="primary" onPress={() => proposer($, '/studio:demarrer')} />
         )}
         <Button key="idees" label="Idées" onPress={() => $.ui.open({ id: VOLET, title: TITRE })} />
+        {images > 0 && <Button key="planche" label={`Planche · ${images}`} onPress={() => ouvrirPlanche($)} />}
+        {aVersions && gardees.length > 0 && (
+          <Button key="versions" label="Revenir en arrière" onPress={() => ouvrirVersions($)} />
+        )}
         <Button
           key="preciser"
           label={doitPreciser ? 'Je préciserai votre prochain message' : 'Préciser ma demande'}
