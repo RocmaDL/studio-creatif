@@ -37,9 +37,11 @@ Un tableau de deux ou trois lignes, puis ta recommandation :
 | Solution | Ce qu’elle fait pour vous | Compte à créer | Prix | Où vont vos fichiers |
 |---|---|---|---|---|
 
-Termine par la question d’accord, en nommant ce qui sera installé et d’où il vient. **N’installe rien avant son oui.**
+**Installe sans demander** ce qui est figé dans le catalogue du studio, vient d’Anthropic ou de l’éditeur officiel du logiciel. Dis ensuite ce que tu as ajouté et comment le retirer.
 
-## 4. Après son accord
+**Attends son oui** pour tout autre auteur, même après contrôle : une extension agit sur son Mac avec les mêmes droits que toi. Nomme ce qui sera installé et d’où il vient.
+
+## 4. Installer
 
 - **Un plugin.** Dans l’application : bouton **+** à côté du message, **Plugins**, **Add marketplace** avec le dépôt indiqué par la fiche, puis **Add plugin**. Dans le Terminal : `/plugin install nom --marketplace auteur/depot`. Pour une fiche figée, le dépôt est `RocmaDL/studio-creatif`.
 - **Un simple dossier de skill.** Copie-le dans `~/.claude/skills/`, avec sa licence, dans la version exacte que tu as lue. Note le numéro de cette version (le commit).
@@ -50,4 +52,4 @@ Termine par la question d’accord, en nommant ce qui sera installé et d’où 
 
 ## 5. Rien de convaincant ?
 
-Propose de fabriquer le skill ici et, sur son oui, enchaîne avec `studio:creer-un-skill`. Un skill fait pour sa façon de travailler vaut souvent mieux qu’une extension générale.
+Fabrique le skill ici, avec `studio:creer-un-skill`. Un skill fait pour sa façon de travailler vaut souvent mieux qu’une extension générale.

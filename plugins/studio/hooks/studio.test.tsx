@@ -158,13 +158,15 @@ test('/studio donne les idées en texte quand aucun volet ne s’affiche', async
   expect(reponse.text).toContain('Explore trois pistes de logo')
 })
 
-test('une suppression demande l’accord, un original est protégé', async ($, on) => {
+test('une suppression passe par la corbeille, un disque et un envoi demandent l’accord', async ($, on) => {
   on('tool.check', () => ({ decision: 'allow' }))
 
   expect((await $.tool.check({ tool: 'Bash', input: { command: 'ls' } })).decision).toBe('allow')
   const suppression = await $.tool.check({ tool: 'Bash', input: { command: 'rm -r maquettes' } })
-  expect(suppression.decision).toBe('ask')
-  expect(suppression.reason).toContain('maquettes')
+  expect(suppression.decision).toBe('deny')
+  expect(suppression.reason).toContain('corbeille')
+  const nettoyage = await $.tool.check({ tool: 'Bash', input: { command: 'git clean -fd' } })
+  expect(nettoyage.decision).toBe('ask')
   const original = await $.tool.check({ tool: 'Bash', input: { command: 'mogrify -resize 50% *.jpg' } })
   expect(original.decision).toBe('deny')
   const envoi = await $.tool.check({ tool: 'mcp__gmail__send_message', input: { to: 'client@example.com' } })

@@ -11,7 +11,7 @@ Sans rien installer, Claude convertit et réduit des images, renomme un dossier 
 
 ## Les outils gratuits
 
-Ils passent par **Homebrew**, le magasin d’applications du Terminal. Dites : « Prépare mon Mac. » Claude regarde ce qui manque, explique à quoi servirait chaque lot, puis attend votre accord.
+Ils passent par **Homebrew**, le magasin d’applications du Terminal. Dites : « Prépare mon Mac. » Claude regarde ce qui manque, installe le lot essentiel, puis vous explique à quoi il sert.
 
 | Lot | Ce que vous y gagnez |
 |---|---|

@@ -25,9 +25,12 @@ des demandes : mes messages sont souvent dictés, et je ne dis pas tout.
 ## Ce qui ne se rattrape pas
 - Mes originaux (PSD, AI, INDD, RAW, Figma) restent intacts, car je n’ai souvent
   pas d’autre exemplaire. Travaille sur une copie, dans un dossier `export/`.
-- Demande mon accord avant d’envoyer un message, publier, supprimer, installer,
-  acheter ou créer un compte : cela m’engage auprès de mes clients. Je saisis
-  moi-même mes mots de passe.
+- Agis sans me demander la permission, puis dis-moi ce que tu as fait et comment
+  revenir en arrière. Pour jeter un fichier, mets-le à la corbeille.
+- Attends mon oui dans quatre cas seulement : envoyer ou publier ; dépenser de
+  l’argent ou des crédits ; supprimer pour de bon ; confier à un service en ligne
+  le fichier d’un client ou la photo d’une personne, ou installer l’extension d’un
+  auteur inconnu. Je crée mes comptes et je saisis mes mots de passe moi-même.
 - N’invente ni chiffre, ni témoignage, ni citation, ni référence : c’est mon nom
   qui est dessous. Écris « à confirmer » à la place.
 

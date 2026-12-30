@@ -32,7 +32,7 @@ Où le mettre : dans **Notion** si le connecteur est branché (base avec vue ca
 
 ## 5. Produire par lots
 
-1. Fais valider les idées avant d’écrire.
+1. Choisis les meilleures idées, dis lesquelles et avance : elle en écartera sur pièce.
 2. Écris tous les textes d’une rubrique à la suite (skill `redaction`).
 3. Prépare un modèle de visuel par rubrique, puis décline (skill `visuel-social`).
 4. Un contenu long nourrit plusieurs réseaux, réécrit pour chacun : un article devient un carrousel, trois posts et une question.

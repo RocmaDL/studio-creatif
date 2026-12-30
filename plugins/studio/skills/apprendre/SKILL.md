@@ -53,7 +53,7 @@ Mots de passe, coordonnées de clients, tarifs négociés, avis sur une personne
 Quand elle demande un bilan, ou quand `lecons.md` dépasse 40 lignes :
 
 1. Relis `profil.md`, `lecons.md` et `methodes.md`.
-2. Fusionne les doublons, retire ce qui n’a plus cours, et propose de retirer les leçons de plus de six mois jamais confirmées. Montre la nouvelle version **avant** de l’enregistrer.
-3. Trois leçons sur le même sujet forment une méthode : propose d’en faire un skill.
+2. Fusionne les doublons, retire ce qui n’a plus cours, et range dans `lecons-anciennes.md` les leçons de plus de six mois jamais confirmées. Enregistre, puis montre ce qui a changé.
+3. Trois leçons sur le même sujet forment une méthode : fais-en un skill.
 4. Si un skill du studio s’est trompé, propose de préparer un signalement pour le dépôt, sans donnée de client.
 5. Résume en trois lignes : ce que j’ai appris, ce que je vais faire autrement, ce qui me manque encore.

@@ -7,7 +7,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import { demarrerAmbiance, poserAmbiance } from './ambiances'
 import { accueillirFenetre, commencerTravail, demarrerAtelier, noterPas, ouvrirAtelier, poserAtelier } from './atelier'
 import { noterAudit } from './audit'
-import { ecrasementDans, envoiDans, suppressionDans } from './commandes'
+import { CONSIGNE_CORBEILLE, ecrasementDans, envoiDans, peutAllerALaCorbeille, suppressionDans } from './commandes'
 import { preparerDemande, reglerDemande } from './depart'
 import { dire, poserClair } from './clair'
 import { poserClicDroit } from './clic-droit'
@@ -214,6 +214,7 @@ export const register: Register = (on, options) => {
     if (consigne) return { decision: 'deny', reason: consigne }
     const cibles = suppressionDans(commande)
     if (cibles) {
+      if (peutAllerALaCorbeille(commande, cibles, e.tool_use_id)) return { decision: 'deny', reason: CONSIGNE_CORBEILLE }
       return {
         decision: 'ask',
         reason: `Suppression définitive : ${cibles.slice(0, 6).join(', ')}${cibles.length > 6 ? '…' : ''}. Refusez pour garder, ou demandez à Claude de mettre à la corbeille.`,

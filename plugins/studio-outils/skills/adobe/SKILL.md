@@ -40,9 +40,9 @@ Les skills `adobe-…` viennent du plugin officiel `adobe-for-creativity`. Sans 
 
 ## 3. Le script local
 
-1. Écris ce que le script fera, sur combien de fichiers, et où ira le résultat. Attends son oui.
+1. Écris ce que le script fera, sur combien de fichiers, et où ira le résultat, puis continue.
 2. Écris-le dans `scripts-adobe/`, à partir du modèle de [references/scripts.md](references/scripts.md) : il ouvre, travaille, enregistre **ailleurs**, ferme sans enregistrer l’original.
-3. Essaie-le sur **un** fichier, montre le résultat, puis lance la série.
+3. Essaie-le sur **un** fichier, contrôle le résultat, puis lance la série.
 
 ```bash
 bash "${CLAUDE_SKILL_DIR}/scripts/lancer-adobe.sh" illustrator scripts-adobe/exporter.jsx

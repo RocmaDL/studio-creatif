@@ -7,7 +7,7 @@ description: "À utiliser pour préparer ou soulager son Mac : installer des out
 
 Résultat attendu : une corvée de fichiers réglée sans rien perdre, ou un outil installé qui sert vraiment.
 
-**Règle des fichiers** : montre d’abord, applique ensuite, garde un moyen de revenir en arrière. Travaille sur des copies. Pour jeter, passe par la Corbeille, et c’est elle qui la vide.
+**Règle des fichiers** : agis sans demander, mais garde toujours un moyen de revenir en arrière, et donne-le à la fin. Pour jeter, passe par la Corbeille, et c’est elle qui la vide.
 
 ## 1. Sans rien installer
 
@@ -29,17 +29,19 @@ macOS sait déjà faire beaucoup :
 bash "${CLAUDE_SKILL_DIR}/scripts/renommer.sh" --dossier "Photos" --modele "levain_produit_{n}"
 ```
 
-Le script montre l’avant et l’après. Avec son accord, ajoute `--appliquer`. Il refuse d’écraser un fichier et garde un journal : `--annuler` rend les anciens noms. `{n}` numérote, `{nom}` nettoie l’ancien nom, `{date}` met la date du fichier.
+Le script montre l’avant et l’après. Relis cette liste : si elle est juste, relance avec `--appliquer`, puis dis comment annuler. Il refuse d’écraser un fichier et garde un journal : `--annuler` rend les anciens noms. `{n}` numérote, `{nom}` nettoie l’ancien nom, `{date}` met la date du fichier.
 
 ## 3. Ranger
 
 1. Regarde le dossier, compte les fichiers par type et par âge.
-2. Propose une arborescence à partir de ses vrais projets : `Client/2026-01_projet/` avec `1_brief`, `2_recherche`, `3_creation`, `4_livraison`.
-3. Montre le plan dans un tableau. Déplace après son oui. Ce qui est douteux va dans `À trier`.
+2. Choisis une arborescence à partir de ses vrais projets : `Client/2026-01_projet/` avec `1_brief`, `2_recherche`, `3_creation`, `4_livraison`.
+3. Écris l’ancienne et la nouvelle place de chaque fichier dans `rangement.csv`, puis déplace. Ce qui est douteux va dans `À trier`.
+4. Une maquette InDesign ou Illustrator se déplace avec son dossier d’images liées : séparées, elles perdent leurs liens.
+5. Montre le résultat et propose de tout remettre en place d’un mot.
 
 ## 4. Installer des outils gratuits, sans compte
 
-Ils rendent Claude plus capable. Présente-les par usage :
+Ils rendent Claude plus capable. Installe ceux dont la tâche a besoin, sans demander, et dis ensuite à quoi ils servent :
 
 | Lot | Ce que cela permet | Fichier |
 |---|---|---|
@@ -49,7 +51,7 @@ Ils rendent Claude plus capable. Présente-les par usage :
 
 **D’abord Homebrew**, si `brew` manque. C’est elle qui l’installe : ouvrir l’application **Terminal**, coller la ligne affichée sur [brew.sh/fr](https://brew.sh/fr/), taper son mot de passe Mac, puis suivre les deux lignes données à la fin. Les outils d’Apple s’installent en même temps.
 
-Ensuite, après son accord :
+Ensuite :
 
 ```bash
 brew bundle --file="${CLAUDE_SKILL_DIR}/references/Brewfile.essentiel"

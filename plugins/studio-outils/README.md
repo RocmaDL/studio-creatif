@@ -2,7 +2,7 @@
 
 # Studio Outils
 
-Le mode d’emploi de ses outils, écrit pour Claude : que demander, quoi brancher, et ce qui attend toujours un accord.
+Le mode d’emploi de ses outils, écrit pour Claude : que demander, quoi brancher, et les rares cas qui attendent un accord.
 
 | Skill | Pour quoi faire |
 |---|---|

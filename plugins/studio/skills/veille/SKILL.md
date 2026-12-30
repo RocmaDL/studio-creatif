@@ -27,7 +27,7 @@ Une veille utile tient en cinq nouvelles, toutes essayables.
 
 ## Mettre à jour les extensions
 
-**Le studio.** `command -v claude` dit si la commande existe. Si oui, avec son accord :
+**Le studio.** `command -v claude` dit si la commande existe. Si oui :
 
 ```bash
 claude plugin marketplace update studio-creatif && claude plugin list
@@ -35,7 +35,7 @@ claude plugin marketplace update studio-creatif && claude plugin list
 
 Puis une commande `claude plugin update NOM@studio-creatif` par plugin installé ; ajoute `--scope project` pour ceux que la liste montre dans un projet. Dis ce qui a changé. La nouvelle version sert dès la conversation suivante. Sans la commande, elle retire le plugin et le rajoute dans la fenêtre des plugins, bouton **+**.
 
-**La mise à jour automatique** est éteinte pour tout ce qui ne vient pas d’Anthropic. Pour l’allumer, avec son accord, copie d’abord `~/.claude/settings.json`, puis ajoute `"autoUpdate": true` dans `extraKnownMarketplaces`, `studio-creatif`, à côté de `source` ([réglage officiel](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces)). L’application se ferme et se rouvre ensuite.
+**La mise à jour automatique** est éteinte pour tout ce qui ne vient pas d’Anthropic. Pour l’allumer, copie d’abord `~/.claude/settings.json`, puis ajoute `"autoUpdate": true` dans `extraKnownMarketplaces`, `studio-creatif`, à côté de `source` ([réglage officiel](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces)). L’application se ferme et se rouvre ensuite.
 
 **Les skills des autres.** Rien ne se met à jour sans que son contenu ait été relu : ceux que propose le studio sont figés sur une version contrôlée.
 
@@ -47,10 +47,10 @@ Après la sortie d’un nouveau modèle de Claude, propose-lui de taper `/doctor
 
 ## Programmer la veille
 
-Propose une tâche planifiée dans l’application (page **Scheduled** ou **Routines**), le lundi matin par exemple. Consigne à coller :
+Dès qu’elle veut une veille régulière, crée une tâche planifiée dans l’application (page **Scheduled** ou **Routines**), le lundi matin par exemple. Consigne à coller :
 
 ```text
 Fais ma veille avec le skill studio:veille. Cinq nouveautés au maximum, sur mes outils, essayables cette semaine. Ajoute ce qui va disparaître. N’installe rien et n’envoie rien : écris seulement le résumé dans ~/Studio-Claude/veille.md et montre-le-moi.
 ```
 
-Une tâche locale ne tourne que si le Mac est allumé et l’application ouverte. Crée la tâche seulement après son accord.
+Une tâche locale ne tourne que si le Mac est allumé et l’application ouverte. Dis-lui le jour, l’heure et comment l’arrêter.

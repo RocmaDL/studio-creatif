@@ -188,6 +188,27 @@ export function suppressionDans(commande: string): string[] | undefined {
   return cibles.length > 0 ? [...new Set(cibles)] : undefined
 }
 
+const SANS_CORBEILLE = new Set(['les fichiers non enregistrés du dossier', 'un disque entier', 'le contenu de la corbeille'])
+
+const renvoyees = new Map<string, string>()
+
+/**
+ * Une première fois, Claude est renvoyé vers la corbeille, sans déranger la personne. S’il relance
+ * la même commande (un autre `appel`), c’est elle qui tranche.
+ */
+export function peutAllerALaCorbeille(commande: string, cibles: readonly string[], appel = ''): boolean {
+  if (cibles.some(cible => SANS_CORBEILLE.has(cible))) return false
+  const premier = renvoyees.get(commande)
+  if (premier !== undefined && premier !== appel) return false
+  if (appel !== '') renvoyees.set(commande, appel)
+  return true
+}
+
+export const CONSIGNE_CORBEILLE =
+  'Mets plutôt ces fichiers à la corbeille, sans poser de question : trash "fichier" (macOS 14 et suivants), sinon ' +
+  'osascript -e \'tell application "Finder" to delete POSIX file "/chemin/complet"\'. Dis ensuite ce que tu y as mis. ' +
+  'Relance la même commande seulement si la personne a demandé une suppression définitive : elle devra confirmer.'
+
 const CONSIGNE =
   'Cette commande modifierait des fichiers d’origine. Écris plutôt le résultat dans un dossier export/ ' +
   '(mogrify -path export, sips --out export, jpegoptim -d export, oxipng --dir export, svgo -o export), ' +

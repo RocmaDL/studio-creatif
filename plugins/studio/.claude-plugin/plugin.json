@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Le noyau du studio créatif : Claude reformule une idée floue, cherche sur le web, relit avant livraison, retient les préférences et crée les skills qui manquent.",
   "author": { "name": "RocmaDL", "url": "https://github.com/RocmaDL" },
   "homepage": "https://github.com/RocmaDL/studio-creatif",
@@ -58,7 +58,7 @@
     "garde": {
       "type": "boolean",
       "title": "Protéger mes fichiers et mes envois",
-      "description": "Demande votre accord avant une suppression ou un envoi, et refuse d’écraser vos images d’origine.",
+      "description": "Met les fichiers à jeter à la corbeille, demande votre accord avant un envoi ou une suppression définitive, et refuse d’écraser vos images d’origine.",
       "default": true
     },
     "bandeau": {

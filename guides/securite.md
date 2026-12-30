@@ -4,7 +4,8 @@ Claude travaille vite et se trompe parfois. Voici ce qui vous protège, et ce qu
 
 ## Ce que le studio fait déjà
 
-- Il demande votre accord avant d’envoyer, de publier, d’installer, d’acheter ou de supprimer.
+- Il avance seul, puis vous dit ce qu’il a fait et comment revenir en arrière. Un fichier à jeter va à la corbeille.
+- Il attend votre accord dans quatre cas : envoyer ou publier ; dépenser de l’argent ou des crédits ; supprimer pour de bon ; confier à un service en ligne le fichier d’un client ou la photo d’une personne, ou installer l’extension d’un auteur inconnu.
 - Il travaille sur des copies. Une image d’origine n’est pas écrasée.
 - Il garde trente jours l’état de vos fichiers avant chaque changement.
 - Il donne ses sources, avec le lien et la date. Quand il n’a pas trouvé, il le dit.

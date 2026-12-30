@@ -109,7 +109,7 @@ def version_claude(catalogue):
     lignes = [
         "# Catalogue du studio", "",
         "<!-- Fichier fabriqué par outils/catalogue.py : modifier catalogue/catalogue.json. -->", "",
-        "- **figé** : consignes lues en entier, scripts contrôlés, bloqué sur cette version. Installable après son accord.",
+        "- **figé** : consignes lues en entier, scripts contrôlés, bloqué sur cette version. Installable sans demander.",
         "- **officiel** : publié par l’éditeur du logiciel ou présent dans l’annuaire d’Anthropic.",
         "- **repéré** : licence et activité vérifiées, contrôle automatique passé, **pas lu en entier**. "
         "Applique le contrôle du § 2 du skill avant de proposer l’installation.", "",

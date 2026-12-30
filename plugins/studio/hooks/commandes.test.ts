@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { ecrasementDans, envoiDans, segments, suppressionDans } from './commandes'
+import { ecrasementDans, envoiDans, peutAllerALaCorbeille, segments, suppressionDans } from './commandes'
 
 test('les commandes sont découpées sans se tromper sur les guillemets', () => {
   expect(segments('echo "a; rm b" && ls -l \'c d\'')).toEqual([['echo', 'a; rm b'], ['ls', '-l', 'c d']])
@@ -104,4 +104,12 @@ test('lire ou préparer un brouillon ne pose pas de question', () => {
   ]) {
     expect(envoiDans(outil, {})).toBeUndefined()
   }
+})
+
+test('une suppression va d’abord à la corbeille, et ne se demande que si Claude insiste', () => {
+  expect(peutAllerALaCorbeille('rm vieux.psd', ['vieux.psd'], 'appel-1')).toBe(true)
+  expect(peutAllerALaCorbeille('rm vieux.psd', ['vieux.psd'], 'appel-1')).toBe(true)
+  expect(peutAllerALaCorbeille('rm vieux.psd', ['vieux.psd'], 'appel-2')).toBe(false)
+  expect(peutAllerALaCorbeille('diskutil eraseDisk', ['un disque entier'], 'appel-3')).toBe(false)
+  expect(peutAllerALaCorbeille('vider', ['le contenu de la corbeille'], 'appel-4')).toBe(false)
 })

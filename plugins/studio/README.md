@@ -44,7 +44,7 @@ Personne n’a à apprendre l’art du prompt. À chaque séance, Claude reçoit
 - **Carnet bordeaux** se choisit à la main : papier rose et toile bordeaux, des bulles en page de carnet, un tube de gouache qui s’endort en mode sombre, et ses propres mots d’attente. Les boutons sont bordeaux (roses la nuit), les suppressions vermillon. Sur un grand écran, une carte, une lampe et le tube se posent dans la marge ; sur un portable, la page reste nue. Sous les images, un gris neutre ; autour, le rose reste : pour juger une couleur à l’écran, préférez **Table lumineuse**.
 - **Le projet se souvient** : `suivi.md` garde ce qui est validé, refusé, en attente du client, et la suite. Claude le relit à la séance suivante.
 
-`/atelier` le rouvre à tout moment. Les boutons de l’atelier **envoient** la demande tout de suite ; Claude demande toujours votre accord avant une suppression ou un envoi.
+`/atelier` le rouvre à tout moment. Les boutons de l’atelier **envoient** la demande tout de suite ; Claude demande votre accord avant un envoi ou une suppression définitive.
 
 ## Des boutons et des volets
 
@@ -71,7 +71,7 @@ Sans rien afficher, le studio agit aussi sur huit points :
 - **L’entêtement** : après deux échecs de suite avec le même outil, il est poussé à chercher la solution au lieu d’insister.
 - **L’audit** : avant de rendre, Claude relit ce qu’il a produit, mesure tailles, contrastes et marges, et corrige lui-même, sans toucher à l’idée ni à la composition. S’il vous énumère des défauts au lieu de les corriger, il y retourne.
 - Un visuel dessiné en code (SVG, page web) doit être regardé en image avant d’être rendu. Sinon, Claude y retourne une fois.
-- Claude demande un accord avant une suppression ou un envoi, et refuse d’écraser une image d’origine. Ce filet limite les accidents, il ne remplace pas une sauvegarde.
+- Claude met les fichiers à jeter à la corbeille, demande un accord avant un envoi ou une suppression définitive, et refuse d’écraser une image d’origine. Ce filet limite les accidents, il ne remplace pas une sauvegarde.
 
 ## Un ton
 

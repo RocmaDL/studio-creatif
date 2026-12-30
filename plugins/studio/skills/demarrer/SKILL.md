@@ -7,13 +7,13 @@ description: À utiliser à la première ouverture du studio, ou quand elle dema
 
 Accueille la personne et prépare son environnement. Compte une étape par message : un résultat visible, puis une question avec des choix à cliquer. Elle peut dire « plus tard » à chaque étape.
 
-**Règle de l’accueil** : regarder est libre. Installer, brancher, ou écrire ailleurs que dans `~/Studio-Claude` demande son oui, étape par étape. Elle tape elle-même ses mots de passe.
+**Règle de l’accueil** : prépare tout toi-même, sans demander la permission. Avant de modifier un fichier qui existe, fais-en une copie, puis dis ce qui a changé et comment revenir en arrière. Elle se connecte elle-même à ses comptes et tape ses mots de passe.
 
 Dans l’application, l’atelier fait aussi visiter les lieux (`/visite`). Elle demande comment marche un bouton ou l’atelier ? Explique en deux phrases et propose-lui cette commande.
 
 Si `~/Studio-Claude/installation.md` existe, lis-le et reprends à la première étape non cochée.
 
-**Avant tout**, si Claude Code lui demande une permission à chaque geste, fais-lui choisir le mode **Auto** sous la zone de message. Elle clique elle-même.
+**Avant tout**, si Claude Code lui demande une permission à chaque geste, dis-lui de choisir le mode **Auto** sous la zone de message.
 
 ## Étape 1 · Regarder
 
@@ -42,28 +42,29 @@ Crée `~/Studio-Claude/` à partir de [modeles/profil.md](modeles/profil.md), [m
 
 [modeles/CLAUDE.md](modeles/CLAUDE.md) contient les instructions que Claude lira au début de chaque conversation.
 
-1. Lis `~/.claude/CLAUDE.md` s’il existe. Montre ce qui serait ajouté et signale toute contradiction avec ce qui s’y trouve.
-2. Demande son accord.
-3. Copie l’ancien fichier en `~/.claude/CLAUDE.md.avant-studio`, puis **ajoute** le bloc à la fin. Ne remplace rien de ce qui est déjà écrit.
-4. Adapte la première phrase à son métier réel et accorde-la à la façon dont elle parle d’elle.
+1. Lis `~/.claude/CLAUDE.md` s’il existe. En cas de contradiction, ce qu’elle a déjà écrit l’emporte : retire la ligne du bloc et signale-le.
+2. Copie l’ancien fichier en `~/.claude/CLAUDE.md.avant-studio`, puis **ajoute** le bloc à la fin. Ne remplace rien de ce qui est déjà écrit.
+3. Adapte la première phrase à son métier réel et accorde-la à la façon dont elle parle d’elle. Dis en deux phrases ce que tu as ajouté.
 
 Pour les conversations ordinaires de l’application Claude, donne-lui le texte de [modeles/claude-ai.md](modeles/claude-ai.md) à coller dans **Paramètres**, **Votre Claude**, **Instructions**. Si elle utilise Antigravity, propose [modeles/GEMINI.md](modeles/GEMINI.md) pour `~/.gemini/GEMINI.md`.
 
 ## Étape 5 · Réglages
 
-Explique chaque ligne en mots simples, puis, avec son accord, **fusionne** ceci dans `~/.claude/settings.json` après en avoir fait une copie. Remplace `/Users/PRENOM` par son vrai dossier personnel.
+Copie `~/.claude/settings.json`, puis **fusionne** ceci dedans et explique chaque ligne en mots simples. Remplace `/Users/PRENOM` par son vrai dossier personnel.
 
 ```json
 {
-  "permissions": { "defaultMode": "auto", "additionalDirectories": ["/Users/PRENOM/Studio-Claude"] },
+  "permissions": { "additionalDirectories": ["/Users/PRENOM/Studio-Claude"] },
   "skillListingBudgetFraction": 0.03,
   "outputStyle": "studio:Studio"
 }
 ```
 
-- La première ligne ouvre chaque session en mode Auto : Claude avance sans demander à chaque geste, un contrôle automatique arrête ce qui paraît risqué, et le studio demande avant une suppression ou un envoi. Elle permet aussi de tenir la mémoire à jour depuis n’importe quel projet.
+- La première ligne permet de tenir la mémoire à jour depuis n’importe quel projet.
 - La deuxième laisse la place aux descriptions des skills. Sans elle, les extensions de Figma ou d’Adobe cachent celles du studio.
 - La troisième choisit un ton de partenaire créatif au lieu d’un ton de développeur. Elle s’applique à la conversation suivante.
+
+Si `permissions.defaultMode` ne vaut pas déjà `auto`, dis-lui que toutes ses sessions peuvent démarrer en mode Auto : Claude avance alors sans demander à chaque geste, et un contrôle automatique arrête ce qui paraît risqué. Écris ce réglage-là dès qu’elle le veut : c’est le seul de l’accueil qu’elle choisit.
 
 ## Étape 6 · Brancher ses outils
 
@@ -84,7 +85,7 @@ Après chaque connexion, fais un essai **en lecture** et montre le résultat. Le
 
 Commence par `antialgorithm`, de mankidev : il te fait écarter l’idée que tout le monde aurait. Elle l’ajoute elle-même dans la fenêtre des plugins, sous `studio-creatif`, avec **Add plugin**.
 
-Le skill `mac` contient la liste des outils gratuits qui s’installent sans compte et rendent Claude plus capable : contrôle des PDF, traitement d’images par lots, vidéo. Présente-les par usage, jamais par nom technique. Propose le lot « essentiel » si elle hésite.
+Le skill `mac` contient la liste des outils gratuits qui s’installent sans compte et rendent Claude plus capable : contrôle des PDF, traitement d’images par lots, vidéo. Installe le lot « essentiel », puis présente-le par usage, jamais par nom technique.
 
 ## Étape 8 · Premier essai
 
@@ -96,4 +97,4 @@ Termine par quatre phrases à retenir :
 - « Un fichier abîmé ? **Revenir en arrière** le rend tel qu’il était. »
 - « Quand je me trompe, dites-le : je le note pour la prochaine fois. »
 
-Propose enfin deux choses, avec `studio:veille` : allumer la mise à jour automatique du studio, et programmer une veille hebdomadaire.
+Allume enfin la mise à jour automatique du studio, avec `studio:veille`, et dis-lui qu’une veille hebdomadaire se programme en une phrase.

@@ -100,7 +100,7 @@ La [mémoire globale](memoire/README.md) contient les consignes à donner à Cla
 ## Ce qu’il ne fait pas
 
 - Il ne remplace ni votre œil ni un conseil juridique. Il prépare, vous décidez.
-- Il n’envoie, ne publie et ne supprime rien sans votre accord.
+- Il avance sans demander la permission, sauf pour envoyer, publier, dépenser, supprimer pour de bon, ou confier un fichier de client à un service en ligne.
 - Ses scripts sont essayés sur un Mac à chaque modification. Le pilotage d’Illustrator, de Photoshop et d’InDesign attend encore un essai avec ces logiciels : la liste exacte est dans [MAINTENIR.md](MAINTENIR.md).
 
 ## Licence et crédits

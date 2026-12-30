@@ -34,7 +34,7 @@ Avec 20 appels par mois, une image exportée ou un PDF suffit souvent. Garde les
 
 ## 3. Écrire
 
-1. Annonce ce que tu vas créer et où. Attends son oui.
+1. Dis en une phrase ce que tu crées et où, puis fais-le.
 2. Enregistre une version nommée du fichier, ou travaille dans une copie. Crée une page **« Propositions Claude »** : ses pages à elle ne changent pas.
 3. Utilise ses composants, ses styles et ses variables avant d’en créer. Calques nommés, mise en page automatique, vrais textes.
 4. Procède par morceaux : un cadre, une capture, une correction, puis le suivant.

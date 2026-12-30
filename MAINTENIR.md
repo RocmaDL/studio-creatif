@@ -103,6 +103,8 @@ Chaque relevé porte sa date. Un chiffre sans date ni lien n’a pas sa place ic
 
 **Autorisations, essayé le 30/12/2026.** Une petite tâche (dessiner, fabriquer un aperçu, supprimer un fichier d’export), une fois dans chaque mode, avec Claude lui-même : quatre demandes dans le mode de départ, aucune en mode Auto. `installer.sh` règle Auto et les mises à jour avant la première session : déclarer le studio dans `settings.json` ne l’installe pas, il faut `claude plugin install`. Le plugin n’approuve rien à la place de la personne, et ne change pas ce réglage sans qu’elle le demande : un `allow` à `tool.check` sauterait aussi le contrôle du mode Auto.
 
+**Quatre accords seulement, essayé le 30/12/2026.** Claude avance sans demander, sauf pour : envoyer ou publier ; dépenser ; supprimer pour de bon ; confier à un service en ligne un fichier de client ou la photo d’une personne, ou installer l’extension d’un auteur inconnu. Même demande de rangement, trois fois par version, avec un autre modèle : l’ancienne consigne attendait deux accords, la nouvelle un seul, l’envoi du mail. Avec Claude, en mode Auto, une fois : renommage et mise à la corbeille sans question. N’ajoute pas d’accord dans un skill sans le rattacher à l’un de ces quatre cas.
+
 **Garde-fou d’audace, essayé le 29/12/2026.** Une affiche peu lisible à corriger, trois fois avec chaque consigne, sur un autre modèle : avec l’ancienne, l’image était réduite trois fois sur trois ; avec la nouvelle, elle restait entière trois fois sur trois.
 
 Quand un point est vérifié, retire-le de cette liste et note la version de macOS ou d’Adobe.
