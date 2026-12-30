@@ -33,11 +33,24 @@ async function garder($: EngineInterface): Promise<void> {
 export async function demarrerVisite($: EngineInterface): Promise<void> {
   const gardee = (await $.store.get('visite').catch(() => undefined)) as { estOuverte?: unknown; faites?: unknown } | undefined
   const faites = Array.isArray(gardee?.faites) ? gardee.faites.filter((une): une is string => typeof une === 'string') : []
-  await update($, visite, () => ({ estOuverte: gardee?.estOuverte !== false, faites }))
+  const acquises = (await estEnAuto($)) && !faites.includes('autonomie') ? [...faites, 'autonomie'] : faites
+  await update($, visite, () => ({ estOuverte: gardee?.estOuverte !== false, faites: acquises }))
+}
+
+/** Le mode Auto est déjà le mode de départ, par exemple grâce à `installer.sh`. */
+async function estEnAuto($: EngineInterface): Promise<boolean> {
+  try {
+    const dossier = (await $.env.get('CLAUDE_CONFIG_DIR')) || `${await $.env.get('HOME')}/.claude`
+    const reglages = JSON.parse(await $.fs.read(`${dossier}/settings.json`)) as { permissions?: { defaultMode?: unknown } } | null
+    return reglages?.permissions?.defaultMode === 'auto'
+  } catch {
+    return false
+  }
 }
 
 export async function reprendreVisite($: EngineInterface): Promise<void> {
-  await update($, visite, () => ({ estOuverte: true, faites: [] }))
+  const faites = (await estEnAuto($)) ? ['autonomie'] : []
+  await update($, visite, () => ({ estOuverte: true, faites }))
   await garder($)
 }
 

@@ -10,7 +10,15 @@ La même demande, mot pour mot : « Fais-moi une infographie sur le gaspillage
 
 ## Installer
 
-Dans l’application Claude, onglet **Code** :
+**En une fois.** Ouvrez l’application **Terminal** du Mac, collez cette ligne et validez :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RocmaDL/studio-creatif/main/installer.sh | bash
+```
+
+[Ce petit programme](installer.sh) règle Claude en mode **Auto** : il travaille sans demander à chaque commande, et vous consulte encore avant ce qui paraît risqué. Il allume les mises à jour automatiques du studio, puis l’installe. Vos autres réglages sont gardés. À la fin, il dit s’il reste un geste.
+
+**Ou à la main**, dans l’application Claude, onglet **Code** :
 
 1. à côté de la zone de message, **+**, puis **Plugins**, puis **Add marketplace** ;
 2. collez `RocmaDL/studio-creatif` ;
@@ -28,7 +36,7 @@ Il faut une formule Claude payante. Le [guide d’installation](guides/installer
 L’**atelier** s’ouvre à côté de la conversation et vous fait la visite, une étape à la fois :
 
 1. choisir votre ambiance, du gris neutre au carnet rose et bordeaux ;
-2. passer Claude en mode **Auto**, pour qu’il travaille sans demander à chaque geste ;
+2. passer Claude en mode **Auto**, si l’installation ne l’a pas déjà fait ;
 3. vous présenter, pour que Claude retienne votre métier et vos goûts ;
 4. ouvrir le dossier d’un projet ;
 5. lancer une première création en trois clics ;

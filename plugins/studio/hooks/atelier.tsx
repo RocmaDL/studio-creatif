@@ -30,7 +30,7 @@ const aProfil = atom({ plugin: 'studio', key: 'aProfil' } as const, true, { shap
 const visite = atom({ plugin: 'studio', key: 'visite' } as const, { estOuverte: false, faites: [] }, { shape: 'visite-1' })
 
 const DEMANDE_AUTO =
-  'Fais du mode Auto le mode de départ de toutes mes sessions : dans ~/.claude/settings.json, « permissions.defaultMode » vaut « auto ». Garde une copie du fichier et tout ce qu’il contient déjà.'
+  'Fais du mode Auto le mode de départ de toutes mes sessions : dans ~/.claude/settings.json, « permissions.defaultMode » vaut « auto ». Allume aussi la mise à jour automatique du studio : « autoUpdate » vaut true dans extraKnownMarketplaces, à l’entrée « studio-creatif », avec sa source. Garde une copie du fichier et tout ce qu’il contient déjà.'
 
 export const SUPPORTS = ['Une affiche', 'Un logo', 'Un post', 'Une plaquette', 'Une page web', 'Un packaging']
 export const TONS = ['Surprenant', 'Drôle', 'Élégant', 'Brut', 'Tendre', 'Sobre']

@@ -2,7 +2,22 @@
 
 Il vous faut un Mac sous macOS 13 ou plus récent, et une formule Claude payante. La formule gratuite n’ouvre pas l’onglet Code, où vit le studio.
 
-## Dans l’application
+## En une fois
+
+1. Téléchargez [l’application Claude](https://claude.com/download), ouvrez-la et connectez-vous.
+2. Ouvrez l’application **Terminal** du Mac, collez cette ligne et validez :
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/RocmaDL/studio-creatif/main/installer.sh | bash
+   ```
+
+3. Fermez l’application Claude, rouvrez-la, puis ouvrez une nouvelle session dans l’onglet **Code**.
+
+[Ce programme](../installer.sh) fait trois choses : il règle toutes vos sessions en mode **Auto**, il allume les mises à jour automatiques du studio, et il l’installe si la commande `claude` est sur votre Mac. Sinon, il vous indique le geste qui reste. Vos autres réglages sont gardés, et une copie est faite à côté, dans le dossier `.claude`.
+
+En mode Auto, Claude travaille sans demander à chaque commande. Un contrôle automatique arrête ce qui paraît risqué, et le studio vous demande avant une suppression, un envoi ou un achat.
+
+## À la main, dans l’application
 
 1. Téléchargez [l’application Claude](https://claude.com/download), ouvrez-la et connectez-vous.
 2. En haut de la barre latérale, cliquez sur l’onglet **Code**.
@@ -49,7 +64,7 @@ Dans la même liste se trouve **antialgorithm**, de mankidev. Il apprend à Clau
 ## Vérifier, mettre à jour, retirer
 
 - **Vérifier.** Tapez `/atelier` : l’atelier s’ouvre. Tapez `/studio` : des idées de demandes s’affichent. Rien ne vient ? Fermez l’application, rouvrez-la, commencez une nouvelle conversation.
-- **Mettre à jour.** Écrivez « Mets à jour le studio » : Claude s’en charge et vous dit ce qui a changé. La nouvelle version sert dans la conversation suivante. Pour ne plus y penser, demandez « Allume la mise à jour automatique du studio ».
+- **Mettre à jour.** Écrivez « Mets à jour le studio » : Claude s’en charge et vous dit ce qui a changé. La nouvelle version sert dans la conversation suivante. Avec l’installation en une fois, c’est déjà automatique. Sinon, demandez « Allume la mise à jour automatique du studio ».
 - **Alléger.** Retirez `studio-complet` et gardez les plugins qui vous servent. `studio` est le socle de plusieurs autres : gardez-le.
 - **Retirer.** Même fenêtre. Vos notes restent dans le dossier `Studio-Claude`, à votre nom, en fichiers que vous pouvez lire et supprimer.
 
