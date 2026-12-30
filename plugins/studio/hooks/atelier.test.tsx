@@ -225,8 +225,8 @@ test('carnet : une application plus ancienne garde les couleurs et le décor', a
 
 test('la visite saute ce qui est déjà en place et finit', () => {
   expect(etapeDeVisite([], false, false)?.id).toBe('ambiance')
-  expect(etapeDeVisite(['ambiance'], true, false)?.id).toBe('projet')
-  expect(etapeDeVisite(['ambiance'], true, true)?.id).toBe('creer')
+  expect(etapeDeVisite(['ambiance', 'autonomie'], true, false)?.id).toBe('projet')
+  expect(etapeDeVisite(['ambiance', 'autonomie'], true, true)?.id).toBe('creer')
   expect(etapeDeVisite(ETAPES.map(une => une.id), false, false)).toBeUndefined()
 })
 
@@ -239,9 +239,12 @@ test('la visite s’ouvre la première fois, avance d’un clic, et une visite f
   await ui.press({ key: 'ambiance-carnet' })
   expect(await ui.find({ type: 'Text', text: ETAPES[0]!.titre })).toBeDefined()
   await ui.press({ key: 'visite-suite' })
+  await ui.press({ key: 'visite-autonomie' })
+  expect(vu.envois[0]).toContain('defaultMode')
+  await ui.press({ key: 'visite-suite' })
   await ui.press({ key: 'visite-profil' })
   expect(vu.envois.some(un => un.startsWith('Démarre avec le studio'))).toBe(true)
-  expect(await ui.find({ type: 'Text', text: ETAPES[3]!.titre })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: ETAPES[4]!.titre })).toBeDefined()
   await ui.press({ key: 'visite-fermer' })
   expect(await ui.find({ key: 'visite-suite' })).toBeUndefined()
   await $.session.start(debut)

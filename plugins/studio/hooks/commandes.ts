@@ -154,12 +154,15 @@ const estTemporaire = (chemin: string) =>
 const estUneCopie = (chemin: string) =>
   estTemporaire(chemin) || (!chemin.includes('..') && /(^|\/)(exports?|copies?|sorties?)(\/|$)/i.test(chemin))
 
+/** Le dossier d’exports entier, ou tout ce qu’il contient : là, on demande. */
+const estDossierDeCopies = (chemin: string) => !estTemporaire(chemin) && /(^|\/)((exports?|copies?|sorties?)\/?|\*|\.)$/i.test(chemin)
+
 const sansOptions = (args: string[]) => {
   const fin = args.indexOf('--')
   return fin === -1 ? args.filter(arg => !arg.startsWith('-')) : [...args.slice(0, fin).filter(arg => !arg.startsWith('-')), ...args.slice(fin + 1)]
 }
 
-/** Ce que la commande effacerait pour de bon, ou `undefined`. Les dossiers temporaires ne comptent pas. */
+/** Ce que la commande effacerait pour de bon, ou `undefined`. Les dossiers temporaires et les fichiers d’export, que Claude refait, ne comptent pas. */
 export function suppressionDans(commande: string): string[] | undefined {
   const cibles: string[] = []
   for (const { nom, args, dossier } of appels(commande)) {
@@ -168,7 +171,7 @@ export function suppressionDans(commande: string): string[] | undefined {
       if (chemins.length === 0 && !args.includes('--help')) cibles.push('les fichiers trouvés par la commande')
       cibles.push(
         ...chemins
-          .filter(chemin => !estTemporaire(joindre(dossier, chemin)))
+          .filter(chemin => !estUneCopie(joindre(dossier, chemin)) || estDossierDeCopies(chemin))
           .map(chemin => (chemin.includes('$') ? 'les fichiers trouvés par la commande' : chemin)),
       )
     } else if (nom === 'find' && (args.includes('-delete') || args.some((arg, i) => /^-(exec|ok)/.test(arg) && /(^|\/)rm$/.test(args[i + 1] ?? '')))) {

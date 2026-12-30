@@ -10,6 +10,7 @@ export type Etape = { id: string; titre: string; texte: string; suite: string }
 
 export const ETAPES: readonly Etape[] = [
   { id: 'ambiance', titre: 'Choisissez votre ambiance', texte: 'Cliquez pour essayer : toute la conversation change d’air. Rien n’est définitif.', suite: 'Celle-ci me plaît' },
+  { id: 'autonomie', titre: 'Laissez Claude avancer', texte: 'Au départ, il demande la permission à chaque geste. Sous la zone de message, ouvrez le choix du mode et prenez « Auto » : il travaille d’une traite, et vous demande encore avant de supprimer ou d’envoyer.', suite: 'C’est fait' },
   { id: 'profil', titre: 'Présentez-vous', texte: 'Claude vous pose quelques questions sur votre métier, vos outils et vos goûts. Il s’en souviendra pour chaque projet.', suite: 'Plus tard' },
   { id: 'projet', titre: 'Un dossier par projet', texte: 'Ouvrez une nouvelle session et choisissez le dossier d’un client. L’atelier y retrouvera son brief, ses images et la prochaine étape.', suite: 'C’est compris' },
   { id: 'creer', titre: 'Lancez une première création', texte: 'Juste en dessous : un support, un ton, une phrase, puis « Lancer trois directions ». Claude cherche, dessine et vous montre des images.', suite: 'Plus tard' },

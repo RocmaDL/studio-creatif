@@ -36,7 +36,7 @@ Personne n’a à apprendre l’art du prompt. À chaque séance, Claude reçoit
 
 À l’ouverture d’un projet dans l’application Claude, partie Code :
 
-- **La visite guidée** accueille la première fois : six étapes à faire sur place, à passer ou à fermer quand vous voulez. `/visite` la rouvre.
+- **La visite guidée** accueille la première fois : sept étapes à faire sur place, à passer ou à fermer quand vous voulez. `/visite` la rouvre.
 - **L’atelier** s’ouvre à côté de la conversation : le nom du projet, ce qui est fait, la prochaine étape, vos dernières images. Vous cliquez sur un support et un ton, vous dites le sujet en une phrase, puis **Lancer trois directions**. Rien à rédiger.
 - **Pendant le travail**, il montre ce que Claude est en train de faire et les images dès qu’elles sortent. Elles apparaissent aussi dans la conversation, sous l’action.
 - **Sur chaque image** : Je la garde, Plus fou, Trois variantes.

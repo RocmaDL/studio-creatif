@@ -13,6 +13,8 @@ Dans l’application, l’atelier fait aussi visiter les lieux (`/visite`). Elle
 
 Si `~/Studio-Claude/installation.md` existe, lis-le et reprends à la première étape non cochée.
 
+**Avant tout**, si Claude Code lui demande une permission à chaque geste, fais-lui choisir le mode **Auto** sous la zone de message. Elle clique elle-même.
+
 ## Étape 1 · Regarder
 
 ```bash
@@ -53,13 +55,13 @@ Explique chaque ligne en mots simples, puis, avec son accord, **fusionne** ceci 
 
 ```json
 {
-  "permissions": { "additionalDirectories": ["/Users/PRENOM/Studio-Claude"] },
+  "permissions": { "defaultMode": "auto", "additionalDirectories": ["/Users/PRENOM/Studio-Claude"] },
   "skillListingBudgetFraction": 0.03,
   "outputStyle": "studio:Studio"
 }
 ```
 
-- La première ligne permet de tenir la mémoire à jour depuis n’importe quel projet.
+- La première ligne ouvre chaque session en mode Auto : Claude avance sans demander à chaque geste, un contrôle automatique arrête ce qui paraît risqué, et le studio demande avant une suppression ou un envoi. Elle permet aussi de tenir la mémoire à jour depuis n’importe quel projet.
 - La deuxième laisse la place aux descriptions des skills. Sans elle, les extensions de Figma ou d’Adobe cachent celles du studio.
 - La troisième choisit un ton de partenaire créatif au lieu d’un ton de développeur. Elle s’applique à la conversation suivante.
 

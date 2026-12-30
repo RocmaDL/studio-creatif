@@ -29,6 +29,9 @@ const commande = atom({ plugin: 'studio', key: 'commande' } as const, { support:
 const aProfil = atom({ plugin: 'studio', key: 'aProfil' } as const, true, { shape: 'profil-1' })
 const visite = atom({ plugin: 'studio', key: 'visite' } as const, { estOuverte: false, faites: [] }, { shape: 'visite-1' })
 
+const DEMANDE_AUTO =
+  'Fais du mode Auto le mode de départ de toutes mes sessions : dans ~/.claude/settings.json, « permissions.defaultMode » vaut « auto ». Garde une copie du fichier et tout ce qu’il contient déjà.'
+
 export const SUPPORTS = ['Une affiche', 'Un logo', 'Un post', 'Une plaquette', 'Une page web', 'Un packaging']
 export const TONS = ['Surprenant', 'Drôle', 'Élégant', 'Brut', 'Tendre', 'Sobre']
 
@@ -208,6 +211,9 @@ export const poserAtelier: Register = on => {
         <Text>{etape.texte}</Text>
         {etape.id === 'ambiance' && ambiances}
         <Box flexWrap="wrap" gap="sm">
+          {etape.id === 'autonomie' && (
+            <Button key="visite-autonomie" label="Le régler pour tous mes projets" onPress={() => lancer($, DEMANDE_AUTO, 'Le régler pour tous mes projets')} />
+          )}
           {etape.id === 'profil' && (
             <Button
               key="visite-profil"

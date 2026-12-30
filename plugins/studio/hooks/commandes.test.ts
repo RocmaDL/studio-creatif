@@ -30,6 +30,8 @@ test('ce qui n’efface rien passe sans question', () => {
     'rm "$TMPDIR/apercu.png"',
     'cd /tmp/essai && rm -f a.png',
     'git clean -n',
+    'rm export/affiche-v2.png',
+    'cd export && rm -f a.png b.png',
     'cat > notes.md <<EOF\nrm -rf photos\nEOF',
     'git commit -m "rm ancien logo"',
     'npm run build 2>/dev/null',
@@ -38,6 +40,9 @@ test('ce qui n’efface rien passe sans question', () => {
     expect(suppressionDans(commande)).toBeUndefined()
   }
   expect(suppressionDans('rm /tmp/../Users/moi/logo.ai')).toBeDefined()
+  expect(suppressionDans('rm -rf export')).toEqual(['export'])
+  expect(suppressionDans('rm export/*')).toBeDefined()
+  expect(suppressionDans('rm export/../logo.ai')).toBeDefined()
 })
 
 test('écraser un original est refusé', () => {

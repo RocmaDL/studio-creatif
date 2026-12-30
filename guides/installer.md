@@ -6,7 +6,7 @@ Il vous faut un Mac sous macOS 13 ou plus récent, et une formule Claude payante
 
 1. Téléchargez [l’application Claude](https://claude.com/download), ouvrez-la et connectez-vous.
 2. En haut de la barre latérale, cliquez sur l’onglet **Code**.
-3. Sous la zone de message, choisissez **Local**, puis un dossier de travail. Créez-en un pour vos essais, par exemple `Projets` dans Documents.
+3. Sous la zone de message, choisissez **Local**, puis un dossier de travail. Créez-en un pour vos essais, par exemple `Projets` dans Documents. Au même endroit, choisissez le mode **Auto** : sinon, Claude demande la permission à chaque commande.
 4. À côté de la zone de message, cliquez sur **+**, puis sur **Plugins** ou **Add plugins**. Choisissez **Add marketplace** et collez :
 
    ```text
@@ -37,6 +37,10 @@ Vous utilisez déjà `claude` dans le Terminal ? Une ligne suffit, à taper dan
 ```text
 /plugin install studio-complet --marketplace RocmaDL/studio-creatif
 ```
+
+## Si Claude demande trop de permissions
+
+La session n’est pas en mode **Auto**. Choisissez-le sous la zone de message ; l’application le retient pour ce dossier. Pour tous vos projets, dites : « Mets toutes mes sessions en mode Auto. » Le studio garde une question avant une suppression, un envoi ou un achat.
 
 ## Ajouter l’anti-cliché
 
